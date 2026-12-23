@@ -1,6 +1,8 @@
 """Kör benchmark: bölme, ağır geçiş, ucuz geçiş, metrikler, devam etme."""
 import json
 import threading
+from concurrent.futures import Future
+from concurrent.futures.process import BrokenProcessPool
 
 import numpy as np
 import pandas as pd
@@ -389,6 +391,45 @@ def test_run_stops_when_workers_keep_dying(tmp_path, monkeypatch):
     box, rows = _run_pool(tmp_path, monkeypatch, pool_workers.kills_bad, ids)
     assert isinstance(box["err"], runner.WorkersKeepDying) and "durduruldu" in str(box["err"])
     assert len(rows) == runner.MAX_CONSECUTIVE_BREAKS and all(r["error"] for r in rows.values())
+
+
+class _BreaksOnSubmit:
+    """Süreç açmayan havuz: listedeki sıra numaralı submit çağrıları BrokenProcessPool fırlatır."""
+
+    def __init__(self, monkeypatch, broken):
+        self.calls, self.broken = 0, broken
+        monkeypatch.setattr(runner, "ProcessPoolExecutor", lambda workers: self)
+
+    def submit(self, fn, *args):
+        self.calls += 1
+        if self.calls in self.broken:
+            raise BrokenProcessPool("işçi boştayken öldü")
+        fut = Future()
+        fut.set_result(fn(*args))
+        return fut
+
+    def shutdown(self, **kw):
+        pass
+
+
+def _ok_work(args):
+    return pool_workers.ok_row(*args[1:])
+
+
+@pytest.mark.parametrize("broken", [{2}, {2, 3}, {4}])
+def test_pool_broken_at_submit_blames_no_event(tmp_path, monkeypatch, broken):
+    """İşçi iki iş arasında ölürse submit'in kendisi düşer: o olay hiç başlamamıştır, yeniden gönderilir."""
+    _BreaksOnSubmit(monkeypatch, broken)
+    box, rows = _run_pool(tmp_path, monkeypatch, _ok_work, ["e0", "e1", "e2", "e3"], workers=2)
+    assert box == {"n": 4} and list(rows) == ["e0", "e1", "e2", "e3"]
+    assert not any(r["error"] for r in rows.values())
+
+
+def test_pool_that_never_accepts_work_stops_cleanly(tmp_path, monkeypatch):
+    _BreaksOnSubmit(monkeypatch, set(range(2, 100)))
+    box, rows = _run_pool(tmp_path, monkeypatch, _ok_work, ["e0", "e1"], workers=2)
+    assert isinstance(box["err"], runner.WorkersKeepDying) and "durduruldu" in str(box["err"])
+    assert list(rows) == ["e0"] and rows["e0"]["error"] is None
 
 
 # --- Koşucu ana komutu: sürüm denetimi, eksik hedef ---------------------------------------------

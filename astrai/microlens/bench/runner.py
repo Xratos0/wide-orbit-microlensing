@@ -130,8 +130,21 @@ class _Pool:
             job.future = self.ex.submit(_work, args)
         except BrokenProcessPool:  # havuz, sonuç beklenmezken çökmüş
             self._recover()
-            job.future = self.ex.submit(_work, args)
+            self._resubmit(job)
         self.pending.append(job)
+
+    def _resubmit(self, job: _Job) -> None:
+        """Bekleyen işi olmayan havuza verir. İşçi iki iş arasında ölmüşse submit'in kendisi düşer: olay hiç
+        başlamamıştır, bu yüzden hata satırı yazılmaz ve çökme sayılmaz; yeni havuzda yeniden verilir."""
+        for _ in range(MAX_CONSECUTIVE_BREAKS):
+            try:
+                job.future = self.ex.submit(_work, job.args)
+                return
+            except BrokenProcessPool:
+                self._renew()
+        raise WorkersKeepDying(f"İşçi süreci art arda {MAX_CONSECUTIVE_BREAKS} kez iş almadan sonlandı (ör. bellek "
+                               "yetersiz). Koşu durduruldu; daha az --workers ile aynı komut kaldığı yerden devam "
+                               "eder.")
 
     def drain(self, n_keep: int) -> None:
         while len(self.pending) > n_keep:
@@ -170,7 +183,7 @@ class _Pool:
                 redo.append(job)
         self._renew()
         for job in redo:
-            job.future = self.ex.submit(_work, job.args)
+            self._resubmit(job)
             try:
                 self._write_result(job)
             except BrokenProcessPool as e:
