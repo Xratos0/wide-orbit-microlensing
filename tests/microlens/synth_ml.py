@@ -6,6 +6,7 @@ Bant sabit "W146" (Roman geniş bant filtresi adı); gürültü tohumla yeniden 
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from astrai.microlens.schema import MLLightCurve
 
@@ -43,7 +44,7 @@ def make_pspl(t0=36.0, u0=0.1, tE=20.0, mag_base=20.0, fs=1.0, season_days=72.0,
 
 def _binary(t0, u0, tE, q, s, alpha, rho, mag_base=20.0, fs=1.0, season_days=72.0,
             cadence_min=12.1, noise_mag=0.01, seed=0, event_id="syn", kind="binary") -> MLLightCurve:
-    import MulensModel as mm
+    mm = pytest.importorskip("MulensModel")  # requirements-microlens.txt
 
     t = _grid(season_days, cadence_min)
     model = mm.Model(dict(t_0=t0, u_0=u0, t_E=tE, q=q, s=s, alpha=alpha, rho=rho))
