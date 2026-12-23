@@ -160,7 +160,15 @@ def test_robust_step_is_the_full_weighted_system(n):
 @needs_numba
 def test_order_in_bins_equals_lexsort():
     rng = np.random.default_rng(0)
-    for n, k in ((1, 1), (50, 7), (5000, 400), (3000, 3)):         # 3 kutu: birleştirmeli sıralama yolu
+    for n, k in ((1, 1), (50, 7), (5000, 400), (900, 3)):
         idx = np.sort(rng.integers(0, k, n))
         mag = np.round(rng.normal(20.0, 0.5, n), 1)                  # çok sayıda eşitlik: kararlılık
         assert np.array_equal(_kernel.order_in_bins(idx, mag), np.lexsort((mag, idx)))
+
+
+@needs_numba
+def test_crowded_bins_fall_back_to_lexsort(monkeypatch):
+    lc = make_pspl(cadence_min=1.0, season_days=3.0, t0=1.5, tE=0.5)     # 1 günlük kutuda 1440 nokta
+    assert _kernel.order_in_bins(np.zeros(1440, dtype=np.int64), lc.mag[:1440]).size == 0
+    a, b = _both(monkeypatch, lambda: F._brightest_bins(lc.t, lc.mag, 1.0))
+    assert np.array_equal(a[0], b[0]) and np.array_equal(a[1], b[1])

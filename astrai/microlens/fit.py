@@ -152,10 +152,11 @@ def _brightest_bins(t: np.ndarray, mag: np.ndarray, width: float) -> tuple[np.nd
     """width günlük kutuların (en az MIN_BIN_PTS nokta) ortalama zamanı ve medyan mag'ı,
     parlaktan sönüğe sıralı. t artan sıralıdır (şema garantisi)."""
     idx = np.floor((t - t[0]) / width).astype(np.int64)
-    if _kernel.active():  # idx zaten artan: yalnız kutu içi sıralama yeter, sonuç lexsort ile aynı
-        order = _kernel.order_in_bins(idx, mag)
-    else:
-        order = np.lexsort((mag, idx))  # kutular bitişik kalır, kutu içinde mag artan
+    # Kutular bitişik kalır, kutu içinde mag artan. idx zaten artan olduğundan çekirdek yalnız kutu
+    # içlerini sıralar; sıra lexsort ile aynıdır.
+    order = _kernel.order_in_bins(idx, mag) if _kernel.active() else mag[:0]
+    if order.size != mag.size:  # NumPy yolu ya da çok kalabalık kutu
+        order = np.lexsort((mag, idx))
     ms, ids = mag[order], idx[order]
     starts = np.flatnonzero(np.r_[True, ids[1:] != ids[:-1]])
     counts = np.diff(np.r_[starts, len(ids)])

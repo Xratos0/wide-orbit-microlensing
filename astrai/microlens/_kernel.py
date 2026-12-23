@@ -27,7 +27,7 @@ _FASTMATH = {"reassoc", "nsz", "contract", "arcp"}
 # kesitte tE = 500 gibi) bu fark basamak kaybeder ve sahte bir χ² çukuru üretebilir; oran bu
 # değerin altına inince toplamlar Ā etrafında ikinci bir geçişle yeniden alınır.
 _CANCEL_RATIO = 1e-3
-_INSERTION_MAX = 64  # daha kalabalık kutuda birleştirmeli sıralama (O(n²)'den kaçınmak için)
+_INSERTION_MAX = 512  # daha kalabalık kutuda O(n²) araya sokma pahalı: çağıran np.lexsort kullanır
 _GRID_BLOCK = 2048  # ızgara: 35 modelin hepsi aynı blok önbellekteyken hesaplanır
 
 
@@ -115,7 +115,10 @@ def pspl_grid(t, w, wfc, sw, swfc, fmean, chi2_flat, t0, u0s, tEs):
 
 @_jit()
 def order_in_bins(idx, mag):
-    """np.lexsort((mag, idx)) ile aynı sıra; idx artan olmalı (kararlı, kutu kutu sıralama)."""
+    """np.lexsort((mag, idx)) ile aynı sıra; idx artan olmalı (kararlı, kutu kutu sıralama).
+
+    _INSERTION_MAX'tan kalabalık kutu varsa boş dizi döner. (numba'nın np.argsort'u burada
+    kullanılmaz: derlemesi diğer tüm çekirdeklerin toplamından uzun sürüyor.)"""
     n = idx.size
     order = np.arange(n)
     lo = 0
@@ -124,14 +127,13 @@ def order_in_bins(idx, mag):
         while hi < n and idx[hi] == idx[lo]:
             hi += 1
         if hi - lo > _INSERTION_MAX:
-            order[lo:hi] = lo + np.argsort(mag[lo:hi], kind="mergesort")
-        else:
-            for i in range(lo + 1, hi):
-                k, v = i, mag[i]
-                while k > lo and mag[order[k - 1]] > v:
-                    order[k] = order[k - 1]
-                    k -= 1
-                order[k] = i
+            return order[:0]
+        for i in range(lo + 1, hi):
+            k, v = i, mag[i]
+            while k > lo and mag[order[k - 1]] > v:
+                order[k] = order[k - 1]
+                k -= 1
+            order[k] = i
         lo = hi
     return order
 
