@@ -777,3 +777,31 @@ def test_evaluate_rowgroup_map_unreadable_exits(tmp_path):
     with pytest.raises(SystemExit) as e:
         evaluate.main(["--rows", str(path), "--split", "dev", "--rowgroup-map", str(bad)])
     assert "Row group eşlemesi okunamadı" in str(e.value.code)
+
+
+# --- Dev kırılımı: fit zirvesi gerçek mercek zirvesinden uzak mı ---------------------------------
+
+def test_t0_offset_breakdown_uses_only_dev_targets(tmp_path, monkeypatch, capsys):
+    from benchmark import microlens_dev_explore as ex
+    assert ex.offset_mask([10.0, 10.0, float("nan")], [11.0, 13.0, 10.0], [2.0, 2.0, 2.0]).tolist() == [
+        False, True, True]
+    rows = [r for r in _heavy_rows(feat_version=2) if r["split"] == "dev"]
+    monkeypatch.setattr(ex, "train_model", lambda rows, seed=0: object())
+    seen = {}
+
+    def frame(dev, model):
+        seen["n"] = len(dev)
+        st = {"planetary_anomaly": "ANOMALİ ADAYI", "single_lens": "KISA OLAY ADAYI"}
+        return pd.DataFrame([dict(event_id=r["event_id"], truth_cls=r["truth_cls"], t0_fit=36.0, tE_fit=1.0,
+                                  status_full=st.get(r["truth_cls"], "DEĞİŞEN YILDIZ")) for r in dev])
+
+    monkeypatch.setattr(ex, "build_frame", frame)
+    targets = tmp_path / "t.csv"
+    far = {r["event_id"] for r in rows if r["truth_cls"] == "planetary_anomaly"} - {"planetary_anomaly-dev-0"}
+    pd.DataFrame([dict(event_id=r["event_id"], cls=r["truth_cls"], t0=90.0 if r["event_id"] in far else 36.0,
+                       tE=20.0, group="g", split="test" if r["event_id"].endswith("-7") else "dev")
+                  for r in rows]).to_csv(targets, index=False)
+    ex.t0_offset(rows, targets)
+    out = capsys.readouterr().out
+    # 8 gezegensel dev satırı; biri hedef tablosunda test göründüğü için hiç sayılmaz, biri yakın
+    assert "fit zirvesi > 1 tE uzakta: 6/7" in out and "fit zirvesi ≤ 1 tE: 1/7" in out
