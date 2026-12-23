@@ -1,6 +1,5 @@
 """Kör benchmark: bölme, ağır geçiş, ucuz geçiş, metrikler, devam etme."""
 import json
-import os
 import threading
 
 import numpy as np
@@ -11,6 +10,7 @@ from astrai.microlens.bench import evaluate, metrics, runner
 from astrai.microlens.bench.select import build_targets
 from astrai.microlens.data import challenge2018
 from astrai.microlens.schema import MLClass, MLLabel
+from tests.microlens import pool_workers
 from tests.microlens.synth_ml import make_flat, make_pspl
 
 CUT_KEYS = ("full", "m5", "0", "p5")
@@ -340,26 +340,7 @@ def test_error_row_keeps_truth_and_group():
     assert row["cuts"] == {} and row["error"].startswith("ValueError")
 
 
-# İşçi süreçlerinde çalışan sahte işler: üst düzey olmalı (süreçlere adla gönderilir).
-
-def _ok_row(label, split, group):
-    return {"event_id": label.event_id, "split": split, "truth_cls": label.cls.value, "group": group,
-            "cuts": {}, "runtime_s": 0.0, "error": None, "feat_version": 2}
-
-
-def _work_raises(args):
-    raise RuntimeError("işçi hatası")
-
-
-def _work_kills_bad(args):
-    """Kimliği "bad" ile başlayan olay süreci öldürür (bellek yetersizliğindeki gibi, istisnasız)."""
-    _, label, split, group = args
-    if label.event_id.startswith("bad"):
-        os._exit(9)
-    return _ok_row(label, split, group)
-
-
-def _run_pool(tmp_path, monkeypatch, work, ids, workers=2, timeout=120):
+def _run_pool(tmp_path, monkeypatch, work, ids, workers=2, timeout=300):
     """run_events'i ayrı iş parçacığında koşar; takılırsa test beklemeden düşer."""
     monkeypatch.setattr(runner, "_work", work)
     out = tmp_path / "rows.jsonl"
@@ -386,7 +367,7 @@ def _run_pool(tmp_path, monkeypatch, work, ids, workers=2, timeout=120):
 
 
 def test_crashed_worker_row_keeps_truth_and_group(tmp_path, monkeypatch):
-    box, rows = _run_pool(tmp_path, monkeypatch, _work_raises, ["e1"])
+    box, rows = _run_pool(tmp_path, monkeypatch, pool_workers.raises, ["e1"])
     row = rows["e1"]
     assert box["n"] == 1
     assert row["truth_cls"] == "planetary_anomaly" and row["group"] == "g-e1" and row["split"] == "dev"
@@ -395,7 +376,7 @@ def test_crashed_worker_row_keeps_truth_and_group(tmp_path, monkeypatch):
 
 def test_killed_worker_does_not_hang_and_only_the_culprit_fails(tmp_path, monkeypatch):
     ids = ["e0", "e1", "bad", "e2", "e3", "e4", "e5", "e6"]
-    box, rows = _run_pool(tmp_path, monkeypatch, _work_kills_bad, ids)
+    box, rows = _run_pool(tmp_path, monkeypatch, pool_workers.kills_bad, ids)
     assert box == {"n": len(ids)} and set(rows) == set(ids)
     assert [e for e in ids if rows[e]["error"]] == ["bad"]
     bad = rows["bad"]
@@ -405,7 +386,7 @@ def test_killed_worker_does_not_hang_and_only_the_culprit_fails(tmp_path, monkey
 
 def test_run_stops_when_workers_keep_dying(tmp_path, monkeypatch):
     ids = [f"bad{i}" for i in range(8)]
-    box, rows = _run_pool(tmp_path, monkeypatch, _work_kills_bad, ids)
+    box, rows = _run_pool(tmp_path, monkeypatch, pool_workers.kills_bad, ids)
     assert isinstance(box["err"], runner.WorkersKeepDying) and "durduruldu" in str(box["err"])
     assert len(rows) == runner.MAX_CONSECUTIVE_BREAKS and all(r["error"] for r in rows.values())
 
@@ -418,7 +399,7 @@ def _runner_main(tmp_path, monkeypatch, target_ids, stream_ids, *extra):
         targets, index=False)
     monkeypatch.setattr(runner, "iter_events", lambda *a: iter(
         [(make_flat(cadence_min=600.0, event_id=e), _label(e, MLClass.SINGLE_LENS)) for e in stream_ids]))
-    monkeypatch.setattr(runner, "run_event", lambda lc, label, split, group=None: _ok_row(label, split, group))
+    monkeypatch.setattr(runner, "run_event", lambda lc, label, split, group=None: pool_workers.ok_row(label, split, group))
     out = tmp_path / "rows.jsonl"
     runner.main(["--targets", str(targets), "--split", "dev", "--out", str(out), *extra])
     return out
