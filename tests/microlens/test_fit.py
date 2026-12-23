@@ -318,3 +318,35 @@ def test_pair_skips_robust_when_predicate_false():
     assert std == fit_pspl(lc) and rob is None
     std2, rob2 = fit_pspl_pair(lc, when=lambda f: True)
     assert std2 == std and rob2 == fit_pspl_pair(lc)[1]
+
+
+# --- Nelder-Mead değerlendirme sınırında durursa ------------------------------------------------
+
+def _limit_hit(monkeypatch, shift):
+    """Her Nelder-Mead success=False döner (sınırda durmuş gibi); ilk üç arama χ²'yi `shift` kadar
+    yüksek bırakır, son yeniden başlatma gerçek değeri verir."""
+    from astrai.microlens import fit as fitmod
+    real, calls = fitmod.minimize, []
+
+    def fake(*a, **k):
+        r = real(*a, **k)
+        calls.append(r)
+        r.success = False
+        if len(calls) <= fitmod.N_FULL:
+            r.fun += shift
+        return r
+
+    monkeypatch.setattr(fitmod, "minimize", fake)
+
+
+def test_evaluation_limit_with_reproduced_chi2_is_converged(monkeypatch):
+    lc = make_pspl(u0=0.1, tE=20)
+    want = fit_pspl(lc)
+    _limit_hit(monkeypatch, 0.0)
+    f = fit_pspl(lc)
+    assert f == want and f.converged
+
+
+def test_evaluation_limit_with_moving_chi2_is_not_converged(monkeypatch):
+    _limit_hit(monkeypatch, 5.0)
+    assert not fit_pspl(make_pspl(u0=0.1, tE=20)).converged

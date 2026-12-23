@@ -26,6 +26,7 @@ TE_GRID = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0)  # gün
 N_FULL = 3
 N_BRIGHT = 5  # yedek: hiç geçerli kutu yoksa en parlak 5 noktanın medyan zamanı
 BOUND_TOL = 1e-3  # log10 cinsinden; u0/tE bu kadar yakınsa "sınırda"
+RESTART_DCHI2 = 1e-2  # Nelder-Mead sınırda durduysa: yeniden başlatma χ²'yi bu kadar yakın bulmalı
 N_PARAMS = 5  # t0, u0, tE, fs, fb
 MAG_ZP = 22.0  # MulensModel'in akı sıfır noktası; fs/fb aynı birimde
 LOG_STEP = 0.3  # log10 u0 / log10 tE için başlangıç simpleks adımı
@@ -273,11 +274,15 @@ def _fit(d: _Data, t0_cands: list[float]) -> tuple[PSPLFit, list]:
         if best is None or r.fun < best.fun:
             best = r
     r = run(best.x[0], 10.0 ** best.x[1], 10.0 ** best.x[2])  # yeniden başlatma (cilalama)
+    # success=False yalnız değerlendirme sınırıdır (ör. u0 alt sınırına yapışan simpleks küçülemez).
+    # Bağımsız yeniden başlatma aynı χ²'yi veriyorsa çözüm yerleşmiştir; iyi oturan güçlü bir olay
+    # yalnız bu bayrak yüzünden OLAY YOK olmamalı.
+    settled = bool(np.isfinite(r.fun)) and abs(r.fun - best.fun) < RESTART_DCHI2
     if r.fun <= best.fun:
         best = r
     x = best.x
     c, fs, fb = solve(x)
-    ok = bool(best.success) and np.isfinite(c) and np.isfinite(fs) and np.isfinite(fb)
+    ok = (bool(best.success) or settled) and bool(np.all(np.isfinite([c, fs, fb])))
     edge = np.minimum(np.abs(x[1:] - lo[1:]), np.abs(x[1:] - hi[1:]))
     at_bound = bool(np.any(edge < BOUND_TOL))
     fit = PSPLFit(float(x[0]), float(10.0 ** x[1]), float(10.0 ** x[2]), float(fs),
