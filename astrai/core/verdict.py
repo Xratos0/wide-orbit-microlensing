@@ -4,6 +4,7 @@
 transit hattına özgüdür: mikromercek ve yaşanabilirlik kendi statü enum'larını ve öncelik kurallarını tanımlar.
 """
 from dataclasses import dataclass
+from decimal import ROUND_FLOOR, Decimal
 from enum import Enum
 
 
@@ -68,6 +69,8 @@ def below_limit(value: float, limit: float, digits: int = 1) -> str:
     while float(text) >= limit and digits < 6:
         digits += 1
         text = f"{value:.{digits}f}"
+    if float(text) >= limit:  # eşiğe 1e-6'dan yakın: yuvarlamak yerine aşağı kesilir
+        text = str(Decimal(float(value)).quantize(Decimal(1).scaleb(-digits), ROUND_FLOOR))
     return text
 
 
