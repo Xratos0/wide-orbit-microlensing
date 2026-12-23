@@ -62,6 +62,15 @@ class Check:
                 "threshold": self.threshold, "unit": self.unit}
 
 
+def below_limit(value: float, limit: float, digits: int = 1) -> str:
+    """Eşiğin altındaki değeri, yuvarlanınca eşiğe eşit ya da büyük görünmeyecek basamakla yazar (9.96 < 10.0)."""
+    text = f"{value:.{digits}f}"
+    while float(text) >= limit and digits < 6:
+        digits += 1
+        text = f"{value:.{digits}f}"
+    return text
+
+
 def resolve_status(checks: list[Check], known: bool) -> Status:
     """Transit check listesinden statü; transit'e özgüdür (genel bir çözümleyici değildir).
 
