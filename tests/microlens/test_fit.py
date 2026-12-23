@@ -87,7 +87,7 @@ def test_default_band_is_most_populated():
 
 
 def test_chi2_matches_mulensmodel():
-    import MulensModel as mm
+    mm = pytest.importorskip("MulensModel")  # requirements-microlens.txt
 
     # Pozitif harmanlama (fs = 0,7 → fb > 0): fb ≥ 0 kısıtı devrede değil, iki çözüm aynı.
     lc = make_pspl(u0=0.1, tE=20, noise_mag=0.01, fs=0.7)
