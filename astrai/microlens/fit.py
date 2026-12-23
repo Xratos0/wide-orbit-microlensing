@@ -1,11 +1,13 @@
 """PSPL (nokta kaynak, nokta mercek) fiti. Zaman gün, parlaklık mag; akı yalnızca burada."""
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
 from scipy.optimize import least_squares, minimize
 
+from astrai.microlens import _kernel
 from astrai.microlens.schema import MLLightCurve
 
 U0_BOUNDS = (1e-4, 3.0)
@@ -179,10 +181,21 @@ def _chi2_closed_form(d: _Data):
       fs = Σw·A·F / Σw·A² = (S_af + Σw·Ā·F̄) / (S_aa + Σw·Ā²),
       χ² = χ²_serbest + fb² · Σw · S_aa / Σw·A²  (iki parametreli karesel formun kesin
     kısıtlı minimumu; büyük sayıların farkı alınmaz).
+
+    numba varsa aynı toplamlar derlenmiş tek döngüde alınır (_kernel.pspl_solve): tüm noktalar,
+    aynı formül; sonuç yuvarlama düzeyinde aynıdır.
     """
     t, flux, w, fmean, chi2_flat = d.t, d.flux, d.w, d.fmean, d.chi2_flat
     sw = float(w.sum())
     wfc = w * (flux - fmean)
+
+    if _kernel.active():
+        args = _kernel_args(d, sw, wfc)
+
+        def solve(x):
+            return _kernel.pspl_solve(*args, float(x[0]), 10.0 ** float(x[1]), 10.0 ** float(x[2]))
+
+        return solve, _finite_chi2(solve)
 
     def solve(x):
         a = _magnification(t, x[0], 10.0 ** x[1], 10.0 ** x[2])
@@ -198,21 +211,36 @@ def _chi2_closed_form(d: _Data):
         sa2 = saa + sw * abar * abar  # Σw·A²
         return c + fb * fb * sw * saa / sa2, (saf + sw * abar * fmean) / sa2, 0.0
 
+    return solve, _finite_chi2(solve)
+
+
+def _finite_chi2(solve):
     def chi2(x):
         c = solve(x)[0]
-        return c if np.isfinite(c) else 1e300
+        return c if math.isfinite(c) else 1e300
 
-    return solve, chi2
+    return chi2
 
 
-def _grid_starts(chi2, t0_cands: list[float]) -> list:
+def _kernel_args(d: _Data, sw: float, wfc: np.ndarray) -> tuple:
+    return d.t, d.w, wfc, sw, float(wfc.sum()), d.fmean, d.chi2_flat
+
+
+def _grid_starts(d: _Data, chi2, t0_cands: list[float]) -> list:
     """Kaba geçiş: her t0 adayı için u0 × tE ızgarasında χ²; adayın en iyi noktası saklanır.
-    χ²'ye göre sıralı (χ², t0, u0, tE) listesi."""
+    χ²'ye göre sıralı (χ², t0, u0, tE) listesi. `chi2` yalnız NumPy yolunda kullanılır."""
+    pairs = [(u, te) for u in U0_GRID for te in TE_GRID]
+    if _kernel.active():
+        args = _kernel_args(d, float(d.w.sum()), d.w * (d.flux - d.fmean))
+        us, tes = (np.array(x, dtype=float) for x in zip(*pairs))
     starts = []
     for tc in t0_cands:
-        grid = [(chi2(np.array([tc, np.log10(u), np.log10(te)])), tc, u, te)
-                for u in U0_GRID for te in TE_GRID]
-        starts.append(min(grid))
+        if _kernel.active():
+            cs = _kernel.pspl_grid(*args, float(tc), us, tes)
+            cs = np.where(np.isfinite(cs), cs, 1e300).tolist()
+        else:
+            cs = [chi2(np.array([tc, np.log10(u), np.log10(te)])) for u, te in pairs]
+        starts.append(min((c, tc, u, te) for c, (u, te) in zip(cs, pairs)))
     starts.sort()
     return starts
 
@@ -238,7 +266,7 @@ def _fit(d: _Data, t0_cands: list[float]) -> tuple[PSPLFit, list]:
         return minimize(chi2, x0, method="Nelder-Mead", bounds=bounds,
                         options=dict(initial_simplex=np.array(simplex)))
 
-    starts = _grid_starts(chi2, t0_cands)
+    starts = _grid_starts(d, chi2, t0_cands)
     best = None
     for _, tc, u, te in starts[:N_FULL]:
         r = run(tc, u, te)
@@ -306,7 +334,7 @@ def fit_pspl_pair(lc: MLLightCurve, band: str | None = None,
 
 def _grid_only(d: _Data) -> list:
     """fit_pspl'in kaba ızgarası (aynı adaylar, aynı χ²), χ² sıralı."""
-    return _grid_starts(_chi2_closed_form(d)[1], _t0_candidates(d.t, d.mag))
+    return _grid_starts(d, _chi2_closed_form(d)[1], _t0_candidates(d.t, d.mag))
 
 
 def _usable_start(f: PSPLFit | None) -> bool:
@@ -343,6 +371,19 @@ def _robust(d: _Data, start: PSPLFit | None, grid: list) -> PSPLFit:
         jm[:, 3] = a
         jm[:, 4] = 1.0
         return -jm / sig[:, None]
+
+    if _kernel.active():  # aynı artık ve Jacobian, ara dizi olmadan
+        isig = np.sqrt(d.w)
+
+        def fun(p):  # noqa: F811
+            t0, lu, lte, fs, fb = p.tolist()
+            return _kernel.pspl_residual(t, flux, isig, t0, 10.0 ** lu, 10.0 ** lte, fs, fb,
+                                         np.empty(t.size))
+
+        def jac(p):  # noqa: F811
+            t0, lu, lte, fs, _ = p.tolist()
+            return _kernel.pspl_jacobian(t, isig, t0, 10.0 ** lu, 10.0 ** lte, fs,
+                                         np.empty((t.size, 5)))
 
     x0s = []
     if _usable_start(start):
