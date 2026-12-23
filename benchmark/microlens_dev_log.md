@@ -136,7 +136,8 @@ Test bölümü skorlanmadı; test satırlarının etiketleri ve öznitelikleri k
 >   geometrisiyle (√((s − 1/s)² − u0²)·tE) %15 içinde uyumludur; karıştırılmış eşlemede uyan olay
 >   ortalama 7,1/47'dir. tE_fit / (√q·tE) medyanı 1,01.
 > - Denetlenen 45 uzak olayın 16'sında ana merceğin sinyali Δχ² ≥ 50'dir; bu olaylarda eğride ikinci,
->   geniş bir olay ölçülebilir, ama sürüm 2 öznitelikleri yalnız fit zirvesinin çevresine bakar.
+>   geniş bir olay ölçülebilir, ama sürüm 2'nin eklediği pencereli öznitelikler yalnız fit
+>   zirvesinin çevresine bakar.
 > - ANOMALİ ADAYI ya da KISA OLAY ADAYI alan pay: gezegensel 0,821, tek mercek 0,296.
 >
 > Geometri 47 olayda denetlendi, 389'unun hepsinde değil. Kırılım komutu (yalnız dev):

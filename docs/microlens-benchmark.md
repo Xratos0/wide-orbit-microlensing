@@ -82,7 +82,8 @@ Ağır geçiş yerel makinede koşuldu (2026-12-19, 6 işçi; dev 3972 s, train 
 çekirdekten (`astrai/microlens/_kernel.py`, numba) öncedir. Çekirdek aynı χ²'yi tüm noktalarda
 hesaplar; numba yoksa NumPy yolu kullanılır. Yerel önbellekteki 2415 train/dev olayı (3536 kesit)
 çekirdekle yeniden hesaplandı: saklı satırlara göre statü farkı 0; öznitelik farkı 3509 kesitte en çok
-%0,1. Daha büyük farklar parametresi sınırda (u0 = 1e-4) duran ya da yozlaşmış fitlerdedir. Yayımlanan
+%0,1. Kalan 27 kesitin 21'inde u0 alt sınırına (1e-4) yakındır; biri dışında (fs < 0 olan yozlaşmış
+fit, statü iki kodda da OLAY YOK) fark optimize edicinin durma toleransı ölçüsündedir. Yayımlanan
 sayılar ve satır dosyası eski koddan gelir, değiştirilmedi. Sürüm 1 ağır geçişi (`microlens_all.jsonl`, Tur 0–1) Colab'da koşuldu.
 
 Planın `python -m astrai.microlens.classify --train` komutu yoktur. Tek olay CLI'sinin
