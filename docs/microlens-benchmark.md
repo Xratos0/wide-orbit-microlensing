@@ -83,7 +83,10 @@ Ağır geçiş yerel makinede koşuldu (2026-12-19, 6 işçi; dev 3972 s, train 
 hesaplar; numba yoksa NumPy yolu kullanılır. Yerel önbellekteki 2415 train/dev olayı (3536 kesit)
 çekirdekle yeniden hesaplandı: saklı satırlara göre statü farkı 0; öznitelik farkı 3509 kesitte en çok
 %0,1. Kalan 27 kesitin 21'inde u0 alt sınırına (1e-4) yakındır; biri dışında (fs < 0 olan yozlaşmış
-fit, statü iki kodda da OLAY YOK) fark optimize edicinin durma toleransı ölçüsündedir. Yayımlanan
+fit, statü iki kodda da OLAY YOK) fark optimize edicinin durma toleransı ölçüsündedir. u0 sınırındaki
+bu küçük farklar iki yerde büyür: `robust_at_bound` 6 kesitte 0/1 değişir ve kayıtlı modelin gezegen
+olasılığı 3536 kesitin 8'inde 0,001'den fazla kayar (yozlaşmış kesit dışında en çok 0,28; modelin u0
+sınırında bir dallanması var). Bu kümenin dışındaki olaylarda statü farkı ölçülmedi. Yayımlanan
 sayılar ve satır dosyası eski koddan gelir, değiştirilmedi. Sürüm 1 ağır geçişi (`microlens_all.jsonl`, Tur 0–1) Colab'da koşuldu.
 
 Planın `python -m astrai.microlens.classify --train` komutu yoktur. Tek olay CLI'sinin
@@ -93,8 +96,9 @@ evaluate sırasında train satırlarından yeniden eğitilir.
 ### Sürümler
 
 Python 3.14.7. `requirements-microlens.txt`'de sabit: xgboost 3.4.1, scikit-learn 1.9.1,
-MulensModel 3.12.0, pyarrow 26.0.1, huggingface_hub 2.1.1. Kurulu ama sabitlenmemiş: numpy 2.5.3,
-scipy 1.18.1, pandas 2.3.3. Öznitelik sürümü 2. Ağır geçiş
+MulensModel 3.12.0, pyarrow 26.0.1, huggingface_hub 2.1.1. `requirements.txt`'de sabit: numpy 2.5.3,
+scipy 1.18.1, pandas 2.3.3. Derlenmiş çekirdek için numba 0.68.0 iki dosyada da sabittir; ağır geçiş
+numba'dan öncedir. Öznitelik sürümü 2. Ağır geçiş
 kodu `d4f5bef`; satır dosyası `da31272`'de izlenir.
 
 ## 2. Ölçütler
