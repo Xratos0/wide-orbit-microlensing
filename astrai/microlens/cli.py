@@ -19,7 +19,11 @@ RGES-PIT önbellek dosyaları (data/microlens/cache/*.parquet) aynı kolonları 
 
 Hesap bench/runner.py `_cut` ile aynıdır (tam eğri için): fit_pspl_pair + extract. Çıktı bir
 ön eleme sonucudur; gezegen ya da olay onayı değildir. Çıkış kodları: 0 tamam, 1 dosya yok ya da
-okunamadı, 3 olay yok, 4 model yok ya da okunamadı, 5 veri yetersiz. (2: argparse hatası.)
+okunamadı, 3 olay yok, 4 model yok, okunamadı ya da beklenen türde değil, 5 veri yetersiz ya da
+olay işlenemedi. (2: argparse hatası.) Model eğriden önce denetlenir.
+
+Sonlu olmayan değer ya da mag_err ≤ 0 taşıyan noktalar atılır; atılan nokta sayısı stderr'e ve
+JSON'daki `n_dropped` alanına yazılır.
 """
 from __future__ import annotations
 
@@ -32,6 +36,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 
 from astrai.microlens import classify
 from astrai.microlens.console import utf8_console
@@ -54,20 +59,52 @@ class CLIError(Exception):
         self.code = code
 
 
+def _read_by_footer(path: Path, event_id: str) -> pd.DataFrame | None:
+    """Önbellek dosyasından yalnız olayın satır gruplarını okur (tek olay için ~1 GB taramak yerine).
+
+    Footer'daki astrai.event_ids / astrai.lengths satır aralığını verir; etiket ve gerçek değer
+    anahtarları çözülmez. Footer yoksa ya da dosyayla tutarsızsa None (çağıran süzerek okur)."""
+    with pq.ParquetFile(path) as pf:
+        kv = pf.metadata.metadata or {}
+        if b"astrai.event_ids" not in kv or b"astrai.lengths" not in kv:
+            return None
+        ids, lens = json.loads(kv[b"astrai.event_ids"]), json.loads(kv[b"astrai.lengths"])
+        if len(ids) != len(lens) or sum(lens) != pf.metadata.num_rows or len(set(ids)) != len(ids):
+            return None
+        if event_id not in ids:
+            return pd.DataFrame(columns=COLUMNS)
+        i = ids.index(event_id)
+        lo, hi = sum(lens[:i]), sum(lens[:i + 1])
+        edges = np.cumsum([0] + [pf.metadata.row_group(k).num_rows for k in range(pf.num_row_groups)])
+        groups = [k for k in range(pf.num_row_groups) if edges[k] < hi and edges[k + 1] > lo]
+        if not groups:  # noktasız olay
+            return pd.DataFrame(columns=COLUMNS)
+        table = pf.read_row_groups(groups, columns=COLUMNS)
+        df = table.slice(int(lo - edges[groups[0]]), hi - lo).to_pandas()
+    return df if (df["event_id"] == event_id).all() else None
+
+
 def load_curve(path: Path, event_id: str) -> MLLightCurve:
     path = Path(path)
     if not path.is_file():
         raise CLIError(f"Dosya bulunamadı: {path}", EXIT_FILE)
     try:
-        df = pd.read_parquet(path, columns=COLUMNS, filters=[("event_id", "==", event_id)])
+        df = _read_by_footer(path, event_id)
+        if df is None:
+            df = pd.read_parquet(path, columns=COLUMNS, filters=[("event_id", "==", event_id)])
     except Exception as e:  # noqa: BLE001 - kolon eksik, bozuk dosya vb.
         raise CLIError(f"Parquet okunamadı ({type(e).__name__}): {e}. Beklenen kolonlar: "
                        f"{', '.join(COLUMNS)}.", EXIT_FILE) from e
     if df.empty:
         raise CLIError(f"Olay bulunamadı: {event_id!r} ({path.name} içinde bu kimlikle satır yok).",
                        EXIT_EVENT)
-    return MLLightCurve(event_id, df["t"].to_numpy(float), df["mag"].to_numpy(float),
-                        df["mag_err"].to_numpy(float), df["band"].astype(str).to_numpy())
+    lc = MLLightCurve(event_id, df["t"].to_numpy(float), df["mag"].to_numpy(float),
+                      df["mag_err"].to_numpy(float), df["band"].astype(str).to_numpy())
+    lc.meta["n_dropped"] = len(df) - len(lc.t)
+    if lc.meta["n_dropped"]:
+        print(f"{lc.meta['n_dropped']} nokta atıldı (sonlu olmayan değer ya da mag_err ≤ 0).",
+              file=sys.stderr)
+    return lc
 
 
 def _num(x) -> float | None:
@@ -94,7 +131,8 @@ def analyze(lc: MLLightCurve, model: classify.MLModel) -> dict:
                    "fb": _num(fit.fb), "chi2": _num(fit.chi2), "chi2_flat": _num(fit.chi2_flat),
                    "delta_chi2": _num(fit.delta_chi2), "dof": int(fit.dof),
                    "converged": bool(fit.converged), "at_bound": bool(fit.at_bound)}
-    return {"event_id": lc.event_id, "n_points": int(len(lc.t)), "fit": fit_summary,
+    return {"event_id": lc.event_id, "n_points": int(len(lc.t)),
+            "n_dropped": int(lc.meta.get("n_dropped", 0)), "fit": fit_summary,
             "probs": res["probs"], "status": res["status_code"], "status_code": res["status_code"],
             "status_tr": res["status_tr"], "reasons": res["reasons"], "checks": res["checks"],
             "notice": "Ön eleme sonucudur; olay ya da gezegen onayı değildir."}
@@ -162,7 +200,6 @@ def main(argv=None) -> int:
     utf8_console()
     a = build_parser().parse_args(argv)
     try:
-        lc = load_curve(a.parquet, a.event)
         if not a.model.is_file():
             raise CLIError(f"Model dosyası bulunamadı: {a.model}. Önce modeli eğitin "
                            "(python -m astrai.microlens.bench.evaluate --rows ... --split dev "
@@ -172,8 +209,17 @@ def main(argv=None) -> int:
             model = classify.load(a.model)
         except Exception as e:  # noqa: BLE001
             raise CLIError(f"Model okunamadı ({type(e).__name__}): {e}", EXIT_MODEL) from e
-        with contextlib.redirect_stdout(sys.stderr):  # kütüphane çıktıları JSON'u bozmasın
-            result = analyze(lc, model)
+        if not isinstance(model, classify.MLModel):
+            raise CLIError(f"Model dosyası beklenen türde değil: {a.model} "
+                           f"({type(model).__name__}).", EXIT_MODEL)
+        lc = load_curve(a.parquet, a.event)
+        try:
+            with contextlib.redirect_stdout(sys.stderr):  # kütüphane çıktıları JSON'u bozmasın
+                result = analyze(lc, model)
+        except CLIError:
+            raise
+        except Exception as e:  # noqa: BLE001 - kullanıcı dosyası: ham traceback yerine çıkış kodu
+            raise CLIError(f"Olay işlenemedi ({type(e).__name__}): {e}", EXIT_DATA) from e
     except CLIError as e:
         print(f"Hata: {e}", file=sys.stderr)
         return e.code
