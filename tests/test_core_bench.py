@@ -20,6 +20,16 @@ def test_prune_drops_torn_and_error_rows(tmp_path):
     assert prune_jsonl(tmp_path / "missing.jsonl", "kepid") == set()
 
 
+def test_line_cut_inside_a_multibyte_character_is_torn(tmp_path):
+    p = tmp_path / "r.jsonl"
+    whole = json.dumps({"kepid": 1, "error": None, "s": "ş"}, ensure_ascii=False).encode() + b"\n"
+    p.write_bytes(whole + '{"kepid": 2, "status": "İ'.encode()[:-1])
+    assert prune_jsonl(p, "kepid") == {1}
+    assert p.read_bytes().splitlines() == whole.splitlines()
+    p.write_bytes(b'{"kepid": 2, "error": null, "s": "\xc4"}\n' + whole)  # ortada bozuk bayt: satır onarılmaz, düşer
+    assert prune_jsonl(p, "kepid") == {1}
+
+
 def test_append_jsonl_roundtrip(tmp_path):
     p = tmp_path / "a.jsonl"
     append_jsonl(p, {"kepid": 5, "t": "ğ"})

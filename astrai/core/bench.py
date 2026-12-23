@@ -31,7 +31,7 @@ def prune_jsonl(path: Path, key: str, coerce=None) -> set:
     if not path.exists():
         return set()
     kept, done = [], set()
-    with open(path, encoding="utf-8") as f:
+    with open(path, "rb") as f:  # bayt: çok baytlı bir karakterin ortasında kesilen satır da yalnız kendini düşürür
         for line in f:
             try:
                 row = json.loads(line)

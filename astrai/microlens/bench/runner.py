@@ -242,7 +242,7 @@ def _existing_rows(out: Path) -> list[dict]:
     if not Path(out).exists():
         return []
     rows = []
-    with open(out, encoding="utf-8") as f:
+    with open(out, "rb") as f:  # bkz. prune_jsonl: satır çok baytlı bir karakterin ortasında kesilmiş olabilir
         for line in f:
             try:
                 row = json.loads(line)

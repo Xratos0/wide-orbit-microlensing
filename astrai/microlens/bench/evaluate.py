@@ -60,7 +60,7 @@ def load_rows(paths) -> list[dict]:
     """JSONL'leri okur; tekrarlanan event_id'de sonuncusu kalır. Yırtık satırlar atlanır."""
     by_id: dict[str, dict] = {}
     for p in paths:
-        with open(p, encoding="utf-8") as f:
+        with open(p, "rb") as f:
             for line in f:
                 try:
                     row = json.loads(line)

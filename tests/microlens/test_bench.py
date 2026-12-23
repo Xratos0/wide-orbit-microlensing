@@ -430,6 +430,15 @@ def test_main_refuses_old_feature_version_rows(tmp_path, monkeypatch, old):
     assert out.read_text(encoding="utf-8") == text            # dosyaya dokunulmadı
 
 
+def test_main_resumes_after_a_line_cut_inside_a_multibyte_character(tmp_path, monkeypatch):
+    out = tmp_path / "rows.jsonl"
+    whole = json.dumps({"event_id": "a", "error": None, "feat_version": 2}).encode() + b"\n"
+    out.write_bytes(whole + '{"event_id": "b", "error": "iş'.encode()[:-1])
+    assert set(evaluate.load_rows([out])[0]) == {"event_id", "error", "feat_version"}
+    _runner_main(tmp_path, monkeypatch, ["a", "b"], ["a", "b"])
+    assert [json.loads(x)["event_id"] for x in out.read_text(encoding="utf-8").splitlines()] == ["a", "b"]
+
+
 def test_main_resumes_over_old_error_rows(tmp_path, monkeypatch):
     out = tmp_path / "rows.jsonl"
     out.write_text(json.dumps({"event_id": "a", "error": "boom"}) + "\n", encoding="utf-8")
