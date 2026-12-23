@@ -27,6 +27,7 @@ _FASTMATH = {"reassoc", "nsz", "contract", "arcp"}
 # kesitte tE = 500 gibi) bu fark basamak kaybeder ve sahte bir χ² çukuru üretebilir; oran bu
 # değerin altına inince toplamlar Ā etrafında ikinci bir geçişle yeniden alınır.
 _CANCEL_RATIO = 1e-3
+_INSERTION_MAX = 64  # daha kalabalık kutuda birleştirmeli sıralama (O(n²)'den kaçınmak için)
 _GRID_BLOCK = 2048  # ızgara: 35 modelin hepsi aynı blok önbellekteyken hesaplanır
 
 
@@ -110,6 +111,29 @@ def pspl_grid(t, w, wfc, sw, swfc, fmean, chi2_flat, t0, u0s, tEs):
         out[k] = _close(t, w, wfc, sw, swfc, fmean, chi2_flat, t0, u0s[k], tEs[k],
                         acc[k, 0], acc[k, 1], acc[k, 2])[0]
     return out
+
+
+@_jit()
+def order_in_bins(idx, mag):
+    """np.lexsort((mag, idx)) ile aynı sıra; idx artan olmalı (kararlı, kutu kutu sıralama)."""
+    n = idx.size
+    order = np.arange(n)
+    lo = 0
+    while lo < n:
+        hi = lo + 1
+        while hi < n and idx[hi] == idx[lo]:
+            hi += 1
+        if hi - lo > _INSERTION_MAX:
+            order[lo:hi] = lo + np.argsort(mag[lo:hi], kind="mergesort")
+        else:
+            for i in range(lo + 1, hi):
+                k, v = i, mag[i]
+                while k > lo and mag[order[k - 1]] > v:
+                    order[k] = order[k - 1]
+                    k -= 1
+                order[k] = i
+        lo = hi
+    return order
 
 
 # --- Dayanıklı fitin adım denklemi ---------------------------------------------------------------
@@ -214,4 +238,5 @@ def warm_up() -> None:
     args = (t, one, one, 8.0, 8.0, 1.0, 1.0, 0.0)
     pspl_solve(*args, 0.5, 1.0)
     pspl_grid(*args, np.array([0.5]), np.array([1.0]))
+    order_in_bins(np.repeat(np.arange(2), 4), one)
     robust_step(t, one, one, 0.0, 0.5, 1.0, 1.0, 0.0, 2.0)

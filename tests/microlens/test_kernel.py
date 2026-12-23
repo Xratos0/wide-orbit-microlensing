@@ -155,3 +155,12 @@ def test_robust_step_is_the_full_weighted_system(n):
     np.testing.assert_allclose(R.T @ qf / scale, Jw.T @ fw / scale, atol=1e-9 * np.linalg.norm(fw))
     want = 0.5 * F.ROBUST_F_SCALE ** 2 * float(np.sum(2.0 * (np.sqrt(1.0 + z) - 1.0)))
     assert cost == pytest.approx(want, rel=1e-10)
+
+
+@needs_numba
+def test_order_in_bins_equals_lexsort():
+    rng = np.random.default_rng(0)
+    for n, k in ((1, 1), (50, 7), (5000, 400), (3000, 3)):         # 3 kutu: birleştirmeli sıralama yolu
+        idx = np.sort(rng.integers(0, k, n))
+        mag = np.round(rng.normal(20.0, 0.5, n), 1)                  # çok sayıda eşitlik: kararlılık
+        assert np.array_equal(_kernel.order_in_bins(idx, mag), np.lexsort((mag, idx)))

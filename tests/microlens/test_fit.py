@@ -350,3 +350,30 @@ def test_evaluation_limit_with_reproduced_chi2_is_converged(monkeypatch):
 def test_evaluation_limit_with_moving_chi2_is_not_converged(monkeypatch):
     _limit_hit(monkeypatch, 5.0)
     assert not fit_pspl(make_pspl(u0=0.1, tE=20)).converged
+
+
+def _slow_band_mask(names, band):
+    names = np.asarray(names).astype(str)
+    if band is None:
+        vals, counts = np.unique(names, return_counts=True)
+        band = str(vals[np.argmax(counts)])
+    return names == band
+
+
+@pytest.mark.parametrize("names", [
+    np.array(["F146"] * 5 + ["F087"] * 3 + ["F146"], dtype=object),
+    np.array(["b", "a", "b", "a", "c"], dtype=object),       # eşitlik: alfabetik ilk
+    np.array(["b", "a", "b", "a", "c"]),                      # sabit uzunluklu metin
+    np.array([1, 2, 2, 1, 2]),                                # metin değil
+    np.array(["x", 1, 1, "1"], dtype=object),                 # karışık
+    np.array([f"B{i % 40:02d}" for i in range(100)]),         # çok bant
+    np.array(["tek"], dtype=object),
+])
+def test_band_mask_same_as_sorting_all_names(names):
+    from astrai.microlens.fit import _band_mask
+
+    n = len(names)
+    lc = MLLightCurve("e", np.arange(float(n)), np.full(n, 20.0), np.full(n, 0.01), names)
+    for band in (None, "a", "F087", "1", "yok"):
+        got = _band_mask(lc, band)
+        assert got.dtype == bool and np.array_equal(got, _slow_band_mask(names, band)), band

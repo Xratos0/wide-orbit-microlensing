@@ -19,6 +19,7 @@ TE_BOUNDS = (0.05, 500.0)  # gün
 # Nelder-Mead ile optimize edilir, en iyisi bir kez daha yeniden başlatılır.
 BIN_WIDTHS = (0.1, 1.0)  # gün: kısa olaylar için dar, zayıf uzun olaylar için geniş kutu
 MIN_BIN_PTS = 3
+MAX_FAST_BANDS = 16  # _masks_by_name: daha çok farklı ad varsa genel (sıralayan) yol
 N_CAND_PER_WIDTH = 3
 T0_SEP_DAYS = 5.0  # adaylar arası en küçük ayrım
 U0_GRID = (0.01, 0.05, 0.15, 0.4, 1.0)
@@ -59,13 +60,36 @@ class PSPLFit:
 
 
 def _band_mask(lc: MLLightCurve, band: str | None) -> np.ndarray:
-    names = np.asarray(lc.band).astype(str)
+    names = np.asarray(lc.band)
     if names.size == 0:
         return np.zeros(0, dtype=bool)
+    masks = _masks_by_name(names)
+    if masks is not None:
+        if band is None:  # en çok nokta; eşitlikte alfabetik ilk (aşağıdaki np.unique ile aynı)
+            band = min(masks, key=lambda k: (-np.count_nonzero(masks[k]), k))
+        return masks[band] if band in masks else np.zeros(names.size, dtype=bool)
+    names = names.astype(str)
     if band is None:  # varsayılan: en çok noktası olan bant
         vals, counts = np.unique(names, return_counts=True)
         band = str(vals[np.argmax(counts)])
     return names == band
+
+
+def _masks_by_name(names: np.ndarray) -> dict[str, np.ndarray] | None:
+    """Bant adı → maske. Bir eğride birkaç bant olduğu için ad başına tek karşılaştırma, ~50 bin
+    metni sıralamaktan çok daha ucuzdur. Metin olmayan ya da çok çeşitli adlarda None."""
+    masks: dict[str, np.ndarray] = {}
+    rest = np.arange(names.size)  # henüz bir ada bağlanmamış noktalar
+    while rest.size:
+        name = names[rest[0]]
+        if not isinstance(name, str) or len(masks) == MAX_FAST_BANDS:
+            return None
+        hit = names[rest] == name
+        m = np.zeros(names.size, dtype=bool)
+        m[rest[hit]] = True
+        masks[str(name)] = m
+        rest = rest[~hit]
+    return masks
 
 
 def _failed(chi2_flat: float, n: int) -> PSPLFit:
@@ -128,7 +152,10 @@ def _brightest_bins(t: np.ndarray, mag: np.ndarray, width: float) -> tuple[np.nd
     """width günlük kutuların (en az MIN_BIN_PTS nokta) ortalama zamanı ve medyan mag'ı,
     parlaktan sönüğe sıralı. t artan sıralıdır (şema garantisi)."""
     idx = np.floor((t - t[0]) / width).astype(np.int64)
-    order = np.lexsort((mag, idx))  # kutular bitişik kalır, kutu içinde mag artan
+    if _kernel.active():  # idx zaten artan: yalnız kutu içi sıralama yeter, sonuç lexsort ile aynı
+        order = _kernel.order_in_bins(idx, mag)
+    else:
+        order = np.lexsort((mag, idx))  # kutular bitişik kalır, kutu içinde mag artan
     ms, ids = mag[order], idx[order]
     starts = np.flatnonzero(np.r_[True, ids[1:] != ids[:-1]])
     counts = np.diff(np.r_[starts, len(ids)])
