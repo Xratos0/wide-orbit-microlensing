@@ -239,6 +239,21 @@ def test_footer_read_missing_or_empty_event(cache_file):
         assert e.value.code == 3
 
 
+@pytest.mark.parametrize("eid", ["ev-1", "yok"])
+def test_cache_file_without_a_column_gives_the_schema_error(cache_file, tmp_path, eid):
+    import pyarrow.parquet as pq
+
+    from astrai.microlens import cli
+    p = tmp_path / "eksik.parquet"
+    t = pq.read_table(cache_file).drop_columns(["mag_err"])
+    footer = {k: v for k, v in pq.read_metadata(cache_file).metadata.items() if k.startswith(b"astrai.")}
+    assert b"astrai.event_ids" in footer
+    pq.write_table(t.replace_schema_metadata(footer), p, row_group_size=100)
+    with pytest.raises(cli.CLIError, match="Beklenen kolonlar") as e:
+        cli.load_curve(p, eid)
+    assert e.value.code == 1
+
+
 @pytest.mark.parametrize("broken", ["lengths", "order", "duplicate", "absent"])
 def test_inconsistent_footer_falls_back_to_filtered_read(cache_file, tmp_path, broken):
     import pyarrow.parquet as pq

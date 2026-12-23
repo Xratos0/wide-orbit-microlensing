@@ -63,10 +63,13 @@ def _read_by_footer(path: Path, event_id: str) -> pd.DataFrame | None:
     """Önbellek dosyasından yalnız olayın satır gruplarını okur (tek olay için ~1 GB taramak yerine).
 
     Footer'daki astrai.event_ids / astrai.lengths satır aralığını verir; etiket ve gerçek değer
-    anahtarları çözülmez. Footer yoksa ya da dosyayla tutarsızsa None (çağıran süzerek okur)."""
+    anahtarları çözülmez. Footer yoksa, dosyayla tutarsızsa ya da kolon eksikse None (çağıran süzerek
+    okur; eksik kolonda o okuma hata verir, read_row_groups ise sessizce atlar)."""
     with pq.ParquetFile(path) as pf:
         kv = pf.metadata.metadata or {}
         if b"astrai.event_ids" not in kv or b"astrai.lengths" not in kv:
+            return None
+        if not set(COLUMNS) <= set(pf.schema_arrow.names):
             return None
         ids, lens = json.loads(kv[b"astrai.event_ids"]), json.loads(kv[b"astrai.lengths"])
         if len(ids) != len(lens) or sum(lens) != pf.metadata.num_rows or len(set(ids)) != len(ids):
