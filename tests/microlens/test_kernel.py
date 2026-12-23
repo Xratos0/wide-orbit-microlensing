@@ -121,3 +121,37 @@ def test_numpy_path_works_without_numba(monkeypatch):
     monkeypatch.setattr(F, "_kernel", m)
     f = F.fit_pspl(CURVES["pspl"]())
     assert f.converged and abs(f.tE / 20.0 - 1.0) < 0.05
+
+
+@needs_numba
+@pytest.mark.parametrize("n", [7, 300, 1024, 1027, 5000])
+def test_robust_step_is_the_full_weighted_system(n):
+    """R ve Qᵀf, ağırlıklı n × 5 sistemle aynı JᵀJ ve Jᵀf'i verir; kayıp scipy'nin soft_l1'i."""
+    lc = CURVES["pspl"]()
+    i0 = max(0, int(np.argmin(lc.mag)) - n // 2)
+    s = slice(i0, i0 + n)
+    d = _data(MLLightCurve("e", lc.t[s], lc.mag[s], lc.mag_err[s], lc.band[s]))
+    assert d.n == n
+    isig = np.sqrt(d.w)
+    t0, u0, tE, fs, fb = 36.02, 0.12, 18.0, 0.6, 0.4
+    R, qf, cost = _kernel.robust_step(d.t, d.flux, isig, t0, u0, tE, fs, fb, F.ROBUST_F_SCALE)
+
+    tau = (d.t - t0) / tE
+    u2 = u0 * u0 + tau * tau
+    dadu_u = -8.0 / (u2 * (u2 + 4.0)) ** 1.5
+    a = F._magnification(d.t, t0, u0, tE)
+    ln10 = np.log(10.0)
+    J = -isig[:, None] * np.column_stack([fs * dadu_u * (-tau / tE), fs * dadu_u * u0 * u0 * ln10,
+                                          fs * dadu_u * (-tau * tau) * ln10, a, np.ones(n)])
+    r = (d.flux - fs * a - fb) * isig
+    z = (r / F.ROBUST_F_SCALE) ** 2
+    rho1 = (1.0 + z) ** -0.5                                   # scipy scale_for_robust_loss_function
+    js = np.sqrt(rho1 - z * (1.0 + z) ** -1.5)
+    Jw, fw = J * js[:, None], r * rho1 / js
+    assert np.allclose(np.tril(R, -1), 0.0)
+    scale = np.linalg.norm(Jw, axis=0)
+    np.testing.assert_allclose(R.T @ R / np.outer(scale, scale), Jw.T @ Jw / np.outer(scale, scale),
+                               atol=1e-11)
+    np.testing.assert_allclose(R.T @ qf / scale, Jw.T @ fw / scale, atol=1e-9 * np.linalg.norm(fw))
+    want = 0.5 * F.ROBUST_F_SCALE ** 2 * float(np.sum(2.0 * (np.sqrt(1.0 + z) - 1.0)))
+    assert cost == pytest.approx(want, rel=1e-10)

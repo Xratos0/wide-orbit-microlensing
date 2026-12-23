@@ -112,32 +112,94 @@ def pspl_grid(t, w, wfc, sw, swfc, fmean, chi2_flat, t0, u0s, tEs):
     return out
 
 
-# Dayanıklı fitin artığı ve Jacobian'ı: eleman eleman, toplama yok; fastmath gerekmez.
-@_jit()
-def pspl_residual(t, flux, isig, t0, u0, tE, fs, fb, out):
-    """out = (akı − (fs·A + fb))/σ."""
-    u02 = u0 * u0
-    for i in range(t.size):
-        tau = (t[i] - t0) / tE
-        u2 = u02 + tau * tau
-        out[i] = (flux[i] - (fs * ((u2 + 2.0) / math.sqrt(u2 * (u2 + 4.0))) + fb)) * isig[i]
-    return out
+# --- Dayanıklı fitin adım denklemi ---------------------------------------------------------------
+# scipy'nin güven bölgesi çözücüsü her adımda n × 5'lik ağırlıklı Jacobian J ile artık f'i yalnız
+# ‖J·s‖, Jᵀf ve J'nin tekil değer ayrışımı üzerinden kullanır; J = Q·R için R ve Qᵀf bunların
+# hepsini yuvarlama düzeyinde aynı verir. [J | f] bloklar halinde Householder yansıtmalarıyla 6 × 6'ya
+# indirilir (JᵀJ kurulmaz: koşul sayısı karesine çıkmaz). Çözücü, başlangıçlar ve durma kuralı değişmez.
+# Tek fark: scipy'nin tam rank eşiği satır sayısıyla ölçeklenir (EPS·m·s₀), burada m = 6'dır; yalnız
+# tekil değer oranı 1e-15 ile 1e-11 arasındayken başka dal seçilebilir (ölçülen 816 başlangıçta
+# durum, nfev ve njev tam boy sistemle aynı).
+_QR_BLOCK = 1024
+_EPS = 2.220446049250313e-16  # scipy'nin J_scale alt sınırı
+
+
+@_jit(fastmath=_FASTMATH)
+def _dot(a, b):
+    s = 0.0
+    for i in range(a.size):
+        s += a[i] * b[i]
+    return s
+
+
+@_jit(fastmath=_FASTMATH)
+def _sum(a):
+    s = 0.0
+    for i in range(a.size):
+        s += a[i]
+    return s
+
+
+@_jit(fastmath=_FASTMATH)
+def _axpy(c, x, y):
+    for i in range(x.size):
+        y[i] += c * x[i]
 
 
 @_jit()
-def pspl_jacobian(t, isig, t0, u0, tE, fs, out):
-    """Artığın [t0, log10 u0, log10 tE, fs, fb] türevi (n × 5): fit._robust'taki analitik form."""
-    u02, ln10 = u0 * u0, math.log(10.0)
-    for i in range(t.size):
-        tau = (t[i] - t0) / tE
-        u2 = u02 + tau * tau
-        p = u2 * (u2 + 4.0)
-        s = math.sqrt(p)
-        k = -isig[i]
-        g = k * (fs * -8.0 / (p * s))  # fs · dA/du / u = −8·fs / (u² (u² + 4))^1,5
-        out[i, 0] = g * (-tau / tE)
-        out[i, 1] = g * (u02 * ln10)
-        out[i, 2] = g * (-tau * tau * ln10)
-        out[i, 3] = k * ((u2 + 2.0) / s)
-        out[i, 4] = k
-    return out
+def _triangularize(W, m):
+    """W'nin satırları matrisin sütunlarıdır (ilk m eleman dolu); yerinde üst üçgene indirger."""
+    k = W.shape[0]
+    for j in range(min(k, m)):
+        a = W[j, j:m]
+        s = math.sqrt(_dot(a, a))
+        if s == 0.0:
+            continue
+        r = -s if a[0] > 0.0 else s
+        a[0] -= r
+        c = -2.0 / _dot(a, a)
+        for i in range(j + 1, k):
+            b = W[i, j:m]
+            _axpy(c * _dot(a, b), a, b)
+        a[:] = 0.0
+        a[0] = r
+
+
+@_jit()
+def robust_step(t, flux, isig, t0, u0, tE, fs, fb, f_scale):
+    """(R 5 × 5, Qᵀf, kayıp): soft_l1 ile ağırlıklanmış J ve f'in sıkıştırılmışı.
+
+    r ve J fit._robust'taki residual / jac ile aynı formül; ağırlıklar scipy'nin
+    scale_for_robust_loss_function'ı (z = (r/C)², ρ = 2(√(1+z) − 1)); kayıp = ½·C²·Σρ(z)."""
+    n, u02, ln10 = t.size, u0 * u0, math.log(10.0)
+    W, rho = np.zeros((6, _QR_BLOCK + 6)), np.empty(_QR_BLOCK)
+    loss, top = 0.0, 0
+    for lo in range(0, n, _QR_BLOCK):
+        tb, yb, sb = t[lo:lo + _QR_BLOCK], flux[lo:lo + _QR_BLOCK], isig[lo:lo + _QR_BLOCK]
+        m = tb.size
+        w0, w1, w2 = W[0, top:top + m], W[1, top:top + m], W[2, top:top + m]
+        w3, w4, w5 = W[3, top:top + m], W[4, top:top + m], W[5, top:top + m]
+        for i in range(m):
+            tau = (tb[i] - t0) / tE
+            u2 = u02 + tau * tau
+            p = u2 * (u2 + 4.0)
+            s = math.sqrt(p)
+            a = (u2 + 2.0) / s
+            r = (yb[i] - (fs * a + fb)) * sb[i]
+            z = r / f_scale
+            q = 1.0 + z * z
+            rq = math.sqrt(q)
+            rho[i] = rq - 1.0
+            js = math.sqrt(max(1.0 / (q * rq), _EPS))
+            k = -sb[i] * js
+            g = k * (fs * -8.0 / (p * s))
+            w0[i] = g * (-tau / tE)
+            w1[i] = g * (u02 * ln10)
+            w2[i] = g * (-tau * tau * ln10)
+            w3[i] = k * a
+            w4[i] = k
+            w5[i] = r / (rq * js)
+        loss += _sum(rho[:m])
+        _triangularize(W, top + m)
+        top = 6
+    return W[:5, :5].T.copy(), W[5, :5].copy(), loss * f_scale * f_scale

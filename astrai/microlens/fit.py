@@ -344,6 +344,40 @@ def _usable_start(f: PSPLFit | None) -> bool:
     return all(np.isfinite(v) for v in vals) and f.u0 > 0 and f.tE > 0
 
 
+def _compressed(d: _Data):
+    """_robust'un (artık, Jacobian) çifti, least_squares'e 6 satırlık eşdeğer sistemle.
+
+    Artık vektörü [Qᵀf (5), √(2·kayıp)], Jacobian [R; 0] (bkz. _kernel.robust_step). Çözücü tam
+    boydaki dizilerle aynı eğimi, aynı adımı ve (_carried_cost ile) aynı kaybı görür."""
+    isig, last = np.sqrt(d.w), {}
+
+    def step(p):
+        key = p.tobytes()
+        if key not in last:  # jac(x), aynı x'teki son fun(x) hesabını kullanır
+            t0, lu, lte, fs, fb = p.tolist()
+            last.clear()
+            last[key] = _kernel.robust_step(d.t, d.flux, isig, t0, 10.0 ** lu, 10.0 ** lte, fs, fb,
+                                            ROBUST_F_SCALE)
+        return last[key]
+
+    def fun(p):
+        _, qf, cost = step(p)
+        return np.append(qf, math.sqrt(2.0 * cost) if cost >= 0.0 else float("nan"))
+
+    def jac(p):
+        return np.vstack([step(p)[0], np.zeros(5)])
+
+    return fun, jac
+
+
+def _carried_cost(z: np.ndarray) -> np.ndarray:
+    """least_squares `loss`u: kayıp yalnız son satırdan okunur; ağırlıklar zaten uygulanmış (ρ' = 1)."""
+    rho = np.zeros((3, z.size))
+    rho[0, -1] = z[-1]
+    rho[1] = 1.0
+    return rho
+
+
 def _robust(d: _Data, start: PSPLFit | None, grid: list) -> PSPLFit:
     t, flux = d.t, d.flux
     sig = 1.0 / np.sqrt(d.w)
@@ -352,7 +386,7 @@ def _robust(d: _Data, start: PSPLFit | None, grid: list) -> PSPLFit:
     hi = np.array([np.inf, np.log10(U0_BOUNDS[1]), np.log10(TE_BOUNDS[1]), np.inf, np.inf])
     ln10 = np.log(10.0)
 
-    def fun(p):
+    def residual(p):
         return (flux - (p[3] * _magnification(t, p[0], 10.0 ** p[1], 10.0 ** p[2]) + p[4])) / sig
 
     def jac(p):
@@ -372,18 +406,9 @@ def _robust(d: _Data, start: PSPLFit | None, grid: list) -> PSPLFit:
         jm[:, 4] = 1.0
         return -jm / sig[:, None]
 
-    if _kernel.active():  # aynı artık ve Jacobian, ara dizi olmadan
-        isig = np.sqrt(d.w)
-
-        def fun(p):  # noqa: F811
-            t0, lu, lte, fs, fb = p.tolist()
-            return _kernel.pspl_residual(t, flux, isig, t0, 10.0 ** lu, 10.0 ** lte, fs, fb,
-                                         np.empty(t.size))
-
-        def jac(p):  # noqa: F811
-            t0, lu, lte, fs, _ = p.tolist()
-            return _kernel.pspl_jacobian(t, isig, t0, 10.0 ** lu, 10.0 ** lte, fs,
-                                         np.empty((t.size, 5)))
+    fun, loss, f_scale = residual, "soft_l1", ROBUST_F_SCALE
+    if _kernel.active():
+        fun, jac, loss, f_scale = *_compressed(d), _carried_cost, 1.0
 
     x0s = []
     if _usable_start(start):
@@ -405,15 +430,15 @@ def _robust(d: _Data, start: PSPLFit | None, grid: list) -> PSPLFit:
             x0[4] = eps * max(abs(x0[3]), d.fmean, 1e-300)
         if not np.all(np.isfinite(x0)):
             continue
-        r = least_squares(fun, x0, jac=jac, bounds=(lo, hi), loss="soft_l1",
-                          f_scale=ROBUST_F_SCALE, x_scale="jac", max_nfev=ROBUST_MAX_NFEV,
+        r = least_squares(fun, x0, jac=jac, bounds=(lo, hi), loss=loss,
+                          f_scale=f_scale, x_scale="jac", max_nfev=ROBUST_MAX_NFEV,
                           ftol=ROBUST_TOL, xtol=ROBUST_TOL)
         if np.isfinite(r.cost) and (best is None or r.cost < best.cost):
             best = r
     if best is None:
         return _failed(d.chi2_flat, d.n)
     x = best.x
-    res = fun(x)
+    res = residual(x)
     c = float(res @ res)
     ok = bool(best.status > 0) and bool(np.all(np.isfinite(x))) and np.isfinite(c)
     edge = np.minimum(np.abs(x[1:3] - lo[1:3]), np.abs(x[1:3] - hi[1:3]))
