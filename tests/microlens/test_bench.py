@@ -1,5 +1,7 @@
 """Kör benchmark: bölme, ağır geçiş, ucuz geçiş, metrikler, devam etme."""
 import json
+import os
+import threading
 
 import numpy as np
 import pandas as pd
@@ -338,24 +340,120 @@ def test_error_row_keeps_truth_and_group():
     assert row["cuts"] == {} and row["error"].startswith("ValueError")
 
 
-def test_crashed_worker_row_keeps_truth_and_group(tmp_path, monkeypatch):
-    class _Res:
-        def get(self):
-            raise RuntimeError("işçi öldü")
+# İşçi süreçlerinde çalışan sahte işler: üst düzey olmalı (süreçlere adla gönderilir).
 
-    class _Pool:
-        def __init__(self, n): pass
-        def apply_async(self, fn, args): return _Res()
-        def close(self): pass
-        def join(self): pass
+def _ok_row(label, split, group):
+    return {"event_id": label.event_id, "split": split, "truth_cls": label.cls.value, "group": group,
+            "cuts": {}, "runtime_s": 0.0, "error": None, "feat_version": 2}
 
-    monkeypatch.setattr(runner.mp, "Pool", _Pool)
+
+def _work_raises(args):
+    raise RuntimeError("işçi hatası")
+
+
+def _work_kills_bad(args):
+    """Kimliği "bad" ile başlayan olay süreci öldürür (bellek yetersizliğindeki gibi, istisnasız)."""
+    _, label, split, group = args
+    if label.event_id.startswith("bad"):
+        os._exit(9)
+    return _ok_row(label, split, group)
+
+
+def _run_pool(tmp_path, monkeypatch, work, ids, workers=2, timeout=120):
+    """run_events'i ayrı iş parçacığında koşar; takılırsa test beklemeden düşer."""
+    monkeypatch.setattr(runner, "_work", work)
     out = tmp_path / "rows.jsonl"
-    ev = [(make_flat(cadence_min=600.0, event_id="e1"), _label("e1", MLClass.PLANETARY_ANOMALY))]
-    runner.run_events(iter(ev), {"e1": ("dev", "ml-9")}, out, workers=2)
-    row = json.loads(out.read_text(encoding="utf-8"))
-    assert row["truth_cls"] == "planetary_anomaly" and row["group"] == "ml-9" and row["split"] == "dev"
+    events = [(make_flat(cadence_min=600.0, event_id=e), _label(e, MLClass.PLANETARY_ANOMALY)) for e in ids]
+    meta = {e: ("dev", f"g-{e}") for e in ids}
+    box = {}
+
+    def go():
+        try:
+            box["n"] = runner.run_events(iter(events), meta, out, workers=workers)
+        except BaseException as e:  # noqa: BLE001 - ana iş parçacığına taşınır
+            box["err"] = e
+
+    th = threading.Thread(target=go, daemon=True)
+    th.start()
+    th.join(timeout)
+    assert not th.is_alive(), "run_events takıldı"
+    rows = {}
+    for line in out.read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        assert r["event_id"] not in rows                      # olay başına tek satır
+        rows[r["event_id"]] = r
+    return box, rows
+
+
+def test_crashed_worker_row_keeps_truth_and_group(tmp_path, monkeypatch):
+    box, rows = _run_pool(tmp_path, monkeypatch, _work_raises, ["e1"])
+    row = rows["e1"]
+    assert box["n"] == 1
+    assert row["truth_cls"] == "planetary_anomaly" and row["group"] == "g-e1" and row["split"] == "dev"
     assert row["error"].startswith("RuntimeError")
+
+
+def test_killed_worker_does_not_hang_and_only_the_culprit_fails(tmp_path, monkeypatch):
+    ids = ["e0", "e1", "bad", "e2", "e3", "e4", "e5", "e6"]
+    box, rows = _run_pool(tmp_path, monkeypatch, _work_kills_bad, ids)
+    assert box == {"n": len(ids)} and set(rows) == set(ids)
+    assert [e for e in ids if rows[e]["error"]] == ["bad"]
+    bad = rows["bad"]
+    assert bad["error"].startswith("BrokenProcessPool")
+    assert bad["truth_cls"] == "planetary_anomaly" and bad["group"] == "g-bad" and bad["split"] == "dev"
+
+
+def test_run_stops_when_workers_keep_dying(tmp_path, monkeypatch):
+    ids = [f"bad{i}" for i in range(8)]
+    box, rows = _run_pool(tmp_path, monkeypatch, _work_kills_bad, ids)
+    assert isinstance(box["err"], runner.WorkersKeepDying) and "durduruldu" in str(box["err"])
+    assert len(rows) == runner.MAX_CONSECUTIVE_BREAKS and all(r["error"] for r in rows.values())
+
+
+# --- Koşucu ana komutu: sürüm denetimi, eksik hedef ---------------------------------------------
+
+def _runner_main(tmp_path, monkeypatch, target_ids, stream_ids, *extra):
+    targets = tmp_path / "targets.csv"
+    pd.DataFrame({"event_id": target_ids, "cls": "single_lens", "group": "g", "split": "dev"}).to_csv(
+        targets, index=False)
+    monkeypatch.setattr(runner, "iter_events", lambda *a: iter(
+        [(make_flat(cadence_min=600.0, event_id=e), _label(e, MLClass.SINGLE_LENS)) for e in stream_ids]))
+    monkeypatch.setattr(runner, "run_event", lambda lc, label, split, group=None: _ok_row(label, split, group))
+    out = tmp_path / "rows.jsonl"
+    runner.main(["--targets", str(targets), "--split", "dev", "--out", str(out), *extra])
+    return out
+
+
+def test_main_reports_missing_targets(tmp_path, monkeypatch):
+    with pytest.raises(SystemExit) as e:
+        _runner_main(tmp_path, monkeypatch, ["a", "b", "c"], ["a", "z"])
+    msg = str(e.value.code)
+    assert "UYARI: 2 hedef olay önbellekte bulunamadı" in msg and "--n-per-class 1500" in msg
+    assert json.loads((tmp_path / "rows.jsonl").read_text(encoding="utf-8"))["event_id"] == "a"
+
+
+def test_main_complete_run_and_limited_run_succeed(tmp_path, monkeypatch):
+    _runner_main(tmp_path, monkeypatch, ["a", "b"], ["a", "b"])
+    (tmp_path / "rows.jsonl").unlink()
+    _runner_main(tmp_path, monkeypatch, ["a", "b", "c"], ["a", "b", "c"], "--limit", "1")
+
+
+@pytest.mark.parametrize("old", [{}, {"feat_version": 1}])
+def test_main_refuses_old_feature_version_rows(tmp_path, monkeypatch, old):
+    out = tmp_path / "rows.jsonl"
+    text = json.dumps({"event_id": "a", "error": None, **old}) + "\n" + '{"event_id": "b", "err'
+    out.write_text(text, encoding="utf-8")
+    with pytest.raises(SystemExit) as e:
+        _runner_main(tmp_path, monkeypatch, ["a", "b"], ["a", "b"])
+    assert "--out için yeni bir yol" in str(e.value.code)
+    assert out.read_text(encoding="utf-8") == text            # dosyaya dokunulmadı
+
+
+def test_main_resumes_over_old_error_rows(tmp_path, monkeypatch):
+    out = tmp_path / "rows.jsonl"
+    out.write_text(json.dumps({"event_id": "a", "error": "boom"}) + "\n", encoding="utf-8")
+    _runner_main(tmp_path, monkeypatch, ["a"], ["a"])
+    assert json.loads(out.read_text(encoding="utf-8"))["error"] is None
 
 
 def test_too_few_groups_falls_back_to_event_bootstrap():

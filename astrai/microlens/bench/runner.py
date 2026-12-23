@@ -12,16 +12,20 @@ atlanır), converged, usable, tE, at_bound, chi2 ve robust_used (sürüm 2 alanl
 from __future__ import annotations
 
 import argparse
+import json
 import math
-import multiprocessing as mp
+import sys
 import time
 from collections import deque
+from concurrent.futures import Future, ProcessPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-import pandas as pd
 
 from astrai.core.bench import append_jsonl, prune_jsonl
+from astrai.microlens import _kernel
 from astrai.microlens.cadence import truncate
 from astrai.microlens.console import utf8_console
 from astrai.microlens.features import FEATURE_VERSION, _usable, extract, is_event, robust_used
@@ -31,6 +35,7 @@ from astrai.microlens.schema import MLLabel, MLLightCurve
 MIN_CUT_POINTS = 20
 CUT_OFFSETS = {"m5": -5.0, "0": 0.0, "p5": 5.0}
 CUT_NAMES = ("full", *CUT_OFFSETS)
+MAX_CONSECUTIVE_BREAKS = 3  # art arda bu kadar olay işçi sürecini düşürürse koşu durur
 FIT_FIELDS = ("t0", "u0", "tE", "fs", "fb", "chi2", "chi2_flat", "dof", "converged", "at_bound")
 
 
@@ -95,51 +100,165 @@ def _error_row(eid: str, split: str, err: Exception, truth_cls: str | None = Non
             "runtime_s": None, "error": f"{type(err).__name__}: {err}", "feat_version": FEATURE_VERSION}
 
 
+class WorkersKeepDying(RuntimeError):
+    """İşçi süreçleri olaydan bağımsız olarak düşüyor (ör. bellek yetmiyor): koşuyu sürdürmek anlamsız."""
+
+
+@dataclass
+class _Job:
+    args: tuple  # (lc, label, split, group); havuz çökerse yeniden gönderilir
+    future: Future | None = None
+
+
+class _Pool:
+    """İşçi süreci ölünce (ör. bellek yetersizliği) takılmayan sıralı havuz.
+
+    multiprocessing.Pool ölen işçinin görevini hiç tamamlamaz ve get() sonsuza dek bekler.
+    ProcessPoolExecutor ise o anda bekleyen tüm görevleri BrokenProcessPool ile düşürür; hangi
+    olayın işçiyi öldürdüğü belli olmaz. Bu yüzden çökmede bitmemiş olaylar yeni havuzda tek tek
+    koşulur: hata satırı yalnız tek başınayken de havuzu düşüren olaya yazılır."""
+
+    def __init__(self, workers: int, write):
+        self.workers, self.write = workers, write
+        self.pending: deque[_Job] = deque()
+        self.breaks = 0  # art arda, tek başına havuzu düşüren olay sayısı
+        self.ex = ProcessPoolExecutor(workers)
+
+    def submit(self, args: tuple) -> None:
+        job = _Job(args)
+        try:
+            job.future = self.ex.submit(_work, args)
+        except BrokenProcessPool:  # havuz, sonuç beklenmezken çökmüş
+            self._recover()
+            job.future = self.ex.submit(_work, args)
+        self.pending.append(job)
+
+    def drain(self, n_keep: int) -> None:
+        while len(self.pending) > n_keep:
+            job = self.pending[0]
+            try:
+                self._write_result(job)
+            except BrokenProcessPool:
+                self._recover()
+            else:
+                self.pending.popleft()
+
+    def _write_result(self, job: _Job) -> None:
+        """Olayın satırını yazar; havuz çökmüşse BrokenProcessPool fırlatır (satır yazılmaz)."""
+        try:
+            row = job.future.result()
+        except BrokenProcessPool:
+            raise
+        except Exception as e:  # noqa: BLE001 - işçide yakalanmayan Python hatası
+            row = _job_error(job, e)
+        self.write(row)
+        self.breaks = 0
+
+    def _renew(self) -> None:
+        self.ex.shutdown(wait=False, cancel_futures=True)
+        self.ex = ProcessPoolExecutor(self.workers)
+
+    def _recover(self) -> None:
+        jobs, self.pending = self.pending, deque()
+        print(f"UYARI: işçi süreci beklenmedik şekilde sonlandı; {len(jobs)} bekleyen olay tek tek "
+              "yeniden deneniyor.", file=sys.stderr)
+        redo = []
+        for job in jobs:  # önce çökmeden önce bitenler
+            try:
+                self._write_result(job)
+            except BrokenProcessPool:
+                redo.append(job)
+        self._renew()
+        for job in redo:
+            job.future = self.ex.submit(_work, job.args)
+            try:
+                self._write_result(job)
+            except BrokenProcessPool as e:
+                self.write(_job_error(job, e))
+                self.breaks += 1
+                if self.breaks >= MAX_CONSECUTIVE_BREAKS:
+                    raise WorkersKeepDying(
+                        f"İşçi süreci art arda {self.breaks} olayda sonlandı (ör. bellek yetersiz). "
+                        "Koşu durduruldu; daha az --workers ile aynı komut kaldığı yerden devam eder."
+                    ) from e
+                self._renew()
+
+    def close(self, ok: bool) -> None:
+        self.ex.shutdown(wait=ok, cancel_futures=not ok)
+
+
+def _job_error(job: _Job, err: Exception) -> dict:
+    _, label, split, group = job.args
+    return _error_row(label.event_id, split, err, truth_cls=label.cls.value, group=group)
+
+
 def run_events(events, meta: dict[str, tuple[str, str]], out: Path, workers: int = 1,
                limit: int | None = None) -> int:
     """`events`: (MLLightCurve, MLLabel) akışı; `meta`: event_id → (split, grup) yalnızca koşulacaklar.
 
     Çıktıda tamamlanmış olaylar atlanır (hatalı satırlar silinip yeniden denenir). Bellekte en çok
-    ~2×workers eğri bulunur. Bu koşuda yazılan satır sayısını döndürür."""
+    ~2×workers eğri bulunur. Bu koşuda yazılan satır sayısını döndürür. İşçi süreçleri art arda
+    düşerse WorkersKeepDying fırlatır (o ana kadarki satırlar yazılmıştır)."""
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     todo = set(meta) - prune_jsonl(out, key="event_id")
-    pending: deque = deque()
     written = 0
-    pool = mp.Pool(workers) if workers > 1 else None
 
-    def flush(n_keep: int) -> None:
+    def write(row: dict) -> None:
         nonlocal written
-        while len(pending) > n_keep:
-            eid, res, truth_cls = pending.popleft()
-            try:
-                row = res.get() if pool else res
-            except Exception as e:  # noqa: BLE001 - işçi çöktü
-                row = _error_row(
-                    eid, meta[eid][0], e, truth_cls=truth_cls, group=meta[eid][1])
-            append_jsonl(out, row)
-            written += 1
+        append_jsonl(out, row)
+        written += 1
 
+    pool = None
+    if workers > 1 and todo:
+        _kernel.warm_up()  # işçiler aynı çekirdeği aynı anda derlemesin, önbellekten okusun
+        pool = _Pool(workers, write)
+    ok = False
     try:
         for lc, label in events:
-            if not todo or (limit is not None and written + len(pending) >= limit):
+            n_open = len(pool.pending) if pool else 0
+            if not todo or (limit is not None and written + n_open >= limit):
                 break
             if label.event_id not in todo:
                 continue
             todo.discard(label.event_id)
             split, group = meta[label.event_id]
             if pool:
-                pending.append((label.event_id, pool.apply_async(_work, ((lc, label, split, group),)),
-                                label.cls.value))
+                pool.submit((lc, label, split, group))
+                pool.drain(2 * workers)
             else:
-                pending.append((label.event_id, run_event(lc, label, split, group), label.cls.value))
-            flush(2 * workers if pool else 0)
-        flush(0)
+                write(run_event(lc, label, split, group))
+        if pool:
+            pool.drain(0)
+        ok = True
     finally:
         if pool:
-            pool.close()
-            pool.join()
+            pool.close(ok)
     return written
+
+
+def _existing_rows(out: Path) -> list[dict]:
+    """Çıktıdaki geçerli JSON satırları (yırtık satır atlanır)."""
+    if not Path(out).exists():
+        return []
+    rows = []
+    with open(out, encoding="utf-8") as f:
+        for line in f:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(row, dict) and "event_id" in row:
+                rows.append(row)
+    return rows
+
+
+def _refuse_old_version(out: Path) -> None:
+    """prune_jsonl feat_version'a bakmaz: eski sürüm satırları bitmiş sayılır, dosya karışırdı."""
+    old = {r.get("feat_version", 1) for r in _existing_rows(out) if r.get("error") is None}
+    if old - {FEATURE_VERSION}:
+        sys.exit(f"{out}: öznitelik sürümü {sorted(old, key=str)} satırları var, kod sürüm "
+                 f"{FEATURE_VERSION} üretiyor. Dosya değiştirilmedi; --out için yeni bir yol verin.")
 
 
 def iter_events(n_per_class: int, n_fp: int, seed: int, cache_dir: Path):
@@ -169,14 +288,26 @@ def main(argv=None) -> None:
         meta = {lb.event_id: ("ext2018", "ext2018") for lb in labels}
         events = iter(zip(lcs, labels))
     else:
+        import pandas as pd  # yalnız burada: işçi süreçleri yüklemesin
+
         t = pd.read_csv(a.targets)
         if a.split != "all":
             t = t[t.split == a.split]
         meta = {r.event_id: (r.split, r.group) for r in t.itertuples()}
         events = iter_events(a.n_per_class, a.n_fp, a.seed, a.cache_dir)
+    _refuse_old_version(a.out)
     t_wall = time.perf_counter()
-    n = run_events(events, meta, a.out, workers=a.workers, limit=a.limit)
+    try:
+        n = run_events(events, meta, a.out, workers=a.workers, limit=a.limit)
+    except WorkersKeepDying as e:
+        sys.exit(f"Hata: {e}")
     print(f"{n} olay yazildi, {time.perf_counter() - t_wall:.1f} s -> {a.out}")
+    if a.limit is None:
+        missing = set(meta) - {r["event_id"] for r in _existing_rows(a.out)}
+        if missing:
+            sys.exit(f"UYARI: {len(missing)} hedef olay önbellekte bulunamadı (--n-per-class "
+                     f"{a.n_per_class}, --n-fp {a.n_fp}, --seed {a.seed}, --cache-dir {a.cache_dir}). "
+                     "Ayarlar hedef tablosunu üreten select komutuyla aynı olmalı.")
 
 
 if __name__ == "__main__":

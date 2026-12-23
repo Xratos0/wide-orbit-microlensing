@@ -203,3 +203,15 @@ def robust_step(t, flux, isig, t0, u0, tE, fs, fb, f_scale):
         _triangularize(W, top + m)
         top = 6
     return W[:5, :5].T.copy(), W[5, :5].copy(), loss * f_scale * f_scale
+
+
+def warm_up() -> None:
+    """Çekirdekleri derler ya da diskteki önbellekten yükler (numba yoksa bir şey yapmaz)."""
+    if not active():
+        return
+    t = np.linspace(-1.0, 1.0, 8)
+    one = np.ones(8)
+    args = (t, one, one, 8.0, 8.0, 1.0, 1.0, 0.0)
+    pspl_solve(*args, 0.5, 1.0)
+    pspl_grid(*args, np.array([0.5]), np.array([1.0]))
+    robust_step(t, one, one, 0.0, 0.5, 1.0, 1.0, 0.0, 2.0)
