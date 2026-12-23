@@ -141,8 +141,8 @@ ve `lc.meta["n_dropped_saturated"]` içine yazılır.
 Sıfır noktası kontrolü: olay 92284'te taban akının medyanı ile metadata'daki
 `Source_<band> + 2.5·log10(fs_<band>)` karşılaştırıldığında örtük sıfır
 noktası F146 23.43, F087 23.62, F213 23.43 çıkar, AB'nin 23.9'u değil. Yani
-metadata'daki `Source_*`/`Lens_*` kadirleri AB değildir (büyük olasılıkla
-Vega tabanlı). Adaptör akıyı fiziksel tanımı belli olan AB'ye çevirir. Bu
+metadata'daki `Source_*`/`Lens_*` kadirleri AB değildir; hangi
+sistemde oldukları doğrulanmadı. Adaptör akıyı fiziksel tanımı belli olan AB'ye çevirir. Bu
 yüzden `mag` ile metadata kadirleri arasında banda bağlı sabit bir fark
 (~0.3–0.5 mag) beklenir.
 
