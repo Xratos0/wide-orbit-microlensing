@@ -31,3 +31,11 @@ def test_class_from_lens():
     assert class_from_lens(1, None, True) == MLClass.VARIABLE_OR_ARTIFACT
     with pytest.raises(ValueError):
         class_from_lens(3, 0.1, False)
+
+
+@pytest.mark.parametrize("bad", [0.0, -0.01])
+def test_non_positive_mag_err_points_are_dropped(bad):
+    lc = MLLightCurve("e", np.arange(4.0), np.full(4, 20.0), np.array([0.01, bad, 0.02, 0.03]),
+                      np.array(["a", "b", "c", "d"]))
+    assert lc.t.tolist() == [0.0, 2.0, 3.0] and lc.band.tolist() == ["a", "c", "d"]
+    assert (lc.mag_err > 0).all()
