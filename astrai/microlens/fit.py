@@ -1,11 +1,13 @@
 """PSPL (nokta kaynak, nokta mercek) fiti. Zaman gün, parlaklık mag; akı yalnızca burada."""
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
 from scipy.optimize import least_squares, minimize
 
+from astrai.microlens import _kernel
 from astrai.microlens.schema import MLLightCurve
 
 U0_BOUNDS = (1e-4, 3.0)
@@ -17,6 +19,7 @@ TE_BOUNDS = (0.05, 500.0)  # gün
 # Nelder-Mead ile optimize edilir, en iyisi bir kez daha yeniden başlatılır.
 BIN_WIDTHS = (0.1, 1.0)  # gün: kısa olaylar için dar, zayıf uzun olaylar için geniş kutu
 MIN_BIN_PTS = 3
+MAX_FAST_BANDS = 16  # _masks_by_name: daha çok farklı ad varsa genel (sıralayan) yol
 N_CAND_PER_WIDTH = 3
 T0_SEP_DAYS = 5.0  # adaylar arası en küçük ayrım
 U0_GRID = (0.01, 0.05, 0.15, 0.4, 1.0)
@@ -24,6 +27,7 @@ TE_GRID = (0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0)  # gün
 N_FULL = 3
 N_BRIGHT = 5  # yedek: hiç geçerli kutu yoksa en parlak 5 noktanın medyan zamanı
 BOUND_TOL = 1e-3  # log10 cinsinden; u0/tE bu kadar yakınsa "sınırda"
+RESTART_DCHI2 = 1e-2  # Nelder-Mead sınırda durduysa: yeniden başlatma χ²'yi bu kadar yakın bulmalı
 N_PARAMS = 5  # t0, u0, tE, fs, fb
 MAG_ZP = 22.0  # MulensModel'in akı sıfır noktası; fs/fb aynı birimde
 LOG_STEP = 0.3  # log10 u0 / log10 tE için başlangıç simpleks adımı
@@ -56,13 +60,36 @@ class PSPLFit:
 
 
 def _band_mask(lc: MLLightCurve, band: str | None) -> np.ndarray:
-    names = np.asarray(lc.band).astype(str)
+    names = np.asarray(lc.band)
     if names.size == 0:
         return np.zeros(0, dtype=bool)
+    masks = _masks_by_name(names)
+    if masks is not None:
+        if band is None:  # en çok nokta; eşitlikte alfabetik ilk (aşağıdaki np.unique ile aynı)
+            band = min(masks, key=lambda k: (-np.count_nonzero(masks[k]), k))
+        return masks[band] if band in masks else np.zeros(names.size, dtype=bool)
+    names = names.astype(str)
     if band is None:  # varsayılan: en çok noktası olan bant
         vals, counts = np.unique(names, return_counts=True)
         band = str(vals[np.argmax(counts)])
     return names == band
+
+
+def _masks_by_name(names: np.ndarray) -> dict[str, np.ndarray] | None:
+    """Bant adı → maske. Bir eğride birkaç bant olduğu için ad başına tek karşılaştırma, ~50 bin
+    metni sıralamaktan çok daha ucuzdur. Metin olmayan ya da çok çeşitli adlarda None."""
+    masks: dict[str, np.ndarray] = {}
+    rest = np.arange(names.size)  # henüz bir ada bağlanmamış noktalar
+    while rest.size:
+        name = names[rest[0]]
+        if not isinstance(name, str) or len(masks) == MAX_FAST_BANDS:
+            return None
+        hit = names[rest] == name
+        m = np.zeros(names.size, dtype=bool)
+        m[rest[hit]] = True
+        masks[str(name)] = m
+        rest = rest[~hit]
+    return masks
 
 
 def _failed(chi2_flat: float, n: int) -> PSPLFit:
@@ -125,7 +152,11 @@ def _brightest_bins(t: np.ndarray, mag: np.ndarray, width: float) -> tuple[np.nd
     """width günlük kutuların (en az MIN_BIN_PTS nokta) ortalama zamanı ve medyan mag'ı,
     parlaktan sönüğe sıralı. t artan sıralıdır (şema garantisi)."""
     idx = np.floor((t - t[0]) / width).astype(np.int64)
-    order = np.lexsort((mag, idx))  # kutular bitişik kalır, kutu içinde mag artan
+    # Kutular bitişik kalır, kutu içinde mag artan. idx zaten artan olduğundan çekirdek yalnız kutu
+    # içlerini sıralar; sıra lexsort ile aynıdır.
+    order = _kernel.order_in_bins(idx, mag) if _kernel.active() else mag[:0]
+    if order.size != mag.size:  # NumPy yolu ya da çok kalabalık kutu
+        order = np.lexsort((mag, idx))
     ms, ids = mag[order], idx[order]
     starts = np.flatnonzero(np.r_[True, ids[1:] != ids[:-1]])
     counts = np.diff(np.r_[starts, len(ids)])
@@ -179,10 +210,21 @@ def _chi2_closed_form(d: _Data):
       fs = Σw·A·F / Σw·A² = (S_af + Σw·Ā·F̄) / (S_aa + Σw·Ā²),
       χ² = χ²_serbest + fb² · Σw · S_aa / Σw·A²  (iki parametreli karesel formun kesin
     kısıtlı minimumu; büyük sayıların farkı alınmaz).
+
+    numba varsa aynı toplamlar derlenmiş tek döngüde alınır (_kernel.pspl_solve): tüm noktalar,
+    aynı formül; sonuç yuvarlama düzeyinde aynıdır.
     """
     t, flux, w, fmean, chi2_flat = d.t, d.flux, d.w, d.fmean, d.chi2_flat
     sw = float(w.sum())
     wfc = w * (flux - fmean)
+
+    if _kernel.active():
+        args = _kernel_args(d, sw, wfc)
+
+        def solve(x):
+            return _kernel.pspl_solve(*args, float(x[0]), 10.0 ** float(x[1]), 10.0 ** float(x[2]))
+
+        return solve, _finite_chi2(solve)
 
     def solve(x):
         a = _magnification(t, x[0], 10.0 ** x[1], 10.0 ** x[2])
@@ -198,21 +240,36 @@ def _chi2_closed_form(d: _Data):
         sa2 = saa + sw * abar * abar  # Σw·A²
         return c + fb * fb * sw * saa / sa2, (saf + sw * abar * fmean) / sa2, 0.0
 
+    return solve, _finite_chi2(solve)
+
+
+def _finite_chi2(solve):
     def chi2(x):
         c = solve(x)[0]
-        return c if np.isfinite(c) else 1e300
+        return c if math.isfinite(c) else 1e300
 
-    return solve, chi2
+    return chi2
 
 
-def _grid_starts(chi2, t0_cands: list[float]) -> list:
+def _kernel_args(d: _Data, sw: float, wfc: np.ndarray) -> tuple:
+    return d.t, d.w, wfc, sw, float(wfc.sum()), d.fmean, d.chi2_flat
+
+
+def _grid_starts(d: _Data, chi2, t0_cands: list[float]) -> list:
     """Kaba geçiş: her t0 adayı için u0 × tE ızgarasında χ²; adayın en iyi noktası saklanır.
-    χ²'ye göre sıralı (χ², t0, u0, tE) listesi."""
+    χ²'ye göre sıralı (χ², t0, u0, tE) listesi. `chi2` yalnız NumPy yolunda kullanılır."""
+    pairs = [(u, te) for u in U0_GRID for te in TE_GRID]
+    if _kernel.active():
+        args = _kernel_args(d, float(d.w.sum()), d.w * (d.flux - d.fmean))
+        us, tes = (np.array(x, dtype=float) for x in zip(*pairs))
     starts = []
     for tc in t0_cands:
-        grid = [(chi2(np.array([tc, np.log10(u), np.log10(te)])), tc, u, te)
-                for u in U0_GRID for te in TE_GRID]
-        starts.append(min(grid))
+        if _kernel.active():
+            cs = _kernel.pspl_grid(*args, float(tc), us, tes)
+            cs = np.where(np.isfinite(cs), cs, 1e300).tolist()
+        else:
+            cs = [chi2(np.array([tc, np.log10(u), np.log10(te)])) for u, te in pairs]
+        starts.append(min((c, tc, u, te) for c, (u, te) in zip(cs, pairs)))
     starts.sort()
     return starts
 
@@ -238,18 +295,22 @@ def _fit(d: _Data, t0_cands: list[float]) -> tuple[PSPLFit, list]:
         return minimize(chi2, x0, method="Nelder-Mead", bounds=bounds,
                         options=dict(initial_simplex=np.array(simplex)))
 
-    starts = _grid_starts(chi2, t0_cands)
+    starts = _grid_starts(d, chi2, t0_cands)
     best = None
     for _, tc, u, te in starts[:N_FULL]:
         r = run(tc, u, te)
         if best is None or r.fun < best.fun:
             best = r
     r = run(best.x[0], 10.0 ** best.x[1], 10.0 ** best.x[2])  # yeniden başlatma (cilalama)
+    # success=False yalnız değerlendirme sınırıdır (ör. u0 alt sınırına yapışan simpleks küçülemez).
+    # Bağımsız yeniden başlatma aynı χ²'yi veriyorsa çözüm yerleşmiştir; iyi oturan güçlü bir olay
+    # yalnız bu bayrak yüzünden OLAY YOK olmamalı.
+    settled = bool(np.isfinite(r.fun)) and abs(r.fun - best.fun) < RESTART_DCHI2
     if r.fun <= best.fun:
         best = r
     x = best.x
     c, fs, fb = solve(x)
-    ok = bool(best.success) and np.isfinite(c) and np.isfinite(fs) and np.isfinite(fb)
+    ok = (bool(best.success) or settled) and bool(np.all(np.isfinite([c, fs, fb])))
     edge = np.minimum(np.abs(x[1:] - lo[1:]), np.abs(x[1:] - hi[1:]))
     at_bound = bool(np.any(edge < BOUND_TOL))
     fit = PSPLFit(float(x[0]), float(10.0 ** x[1]), float(10.0 ** x[2]), float(fs),
@@ -306,7 +367,7 @@ def fit_pspl_pair(lc: MLLightCurve, band: str | None = None,
 
 def _grid_only(d: _Data) -> list:
     """fit_pspl'in kaba ızgarası (aynı adaylar, aynı χ²), χ² sıralı."""
-    return _grid_starts(_chi2_closed_form(d)[1], _t0_candidates(d.t, d.mag))
+    return _grid_starts(d, _chi2_closed_form(d)[1], _t0_candidates(d.t, d.mag))
 
 
 def _usable_start(f: PSPLFit | None) -> bool:
@@ -314,6 +375,40 @@ def _usable_start(f: PSPLFit | None) -> bool:
         return False
     vals = (f.t0, f.u0, f.tE, f.fs, f.fb)
     return all(np.isfinite(v) for v in vals) and f.u0 > 0 and f.tE > 0
+
+
+def _compressed(d: _Data):
+    """_robust'un (artık, Jacobian) çifti, least_squares'e 6 satırlık eşdeğer sistemle.
+
+    Artık vektörü [Qᵀf (5), √(2·kayıp)], Jacobian [R; 0] (bkz. _kernel.robust_step). Çözücü tam
+    boydaki dizilerle aynı eğimi, aynı adımı ve (_carried_cost ile) aynı kaybı görür."""
+    isig, last = np.sqrt(d.w), {}
+
+    def step(p):
+        key = p.tobytes()
+        if key not in last:  # jac(x), aynı x'teki son fun(x) hesabını kullanır
+            t0, lu, lte, fs, fb = p.tolist()
+            last.clear()
+            last[key] = _kernel.robust_step(d.t, d.flux, isig, t0, 10.0 ** lu, 10.0 ** lte, fs, fb,
+                                            ROBUST_F_SCALE)
+        return last[key]
+
+    def fun(p):
+        _, qf, cost = step(p)
+        return np.append(qf, math.sqrt(2.0 * cost) if cost >= 0.0 else float("nan"))
+
+    def jac(p):
+        return np.vstack([step(p)[0], np.zeros(5)])
+
+    return fun, jac
+
+
+def _carried_cost(z: np.ndarray) -> np.ndarray:
+    """least_squares `loss`u: kayıp yalnız son satırdan okunur; ağırlıklar zaten uygulanmış (ρ' = 1)."""
+    rho = np.zeros((3, z.size))
+    rho[0, -1] = z[-1]
+    rho[1] = 1.0
+    return rho
 
 
 def _robust(d: _Data, start: PSPLFit | None, grid: list) -> PSPLFit:
@@ -324,7 +419,7 @@ def _robust(d: _Data, start: PSPLFit | None, grid: list) -> PSPLFit:
     hi = np.array([np.inf, np.log10(U0_BOUNDS[1]), np.log10(TE_BOUNDS[1]), np.inf, np.inf])
     ln10 = np.log(10.0)
 
-    def fun(p):
+    def residual(p):
         return (flux - (p[3] * _magnification(t, p[0], 10.0 ** p[1], 10.0 ** p[2]) + p[4])) / sig
 
     def jac(p):
@@ -343,6 +438,10 @@ def _robust(d: _Data, start: PSPLFit | None, grid: list) -> PSPLFit:
         jm[:, 3] = a
         jm[:, 4] = 1.0
         return -jm / sig[:, None]
+
+    fun, loss, f_scale = residual, "soft_l1", ROBUST_F_SCALE
+    if _kernel.active():
+        fun, jac, loss, f_scale = *_compressed(d), _carried_cost, 1.0
 
     x0s = []
     if _usable_start(start):
@@ -364,15 +463,15 @@ def _robust(d: _Data, start: PSPLFit | None, grid: list) -> PSPLFit:
             x0[4] = eps * max(abs(x0[3]), d.fmean, 1e-300)
         if not np.all(np.isfinite(x0)):
             continue
-        r = least_squares(fun, x0, jac=jac, bounds=(lo, hi), loss="soft_l1",
-                          f_scale=ROBUST_F_SCALE, x_scale="jac", max_nfev=ROBUST_MAX_NFEV,
+        r = least_squares(fun, x0, jac=jac, bounds=(lo, hi), loss=loss,
+                          f_scale=f_scale, x_scale="jac", max_nfev=ROBUST_MAX_NFEV,
                           ftol=ROBUST_TOL, xtol=ROBUST_TOL)
         if np.isfinite(r.cost) and (best is None or r.cost < best.cost):
             best = r
     if best is None:
         return _failed(d.chi2_flat, d.n)
     x = best.x
-    res = fun(x)
+    res = residual(x)
     c = float(res @ res)
     ok = bool(best.status > 0) and bool(np.all(np.isfinite(x))) and np.isfinite(c)
     edge = np.minimum(np.abs(x[1:3] - lo[1:3]), np.abs(x[1:3] - hi[1:3]))

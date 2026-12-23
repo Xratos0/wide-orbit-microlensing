@@ -626,6 +626,15 @@ def _cache_ok(path: Path) -> bool:
         return False
 
 
+def _column_array(col: pa.ChunkedArray) -> np.ndarray:
+    """Kolon değerleri; sözlük kodlu kolonda tekrar eden metinler aynı nesneyi paylaşır."""
+    if not pa.types.is_dictionary(col.type):
+        return col.to_numpy(zero_copy_only=False)
+    parts = [np.asarray(c.dictionary.to_pylist(), dtype=object)[c.indices.to_numpy(zero_copy_only=False)]
+             for c in col.chunks]
+    return np.concatenate(parts) if parts else np.empty(0, dtype=object)
+
+
 def iter_cached(path: Path):
     """Önbellekteki olayları tek tek (MLLightCurve, MLLabel) olarak verir.
     Bellekte en çok bir Parquet row group'u ve bir olay tutulur."""
@@ -633,7 +642,9 @@ def iter_cached(path: Path):
     if info.get("format") != CACHE_FORMAT:
         raise ValueError(f"Önbellek biçimi desteklenmiyor: {path}")
     ids, lens, metas, raw_labels = info["event_ids"], info["lengths"], info["lc_meta"], info["labels"]
-    pf = pq.ParquetFile(path)
+    # Bant adları sözlük olarak okunur: nokta başına ayrı metin nesnesi yerine ad başına bir nesne
+    # (eğriyi işçi sürecine göndermek ~10 kat ucuzlar; değerler ve dtype aynıdır).
+    pf = pq.ParquetFile(path, read_dictionary=["band"])
     cols = ("t", "mag", "mag_err", "band")
     buf = {c: [] for c in cols}
     n_buf = 0
@@ -658,7 +669,7 @@ def iter_cached(path: Path):
     for rg in range(pf.num_row_groups):
         t = pf.read_row_group(rg, columns=list(cols))
         for c in cols:
-            buf[c].append(t.column(c).to_numpy(zero_copy_only=False))
+            buf[c].append(_column_array(t.column(c)))
         n_buf += t.num_rows
         del t
         while i < len(lens) and n_buf >= lens[i]:

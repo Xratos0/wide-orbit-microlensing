@@ -78,7 +78,13 @@ python -m astrai.microlens.bench.evaluate --rows benchmark/microlens_results/mic
 ```
 
 Ağır geçiş yerel makinede koşuldu (2026-12-19, 6 işçi; dev 3972 s, train 7786 s, test 5377 s;
-0 hatalı satır). Sürüm 1 ağır geçişi (`microlens_all.jsonl`, Tur 0–1) Colab'da koşuldu.
+0 hatalı satır). Bu süreler derlenmiş
+çekirdekten (`astrai/microlens/_kernel.py`, numba) öncedir. Çekirdek aynı χ²'yi tüm noktalarda
+hesaplar; numba yoksa NumPy yolu kullanılır. Yerel önbellekteki 2415 train/dev olayı (3536 kesit)
+çekirdekle yeniden hesaplandı: saklı satırlara göre statü farkı 0; öznitelik farkı 3509 kesitte en çok
+%0,1. Kalan 27 kesitin 21'inde u0 alt sınırına (1e-4) yakındır; biri dışında (fs < 0 olan yozlaşmış
+fit, statü iki kodda da OLAY YOK) fark optimize edicinin durma toleransı ölçüsündedir. Yayımlanan
+sayılar ve satır dosyası eski koddan gelir, değiştirilmedi. Sürüm 1 ağır geçişi (`microlens_all.jsonl`, Tur 0–1) Colab'da koşuldu.
 
 Planın `python -m astrai.microlens.classify --train` komutu yoktur. Tek olay CLI'sinin
 (`python -m astrai.microlens.cli`) modeli `evaluate --split dev --model-out` ile üretilir; model
@@ -149,6 +155,18 @@ geçiyor. Eşik değişikliği bu iki tavanın üstüne çıkamaz.
 
 - **Ölçüt popülasyonu.** `anomaly_recall` yalnız `ObsGroup_0_chi2 > 160`, tek kaynaklı iki
   mercekli olaylar üzerindedir. İkili yıldız olayı yoktur; ikili yıldız ayrımı ölçülmedi.
+- **Geniş yörüngeli gezegenlerde yalnız gezegenin zirvesi görülür.** Dev gezegensel olaylarının
+  389/976'sında fit zirvesi gerçek mercek zirvesinden 1 tE'den uzaktadır; bu grupta anomaly_recall
+  0,170, diğerlerinde 0,654. Yerel önbellekte denetlenen 47/47 olayda zirvenin konumu gezegenin kendi
+  mercek geometrisiyle %15 içinde uyumludur (tE_fit / (√q·tE) medyanı 1,01). Uzak grubun 268'i KISA
+  OLAY ADAYI statüsü alır. Denetlenen 45 uzak olayın 16'sında ana merceğin sinyali Δχ² ≥ 50'dir;
+  sürüm 2 öznitelikleri fit zirvesinden uzaktaki ikinci bir olayı aramaz. Komut:
+  `python -m benchmark.microlens_dev_explore --rows <v2 satırları> --t0-offset`.
+- **Dayanıklı fit erken durabilir.** `xtol = 1e-6` ölçütü parametre vektörünün boyuna görelidir ve
+  t0 ≈ 13.000 gün baskındır: 0,013 günden kısa adımlar yakınsama sayılır. Denetlenen 23 train/dev
+  olayının 19'unda en az bir başlangıç bu ölçütle durdu; t0 merkezlenince kayıp ML olaylarında
+  < 0,001, değişen yıldızlarda en çok 502 azaldı (bir eğride 108 arttı), 23 olayın hiçbirinde statü
+  değişmedi. Düzeltme öznitelikleri değiştirir; yeni bir öznitelik sürümüne bırakıldı.
 - **`variable_catch` kısmen veri kaynağını ayırır.** Yanlış pozitif eğrileri RGES-PIT
   eğrilerinden sistematik olarak farklıdır:
 

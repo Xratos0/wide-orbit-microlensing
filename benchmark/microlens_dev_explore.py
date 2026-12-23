@@ -11,6 +11,7 @@ yalnız bu betik içinde, geçici olarak vetting modülünde değiştirilip geri
 
     python -X utf8 -m benchmark.microlens_dev_explore --rows benchmark/microlens_results/microlens_all.jsonl
     python -X utf8 -m benchmark.microlens_dev_explore --rows <v2 satırları> --tur3-table   # Tur 3 eşik tablosu
+    python -X utf8 -m benchmark.microlens_dev_explore --rows <v2 satırları> --t0-offset   # fit zirvesi–mercek zirvesi kırılımı
 """
 from __future__ import annotations
 
@@ -95,8 +96,15 @@ def main(argv=None) -> None:
     ap.add_argument("--rows", type=Path, nargs="+", required=True)
     ap.add_argument("--tur3-table", action="store_true",
                     help="v2 satırları için yalnız eşik tablosunu yaz (Tur 3).")
+    ap.add_argument("--t0-offset", action="store_true",
+                    help="v2 satırları için yalnız fit t0'ı ile gerçek t0 farkına göre dev kırılımını yaz.")
+    ap.add_argument("--targets", type=Path, default=Path("benchmark/microlens_targets_v2.csv"),
+                    help="--t0-offset için gerçek t0 / tE tablosu (yalnız dev satırları kullanılır)")
     a = ap.parse_args(argv)
     rows = [r for r in load_rows(a.rows) if r.get("split") in ("train", "dev")]
+    if a.t0_offset:
+        t0_offset(rows, a.targets)
+        return
     if a.tur3_table:
         tur3_table(rows)
         v2_ceiling(rows)
@@ -221,6 +229,41 @@ def v2_ceiling(rows: list[dict]) -> None:
         k = y == j
         print(f"kapı payı ({name}): run ≥ 2 {(run[k] >= 2).mean():.3f}, binned ≥ 3 "
               f"{(bn[k] >= 3).mean():.3f}, ikisinden biri {gate[k].mean():.3f}")
+
+
+def offset_mask(t0_fit, t0_true, tE_true) -> np.ndarray:
+    """Fit zirvesi gerçek mercek zirvesinden 1 tE'den uzak mı (sonlu olmayan fit t0'ı: uzak)."""
+    d = np.abs(np.asarray(t0_fit, float) - np.asarray(t0_true, float))
+    return ~(d <= np.asarray(tE_true, float))
+
+
+def t0_offset(rows: list[dict], targets: Path) -> None:
+    """Dev gezegensel olaylarını |t0_fit − t0_gerçek| > tE_gerçek olup olmadığına göre ayırır.
+
+    Gerçek t0 / tE yalnız bu kırılımda, fit ve statüden sonra kullanılır. metrics.score'a bilerek
+    eklenmedi: o işlev --final test yolunda da çalışır, bu kırılım yalnız dev içindir."""
+    anomaly, short = vetting.MLStatus.ANOMALY.tr, vetting.MLStatus.SHORT_EVENT.tr
+    model = train_model(rows, seed=0)
+    dev = [r for r in rows if r.get("split") == "dev" and r.get("error") is None
+           and (r.get("cuts") or {}).get("full")]
+    df = build_frame(dev, model)
+    df["chi2_dof"] = [r["cuts"]["full"]["feats"]["chi2_dof"] for r in dev]
+    df["bump"] = [r["cuts"]["full"]["feats"]["bump_dchi2"] for r in dev]
+    t = pd.read_csv(targets)
+    t = t.loc[t.split == "dev", ["event_id", "t0", "tE"]]
+    df = df.merge(t.rename(columns={"t0": "t0_true", "tE": "tE_true"}), on="event_id", how="inner")
+    pl = df[df.truth_cls == "planetary_anomaly"]
+    off = offset_mask(pl.t0_fit, pl.t0_true, pl.tE_true)
+    for name, g in (("fit zirvesi > 1 tE uzakta", pl[off]), ("fit zirvesi ≤ 1 tE", pl[~off])):
+        print(f"{name}: {len(g)}/{len(pl)}, anomaly_recall {(g.status_full == anomaly).mean():.3f}, "
+              f"{short} {int((g.status_full == short).sum())}")
+    far = pl[off]
+    brief = far[far.tE_fit < vetting.SHORT_TE_DAYS]
+    print(f"uzak grupta fit tE < {vetting.SHORT_TE_DAYS:g} gün: {len(brief)}, medyan χ²/dof "
+          f"{brief.chi2_dof.median():.3f}, bump_dchi2 < 50: {int((brief.bump < 50).sum())}")
+    for cls in ("planetary_anomaly", "single_lens"):
+        g = df[df.truth_cls == cls]
+        print(f"{cls}: {anomaly} ya da {short} payı {g.status_full.isin([anomaly, short]).mean():.3f}")
 
 
 if __name__ == "__main__":

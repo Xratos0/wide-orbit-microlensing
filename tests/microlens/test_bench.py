@@ -1,5 +1,6 @@
 """Kör benchmark: bölme, ağır geçiş, ucuz geçiş, metrikler, devam etme."""
 import json
+import threading
 
 import numpy as np
 import pandas as pd
@@ -9,6 +10,7 @@ from astrai.microlens.bench import evaluate, metrics, runner
 from astrai.microlens.bench.select import build_targets
 from astrai.microlens.data import challenge2018
 from astrai.microlens.schema import MLClass, MLLabel
+from tests.microlens import pool_workers
 from tests.microlens.synth_ml import make_flat, make_pspl
 
 CUT_KEYS = ("full", "m5", "0", "p5")
@@ -338,24 +340,101 @@ def test_error_row_keeps_truth_and_group():
     assert row["cuts"] == {} and row["error"].startswith("ValueError")
 
 
-def test_crashed_worker_row_keeps_truth_and_group(tmp_path, monkeypatch):
-    class _Res:
-        def get(self):
-            raise RuntimeError("işçi öldü")
-
-    class _Pool:
-        def __init__(self, n): pass
-        def apply_async(self, fn, args): return _Res()
-        def close(self): pass
-        def join(self): pass
-
-    monkeypatch.setattr(runner.mp, "Pool", _Pool)
+def _run_pool(tmp_path, monkeypatch, work, ids, workers=2, timeout=300):
+    """run_events'i ayrı iş parçacığında koşar; takılırsa test beklemeden düşer."""
+    monkeypatch.setattr(runner, "_work", work)
     out = tmp_path / "rows.jsonl"
-    ev = [(make_flat(cadence_min=600.0, event_id="e1"), _label("e1", MLClass.PLANETARY_ANOMALY))]
-    runner.run_events(iter(ev), {"e1": ("dev", "ml-9")}, out, workers=2)
-    row = json.loads(out.read_text(encoding="utf-8"))
-    assert row["truth_cls"] == "planetary_anomaly" and row["group"] == "ml-9" and row["split"] == "dev"
+    events = [(make_flat(cadence_min=600.0, event_id=e), _label(e, MLClass.PLANETARY_ANOMALY)) for e in ids]
+    meta = {e: ("dev", f"g-{e}") for e in ids}
+    box = {}
+
+    def go():
+        try:
+            box["n"] = runner.run_events(iter(events), meta, out, workers=workers)
+        except BaseException as e:  # noqa: BLE001 - ana iş parçacığına taşınır
+            box["err"] = e
+
+    th = threading.Thread(target=go, daemon=True)
+    th.start()
+    th.join(timeout)
+    assert not th.is_alive(), "run_events takıldı"
+    rows = {}
+    for line in out.read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        assert r["event_id"] not in rows                      # olay başına tek satır
+        rows[r["event_id"]] = r
+    return box, rows
+
+
+def test_crashed_worker_row_keeps_truth_and_group(tmp_path, monkeypatch):
+    box, rows = _run_pool(tmp_path, monkeypatch, pool_workers.raises, ["e1"])
+    row = rows["e1"]
+    assert box["n"] == 1
+    assert row["truth_cls"] == "planetary_anomaly" and row["group"] == "g-e1" and row["split"] == "dev"
     assert row["error"].startswith("RuntimeError")
+
+
+def test_killed_worker_does_not_hang_and_only_the_culprit_fails(tmp_path, monkeypatch):
+    ids = ["e0", "e1", "bad", "e2", "e3", "e4", "e5", "e6"]
+    box, rows = _run_pool(tmp_path, monkeypatch, pool_workers.kills_bad, ids)
+    assert box == {"n": len(ids)} and set(rows) == set(ids)
+    assert [e for e in ids if rows[e]["error"]] == ["bad"]
+    bad = rows["bad"]
+    assert bad["error"].startswith("BrokenProcessPool")
+    assert bad["truth_cls"] == "planetary_anomaly" and bad["group"] == "g-bad" and bad["split"] == "dev"
+
+
+def test_run_stops_when_workers_keep_dying(tmp_path, monkeypatch):
+    ids = [f"bad{i}" for i in range(8)]
+    box, rows = _run_pool(tmp_path, monkeypatch, pool_workers.kills_bad, ids)
+    assert isinstance(box["err"], runner.WorkersKeepDying) and "durduruldu" in str(box["err"])
+    assert len(rows) == runner.MAX_CONSECUTIVE_BREAKS and all(r["error"] for r in rows.values())
+
+
+# --- Koşucu ana komutu: sürüm denetimi, eksik hedef ---------------------------------------------
+
+def _runner_main(tmp_path, monkeypatch, target_ids, stream_ids, *extra):
+    targets = tmp_path / "targets.csv"
+    pd.DataFrame({"event_id": target_ids, "cls": "single_lens", "group": "g", "split": "dev"}).to_csv(
+        targets, index=False)
+    monkeypatch.setattr(runner, "iter_events", lambda *a: iter(
+        [(make_flat(cadence_min=600.0, event_id=e), _label(e, MLClass.SINGLE_LENS)) for e in stream_ids]))
+    monkeypatch.setattr(runner, "run_event", lambda lc, label, split, group=None: pool_workers.ok_row(label, split, group))
+    out = tmp_path / "rows.jsonl"
+    runner.main(["--targets", str(targets), "--split", "dev", "--out", str(out), *extra])
+    return out
+
+
+def test_main_reports_missing_targets(tmp_path, monkeypatch):
+    with pytest.raises(SystemExit) as e:
+        _runner_main(tmp_path, monkeypatch, ["a", "b", "c"], ["a", "z"])
+    msg = str(e.value.code)
+    assert "UYARI: 2 hedef olay önbellekte bulunamadı" in msg and "--n-per-class 1500" in msg
+    assert json.loads((tmp_path / "rows.jsonl").read_text(encoding="utf-8"))["event_id"] == "a"
+
+
+def test_main_complete_run_and_limited_run_succeed(tmp_path, monkeypatch):
+    _runner_main(tmp_path, monkeypatch, ["a", "b"], ["a", "b"])
+    (tmp_path / "rows.jsonl").unlink()
+    _runner_main(tmp_path, monkeypatch, ["a", "b", "c"], ["a", "b", "c"], "--limit", "1")
+
+
+@pytest.mark.parametrize("old", [{}, {"feat_version": 1}])
+def test_main_refuses_old_feature_version_rows(tmp_path, monkeypatch, old):
+    out = tmp_path / "rows.jsonl"
+    text = json.dumps({"event_id": "a", "error": None, **old}) + "\n" + '{"event_id": "b", "err'
+    out.write_text(text, encoding="utf-8")
+    with pytest.raises(SystemExit) as e:
+        _runner_main(tmp_path, monkeypatch, ["a", "b"], ["a", "b"])
+    assert "--out için yeni bir yol" in str(e.value.code)
+    assert out.read_text(encoding="utf-8") == text            # dosyaya dokunulmadı
+
+
+def test_main_resumes_over_old_error_rows(tmp_path, monkeypatch):
+    out = tmp_path / "rows.jsonl"
+    out.write_text(json.dumps({"event_id": "a", "error": "boom"}) + "\n", encoding="utf-8")
+    _runner_main(tmp_path, monkeypatch, ["a"], ["a"])
+    assert json.loads(out.read_text(encoding="utf-8"))["error"] is None
 
 
 def test_too_few_groups_falls_back_to_event_bootstrap():
@@ -679,3 +758,31 @@ def test_evaluate_rowgroup_map_unreadable_exits(tmp_path):
     with pytest.raises(SystemExit) as e:
         evaluate.main(["--rows", str(path), "--split", "dev", "--rowgroup-map", str(bad)])
     assert "Row group eşlemesi okunamadı" in str(e.value.code)
+
+
+# --- Dev kırılımı: fit zirvesi gerçek mercek zirvesinden uzak mı ---------------------------------
+
+def test_t0_offset_breakdown_uses_only_dev_targets(tmp_path, monkeypatch, capsys):
+    from benchmark import microlens_dev_explore as ex
+    assert ex.offset_mask([10.0, 10.0, float("nan")], [11.0, 13.0, 10.0], [2.0, 2.0, 2.0]).tolist() == [
+        False, True, True]
+    rows = [r for r in _heavy_rows(feat_version=2) if r["split"] == "dev"]
+    monkeypatch.setattr(ex, "train_model", lambda rows, seed=0: object())
+    seen = {}
+
+    def frame(dev, model):
+        seen["n"] = len(dev)
+        st = {"planetary_anomaly": "ANOMALİ ADAYI", "single_lens": "KISA OLAY ADAYI"}
+        return pd.DataFrame([dict(event_id=r["event_id"], truth_cls=r["truth_cls"], t0_fit=36.0, tE_fit=1.0,
+                                  status_full=st.get(r["truth_cls"], "DEĞİŞEN YILDIZ")) for r in dev])
+
+    monkeypatch.setattr(ex, "build_frame", frame)
+    targets = tmp_path / "t.csv"
+    far = {r["event_id"] for r in rows if r["truth_cls"] == "planetary_anomaly"} - {"planetary_anomaly-dev-0"}
+    pd.DataFrame([dict(event_id=r["event_id"], cls=r["truth_cls"], t0=90.0 if r["event_id"] in far else 36.0,
+                       tE=20.0, group="g", split="test" if r["event_id"].endswith("-7") else "dev")
+                  for r in rows]).to_csv(targets, index=False)
+    ex.t0_offset(rows, targets)
+    out = capsys.readouterr().out
+    # 8 gezegensel dev satırı; biri hedef tablosunda test göründüğü için hiç sayılmaz, biri yakın
+    assert "fit zirvesi > 1 tE uzakta: 6/7" in out and "fit zirvesi ≤ 1 tE: 1/7" in out

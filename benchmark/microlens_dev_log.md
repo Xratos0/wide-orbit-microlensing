@@ -123,6 +123,26 @@ tE = 0,05 gün alt sınırı); gezegen sapması artıkta görünmüyor. Bu ancak
 ağır geçişle (ör. sapma bölgesi maskelenmiş ikinci fit ya da yeni artık öznitelikleri) çözülür.
 Test bölümü skorlanmadı; test satırlarının etiketleri ve öznitelikleri kullanılmadı.
 
+> **Düzeltme (2026-12-23; özgün metin yukarıda olduğu gibi duruyor).** Kök neden paragrafı eksikti:
+> fitin kilitlendiği kısa sıçrama, denetlenen olaylarda gezegenin kendi mercek olayıdır. Sürüm 2 dev
+> satırlarında (Tur 3 eşikleri) ölçülen:
+>
+> - Gezegensel olayların 389/976'sında fit zirvesi gerçek mercek zirvesinden 1 tE'den uzaktadır. Bu
+>   grupta anomaly_recall 0,170, kalan 587 olayda 0,654.
+> - Uzak grubun 352'sinde fit tE < 2 gün (medyan χ²/dof 1,002); bunların 311'inde bump_dchi2 < 50, yani
+>   tek kısa PSPL zirvesi eğriyi açıklar ve PSPL artığında sapma kalmaz. Grubun 268'i KISA OLAY ADAYI
+>   statüsündedir.
+> - Yerel önbellekte s, q ve u0'ı bilinen 47 uzak olayın 47'sinde zirvenin kayması gezegenin mercek
+>   geometrisiyle (√((s − 1/s)² − u0²)·tE) %15 içinde uyumludur; karıştırılmış eşlemede uyan olay
+>   ortalama 7,1/47'dir. tE_fit / (√q·tE) medyanı 1,01.
+> - Denetlenen 45 uzak olayın 16'sında ana merceğin sinyali Δχ² ≥ 50'dir; bu olaylarda eğride ikinci,
+>   geniş bir olay ölçülebilir, ama sürüm 2'nin eklediği pencereli öznitelikler yalnız fit
+>   zirvesinin çevresine bakar.
+> - ANOMALİ ADAYI ya da KISA OLAY ADAYI alan pay: gezegensel 0,821, tek mercek 0,296.
+>
+> Geometri 47 olayda denetlendi, 389'unun hepsinde değil. Kırılım komutu (yalnız dev):
+> `python -X utf8 -m benchmark.microlens_dev_explore --rows benchmark/microlens_results/microlens_v2.jsonl --t0-offset`
+
 ## Tur 2 — yerel ön deneme (go/no-go)
 
 **Bu bir durma kuralı ölçümü değildir.** Yerel, sınırlı bir altkümede sürüm 1 ve sürüm 2

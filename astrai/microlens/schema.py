@@ -33,7 +33,9 @@ class MLLightCurve:
         n = len(self.t)
         if not (len(self.mag) == len(self.mag_err) == len(self.band) == n):
             raise ValueError("t, mag, mag_err ve band eşit uzunlukta olmalı")
-        good = np.isfinite(self.t) & np.isfinite(self.mag) & np.isfinite(self.mag_err)
+        # mag_err ≤ 0: ağırlık 1/σ² sonsuz olur ve tek nokta tüm eğrinin χ²'sini NaN yapardı.
+        good = (np.isfinite(self.t) & np.isfinite(self.mag) & np.isfinite(self.mag_err)
+                & (self.mag_err > 0))
         if not good.all():
             self.t, self.mag = self.t[good], self.mag[good]
             self.mag_err, self.band = self.mag_err[good], self.band[good]

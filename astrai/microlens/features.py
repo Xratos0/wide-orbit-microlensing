@@ -106,11 +106,12 @@ def extract(lc: MLLightCurve, fit: PSPLFit, robust: PSPLFit | None = None, *,
     if fit.dof > 0:
         out["chi2_dof"] = (fit.chi2 if _usable(fit) else fit.chi2_flat) / fit.dof
     if _is_event(fit) and len(t) > 0:
-        out.update(_fit_features(t, mag, err, fit, lc.band[m]))
+        fluxsig = _flux_sigma(mag, err)  # bir kez: standart ve dayanıklı artıklar paylaşır
+        out.update(_fit_features(t, mag, err, fit, lc.band[m], fluxsig))
         if version >= 2:
             if robust is None:
                 robust = fit_pspl_robust(lc, fit)
-            out.update(_v2_features(t, mag, err, fit, robust))
+            out.update(_v2_features(t, mag, err, fit, robust, fluxsig))
     return {k: _finite(out[k]) for k in names}
 
 
@@ -153,17 +154,17 @@ def _flux_sigma(mag, err) -> tuple[np.ndarray, np.ndarray]:
     return flux, flux * err * _LN
 
 
-def _residuals(t, mag, err, fit: PSPLFit) -> np.ndarray:
+def _residuals(t, mag, err, fit: PSPLFit, fluxsig=None) -> np.ndarray:
     """Akı uzayında (gözlem − model)/σ; fit.py ile aynı model ve ağırlıklar (Σr² = fit.chi2).
     Pozitif = modelden parlak."""
-    flux, sig = _flux_sigma(mag, err)
+    flux, sig = _flux_sigma(mag, err) if fluxsig is None else fluxsig
     model = fit.fs * _magnification(t, fit.t0, fit.u0, fit.tE) + fit.fb
     return (flux - model) / sig
 
 
-def _fit_features(t, mag, err, fit: PSPLFit, band) -> dict[str, float]:
-    flux, sig = _flux_sigma(mag, err)
-    r = _residuals(t, mag, err, fit)
+def _fit_features(t, mag, err, fit: PSPLFit, band, fluxsig=None) -> dict[str, float]:
+    flux, sig = _flux_sigma(mag, err) if fluxsig is None else fluxsig
+    r = _residuals(t, mag, err, fit, (flux, sig))
     win = np.abs(t - fit.t0) <= fit.tE
     base = fit.fs + fit.fb  # fitin büyütme 1'deki akısı (yalnızca blend_frac için)
     # fs + fb ≤ 0 fiziksel olmayan taban (yalnızca fs < 0'da olası)
@@ -274,7 +275,7 @@ def _skew(mag) -> float:
 # Sürüm 2: dayanıklı fit artıklarından pencereli öznitelikler
 # --------------------------------------------------------------------------- #
 
-def _v2_features(t, mag, err, fit: PSPLFit, robust: PSPLFit) -> dict[str, float]:
+def _v2_features(t, mag, err, fit: PSPLFit, robust: PSPLFit, fluxsig=None) -> dict[str, float]:
     """Sürüm 2 alanları (fit bandında; r = (akı − model)/σ, model dayanıklı fit).
 
     Dayanıklı fit kullanılamıyorsa (_usable değil) yerine standart fit kullanılır ve
@@ -302,8 +303,8 @@ def _v2_features(t, mag, err, fit: PSPLFit, robust: PSPLFit) -> dict[str, float]
     """
     use_robust = _usable(robust)
     use = robust if use_robust else fit
-    flux, sig = _flux_sigma(mag, err)
-    r = _residuals(t, mag, err, use)
+    flux, sig = _flux_sigma(mag, err) if fluxsig is None else fluxsig
+    r = _residuals(t, mag, err, use, (flux, sig))
     half = max(REGION_TE_MULT * use.tE, REGION_MIN_DAYS)
     reg = np.abs(t - use.t0) <= half
     tr, rr, sr = t[reg], r[reg], sig[reg]
