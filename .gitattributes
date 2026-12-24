@@ -1,0 +1,2 @@
+# sha256 ile sabitlenen tablolar: satır sonu her platformda LF kalır
+benchmark/microlens_targets_test3.csv -text

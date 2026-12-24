@@ -164,7 +164,8 @@ geçiyor. Eşik değişikliği bu iki tavanın üstüne çıkamaz.
   0,170, diğerlerinde 0,654. Yerel önbellekte denetlenen 47/47 olayda zirvenin konumu gezegenin kendi
   mercek geometrisiyle %15 içinde uyumludur (tE_fit / (√q·tE) medyanı 1,01). Uzak grubun 268'i KISA
   OLAY ADAYI statüsü alır. Denetlenen 45 uzak olayın 16'sında ana merceğin sinyali Δχ² ≥ 50'dir;
-  sürüm 2 öznitelikleri fit zirvesinden uzaktaki ikinci bir olayı aramaz. Komut:
+  sürüm 2 öznitelikleri fit zirvesinden uzaktaki ikinci bir olayı aramaz. Yayımlanan testten sonra bu arama
+  ayrı bir kural olarak eklendi (`docs/arastirma/2026-12-24-ikinci-olay-test-plani.md`); kör testi yapılmadı. Komut:
   `python -m benchmark.microlens_dev_explore --rows <v2 satırları> --t0-offset`.
 - **Dayanıklı fit erken durabilir.** `xtol = 1e-6` ölçütü parametre vektörünün boyuna görelidir ve
   t0 ≈ 13.000 gün baskındır: 0,013 günden kısa adımlar yakınsama sayılır. Denetlenen 23 train/dev

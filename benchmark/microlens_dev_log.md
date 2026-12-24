@@ -338,3 +338,11 @@ yapılmadı, çünkü eşik ve kapı ayarlarıyla ulaşılabilecek tavan hedefin
 `ANOMALY_PROB = 0.68`, `ANOMALY_MIN_RUN = 2`, `ANOMALY_MIN_BINNED_RUN = 3`; anomaly_recall 0,461,
 single_false_anomaly 0,027, variable_catch 0,934, ECE 0,013.
 - 2026-12-19 08:37:59Z split=test git=369e7a5 tree=clean feat_version=2 n_train=8918 n_test=3085 rows=benchmark/microlens_results/microlens_v2.jsonl:sha256=15d253523cca94a0ae2d8e43b1e5455fb89c75e93532b79003fe8a646f030265 targets=benchmark/microlens_targets_v2.csv:sha256=0983c6cf203262c14f6b8f9f93cf8433b3bf324fc2e5c93d702c44ca455159d7
+
+## İkinci olay (2026-12-24): iki ayrı mercek olayı kuralı
+
+Fit gezegenin kendi zirvesine oturduğunda kalan bütün sezonlarda ikinci bir PSPL aranır (`astrai/microlens/second.py`).
+Yöntem, eşikler ve önceden yazılmış test planı: `docs/arastirma/2026-12-24-ikinci-olay-test-plani.md`. Yalnız geliştirme
+olayları (842 gezegensel; önceki hiçbir tabloda test değil): ANOMALİ ADAYI oranı 0,444 → 0,536, s ≥ 2,5'te 0,215 → 0,362.
+1150 tek mercek ve 807 değişen yıldızda kuralın işareti 0. Komut: `python -X utf8 -m benchmark.microlens_second_dev`.
+Yayımlanan test sayıları bu kuraldan önceki koda aittir; yeni kör test yapılmadı.
