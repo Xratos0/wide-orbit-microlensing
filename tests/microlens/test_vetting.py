@@ -330,7 +330,8 @@ def test_anomaly_reason_handles_missing_run(run, binned):
 
 # --- İki ayrı olay kuralı (second.py) ---
 
-SECOND = dict(t0=300.0, u0=0.5, tE=20.0, fs=0.6, dchi2=400.0, separation=200.0, peak_points=800, peak_observed=True)
+SECOND = dict(t0=300.0, u0=0.5, tE=20.0, fs=0.6, dchi2=400.0, separation=200.0, peak_points=800, peak_observed=True,
+              planet_vs_source=300.0)
 
 
 def two(fit=None, feats=None, probs=None, **second):
@@ -348,6 +349,13 @@ def test_without_a_search_the_old_rules_are_unchanged():
     out = decide_microlens(mkfit(tE=0.5), mkfeats(), mkprobs())
     assert out["status"] is MLStatus.SHORT_EVENT
     assert "second_event" not in [c["code"] for c in out["checks"]]
+
+
+@pytest.mark.parametrize("value", [9.9, -500.0, None])
+def test_binary_source_that_fits_as_well_is_not_a_planet(value):
+    out = two(planet_vs_source=value)
+    assert out["status"] is MLStatus.SHORT_EVENT
+    assert "çift kaynak dışlanmadı" in out["reasons"][-1]
 
 
 @pytest.mark.parametrize("change", [dict(dchi2=49.9), dict(tE=2.8), dict(dchi2=None), dict(tE=float("nan"))])

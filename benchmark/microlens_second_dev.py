@@ -14,18 +14,21 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from astrai.microlens.vetting import EVENT_DCHI2, MIN_EVENT_POINTS, SECOND_MAX_MASS_RATIO, MLStatus
+from astrai.microlens.vetting import (EVENT_DCHI2, MIN_EVENT_POINTS, SECOND_MAX_MASS_RATIO, SECOND_MIN_DCHI2_VS_SOURCE,
+                                      MLStatus)
 
 TABLE = Path("benchmark/microlens_results/second_event_dev.csv")
 
 
-def rule(f: pd.DataFrame) -> np.ndarray:
-    """vetting._second_check ile aynı koşul (testte karşılaştırılır), tablo sütunlarında."""
+def rule(f: pd.DataFrame, vs_source: bool = True) -> np.ndarray:
+    """vetting._second_check ile aynı koşul (testte karşılaştırılır), tablo sütunlarında. vs_source=False: çift kaynak
+    karşılaştırması olmadan (ilk sürüm)."""
     ratio = (np.minimum(f.tE_1, f.tE_2) / np.maximum(f.tE_1, f.tE_2)) ** 2
     n_short = np.where(f.tE_1 < f.tE_2, f.n_event_points_1, f.peak_points_2)
     open_gate = ~f.status_before.isin([MLStatus.NO_EVENT.tr, MLStatus.VARIABLE.tr])
     return (open_gate & (f.dchi2_2 >= EVENT_DCHI2) & (ratio < SECOND_MAX_MASS_RATIO)
-            & (n_short >= MIN_EVENT_POINTS)).to_numpy()
+            & (n_short >= MIN_EVENT_POINTS)
+            & (~pd.Series(vs_source, f.index) | (f.planet_vs_source >= SECOND_MIN_DCHI2_VS_SOURCE))).to_numpy()
 
 
 def gain(before, after, seed: int = 0, n_boot: int = 4000) -> tuple[float, float, float, float, float]:

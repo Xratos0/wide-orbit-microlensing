@@ -11,7 +11,9 @@ kısa zirvesine oturuyor. Bu biliniyor mu, ölçülmüş mü, çözülmüş mü?
 | Parça | Durum | Kaynak |
 |---|---|---|
 | Olgunun kendisi (yalıtılmış ve yinelenen gezegen olayları) | 1998'den beri biliniyor | Di Stefano & Scalzo I, II |
-| Ana yıldızın izini arama fikri | Biliniyor, tek tek adaylarda uygulanıyor | Han vd. 2005 (ikincil atıf), KMTNet aday makaleleri |
+| Ana yıldızın izinin görülme olasılığı, ayrıklığa göre | Analitik olarak hesaplanmış (120 gözlem/gün, %1 hata; sezon boşluğu ve popülasyon yok): s ≲ 6,5'te neredeyse her zaman, s ≈ 9,2'de %50 (metnin otomatik özetinden) | Han vd. 2005, astro-ph/0409589 |
+| Geniş gezegen ile çift kaynağın karışması | Roman kadansında çoğu durumda ayrılıyor; büyük kaynaklarda (ρ = 0,01) q ≲ 1e-4 için sorun sürüyor | Sangtarash & Yee 2025, arXiv:2503.11768 |
+| Serbest gezen gezegen sayımına bağlı gezegenlerin karışması | Roman için son kütle fonksiyonu çalışmasında ele alınmıyor (metnin okunan kısmında) | DeRocco vd., arXiv:2505.00092 |
 | İki ayrı tümseği otomatik arama | OGLE-IV'te yıldız çiftleri için yapılmış; verim ölçülmemiş | Oliveira vd. 2025, arXiv:2504.21085 |
 | Roman'da geniş yörüngeli gezegenlerin ne kadarının yalnız gezegen sinyaliyle bulunacağı | 2023'te yanıtlanması gereken soru olarak yazılmış; yanıtlayan bir çalışma bulunmadı | Yee & Gould, arXiv:2306.15037, son bölüm |
 | Roman benzeri veride otomatik sınıflandırıcının bu gruptaki başarısı | Ölçen bir çalışma bulunmadı | aşağıya bakın |
@@ -62,6 +64,14 @@ Komut: `python -X utf8 -m benchmark.microlens_wide_orbit`
 Denetlenen 45 uzak olayın 16'sında (%36) ana yıldızın sinyali ölçülebilir düzeydedir (Δχ² ≥ 50). Kalanında ışık eğrisi tek
 başına gezegenin bağlı mı serbest mi olduğunu söyleyemez. İkinci olay araması bu yüzden kaybın tamamını değil, yaklaşık
 üçte birini hedefleyebilir; bu oran 45 olaydan gelir ve belirsizdir.
+
+## Ek: 2026-12-24, kullanıcının ikinci taramasından sonra
+
+Han vd. 2005 en yakın öncüldür: olasılık boşluksuz gözlem için verilmişti. Bizim geliştirme olaylarımızda (gezegen sinyali
+χ² > 160, Roman benzeri sezonlar) ana yıldızın izi (Δχ² ≥ 50) s = 2,5-4'te %88, s = 4-6,5'te %58, s = 6,5-10'da %31
+olayda ölçülebilir. Ölçütler aynı olmadığından fark doğrudan karşılaştırma değildir.
+Yeni yakalanan olaylarda iki zirve arası medyan 38 gündür; %70'inde iki zirve 72 günden yakındır. Kazancın çoğu başka
+sezondan değil aynı sezondan gelir (nokta karşılaştırması olmayan ilk kuralda ölçüldü).
 
 ## Önerilen çalışma
 

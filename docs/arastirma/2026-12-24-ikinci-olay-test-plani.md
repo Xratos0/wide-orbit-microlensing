@@ -1,16 +1,19 @@
 # İkinci olay kuralı: yöntem, geliştirme ölçümü ve önceden yazılmış test planı
 
-Tarih: 2026-12-24. Bu belge test eğrileri indirilmeden önce yazıldı. Literatür: `2026-12-24-genis-yorunge-literatur.md`.
+Tarih: 2026-12-24. Bu belge test eğrileri indirilmeden önce yazıldı; aynı gün, yine test verisi görülmeden, çift kaynak
+koşulu eklenerek yeniden donduruldu (sürüm 2; ilk sürüm: commit a95ffb1). Literatür: `2026-12-24-genis-yorunge-literatur.md`.
 
 ## Yöntem (donduruldu)
 
 1. İlk PSPL fitinin modeli eğriden çıkarılır, zirvesinin çevresi maskelenir (tE kısa ise 5 tE, uzunsa 1 tE).
 2. Kalan bütün sezonlarda, sezon boşlukları dahil, 0,1-100 günlük şablonlarla ikinci bir PSPL aranır; en iyi 4 aday tam fit edilir.
-3. Üç koşul birlikte sağlanırsa statü ANOMALİ ADAYI olur: iki olayın da Δχ² ≥ 50; (tE_kısa / tE_uzun)² < 0,03; kısa olayda
-   en az 5 nokta. Değişen yıldız ve olay yok kuralları önce gelir.
+3. Dört koşul birlikte sağlanırsa statü ANOMALİ ADAYI olur: iki olayın da Δχ² ≥ 50; (tE_kısa / tE_uzun)² < 0,03; kısa olayda
+   en az 5 nokta; geniş gezegen modeli çift kaynak modelinden Δχ² ≥ 10 daha iyi. Değişen yıldız ve olay yok kuralları önce gelir.
+4. Karşılaştırılan iki model de 8 parametrelidir. Gezegen: kaynak akısı ortak, süreler ayrı. Çift kaynak: süre ortak, akılar ayrı.
 
 Eşikler bu kural için ayarlanmadı: 50 ve 5 projenin eski sınırları, 0,03 RTModel'in gezegen tanımıdır (Bozza 2024). Nokta
 koşulu, geliştirme sonuçları görüldükten sonra, gerçek verideki tek noktalık bozulmalara karşı eklendi; yakalamayı düşürür.
+Çift kaynak sınırı (10) geliştirme olaylarında seçildi; 5 ile 16 arası sınırlar da benzer sonuç verir.
 Kod: `astrai/microlens/second.py`, `vetting._second_check`. Yaklaşım Skowron vd. 2009 ve Oliveira vd. 2025'e dayanır.
 
 ## Geliştirme ölçümü
@@ -19,15 +22,19 @@ Komut: `python -X utf8 -m benchmark.microlens_second_dev`
 
 | küme | olay | önce | sonra | fark [%95, eşli] |
 |---|---|---|---|---|
-| gezegensel, hepsi | 842 | 0,444 | 0,536 | +0,091 [+0,072; +0,110] |
-| s ≥ 2,5 | 492 | 0,215 | 0,362 | +0,146 [+0,116; +0,179] |
+| gezegensel, hepsi | 842 | 0,444 | 0,526 | +0,082 [+0,064; +0,101] |
+| s ≥ 2,5 | 492 | 0,215 | 0,346 | +0,130 [+0,102; +0,159] |
 | s < 2,5 | 350 | 0,766 | 0,780 | +0,014 [+0,003; +0,029] |
 
 - Kural 1150 tek mercekte ve 807 değişen yıldızda hiç işaret vermedi. Tek mercekte sıfırın %95 üst sınırı yaklaşık %0,26'dır.
 - **Fiziksel sınır.** Fitin ana yıldızdan uzağa oturduğu 447 olayın yalnız 98'inde (%21,9) ana yıldızın izi, gerçek
-  parametrelerle bile Δχ² ≥ 50'dir. Arama bu 98 olayın hepsinde ikinci bir olay buldu, kural 95'ini işaretledi. Kalan %78'de
+  parametrelerle bile Δχ² ≥ 50'dir. Arama bu 98 olayın hepsinde ikinci bir olay buldu, kural 88'ini işaretledi. Kalan %78'de
   eğri tek başına bağlı ve serbest gezegeni ayırmaz.
-- `final_weight` ile ağırlıklı yakalama 0,749'dan 0,774'e çıkar: popülasyonda geniş yörüngeli olayların payı küçüktür.
+- **Çift kaynak** (`python -X utf8 -m benchmark.microlens_binary_source --summary benchmark/microlens_results/binary_source_dev.jsonl`):
+  iki tümseği de ölçülebilir 801 simüle tek mercek + çift kaynak olayında kuralın eklediği yanlış aday 2 (%0,25); çift kaynak
+  koşulu olmasaydı 31 (%3,9). Aynı olayların %18,0'ini eski sınıflandırıcı zaten ANOMALİ ADAYI yapıyor: bu, kuraldan önceki
+  sistemin bilinmeyen bir zayıflığıydı ve düzeltilmedi.
+- `final_weight` ile ağırlıklı yakalama çift kaynak koşulu olmadan 0,749'dan 0,774'e çıkıyordu: popülasyonda geniş yörüngeli olayların payı küçüktür.
 - Olayların 739'u v2 tablosunda yoktu; bazıları modelin eğitim olaylarıyla aynı 50'lik grubu paylaşıyor olabilir. Bu "önce"
   sütununu etkileyebilir, modelden bağımsız olan ikinci olay aramasını etkilemez.
 
@@ -45,7 +52,7 @@ Komut: `python -X utf8 -m benchmark.microlens_second_dev`
 
 ## Ölçülmeyenler
 
-- **Çift kaynak.** İki ayrı tümsek, tek mercek ve iki kaynak yıldızla da oluşabilir. Veride böyle bir sınıf yok; gerçek
-  veride yanlış alarm buradan gelebilir. Kural bu yüzden aday üretir, gezegen kanıtlamaz.
+- **Çift kaynağın gerçek sıklığı.** Yanlış alarm oranı seçilmiş dağılımlarla simüle edildi; Roman'da kaç çift kaynak olayı
+  olacağını ve kaynakların yörünge hareketini içermez. Sonlu kaynak etkisi de modele girmez.
 - Yıldız lekesi, püskürme ve aletsel bozulma simülasyonda yok. İlgisiz iki olayın üst üste gelmesi de ayrıca ölçülmedi.
 - Bütün veri tek simülatörden (RGES-PIT). Başka simülatör ve gerçek Roman verisi ölçülmedi.

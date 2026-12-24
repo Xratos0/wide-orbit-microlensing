@@ -14,7 +14,8 @@ def test_table_rule_equals_the_decision_code():
     assert 50 < hit.sum() < len(f)
     for i, r in f.iterrows():
         fit = PSPLFit(r.t0_1, 0.1, r.tE_1, 1.0, 0.0, 0.0, r.dchi2_1, 100, True)
-        second = dict(dchi2=r.dchi2_2, tE=r.tE_2, separation=1.0, peak_points=r.peak_points_2)
+        second = dict(dchi2=r.dchi2_2, tE=r.tE_2, separation=1.0, peak_points=r.peak_points_2,
+                      planet_vs_source=r.planet_vs_source)
         check = _second_check(fit, {"n_event_points": r.n_event_points_1}, second)
         assert (check.result is CheckResult.FAIL) == hit[i], r.event_id
 

@@ -88,3 +88,41 @@ def test_first_fit_really_locks_onto_the_planet():
     first = fit_pspl(lc)
     assert first.t0 == pytest.approx(30.0, abs=0.2)
     assert second.find_second(lc, first).fit.t0 == pytest.approx(215.0, abs=3.0)
+
+
+# --- Gezegen mi, çift kaynak mı ---
+
+def _compare(events, first=None):
+    lc = _curve(events)
+    first = first or fit_pspl(lc)
+    return second.compare_models(lc, first, second.find_second(lc, first))
+
+
+def test_common_source_with_two_timescales_prefers_the_planet():
+    assert _compare([PLANET, HOST]) > 100
+
+
+@pytest.mark.parametrize("weak", [(30.0, 0.02, 18.0, 0.05), (30.0, 0.3, 18.0, 0.02)])
+def test_common_timescale_with_two_fluxes_prefers_the_binary_source(weak):
+    assert _compare([weak, HOST]) < 0
+
+
+def test_two_equal_bumps_cannot_be_told_apart():
+    """Aynı kaynak akısı ve aynı tE iki modelin de özel hâlidir: fark sıfıra yakındır."""
+    assert abs(_compare([(20.0, 0.3, 10.0, 0.3), (215.0, 0.5, 10.0, 0.3)])) < 10
+
+
+def test_shape_conversions_keep_peak_and_width():
+    f = _first(0.0, 0.3, 5.0, 0.6)
+    h, w = second._peak_and_width(f)
+    u, tE = second._with_flux(f, 0.2)
+    assert second._peak_and_width(_first(0.0, u, tE, 0.2)) == pytest.approx((h, w), rel=1e-6)
+    u, fs = second._with_time(f, 9.0)
+    assert second._peak_and_width(_first(0.0, u, 9.0, fs)) == pytest.approx((h, w), rel=1e-6)
+
+
+@pytest.mark.skipif(_kernel.njit is None, reason="numba yok")
+def test_numpy_path_gives_the_same_comparison(monkeypatch):
+    fast = _compare([PLANET, HOST], _first(*PLANET))
+    monkeypatch.setattr(_kernel, "USE_NUMBA", False)
+    assert _compare([PLANET, HOST], _first(*PLANET)) == pytest.approx(fast, rel=1e-3)

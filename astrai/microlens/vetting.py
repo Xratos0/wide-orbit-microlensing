@@ -26,6 +26,8 @@ SHORT_TE_DAYS = 2.0
 # gezegen kütle oranı düzeyindeyse anomali adayıdır. Eşikler bu kural için ayarlanmadı: Δχ² ve nokta sınırı
 # yukarıdakiler, 0,03 ise RTModel'in gezegen tanımı (Bozza 2024). Ölçümler: benchmark/microlens_dev_log.md, "İkinci olay".
 SECOND_MAX_MASS_RATIO = 0.03
+# Çift kaynak (tek mercek, iki yıldız) aynı görünümü verir: gezegen modeli en az bu kadar daha iyi uymalı.
+SECOND_MIN_DCHI2_VS_SOURCE = 10.0
 MIN_PEAK_COVERAGE = 0.3
 MIN_EVENT_POINTS = 5
 
@@ -85,8 +87,14 @@ def _second_check(fit: PSPLFit, feats: dict, second: dict) -> Check:
     elif n_short < MIN_EVENT_POINTS:
         hit, why = False, (f"{head}; kısa olayda {n_short:g} nokta < {MIN_EVENT_POINTS}, gezegen ölçütü "
                            "değerlendirilmedi.")
+    elif not (_finite(second.get("planet_vs_source")) and second["planet_vs_source"] >= SECOND_MIN_DCHI2_VS_SOURCE):
+        c = second.get("planet_vs_source")
+        hit, why = False, (f"{head}; gezegen modelinin çift kaynak modeline üstünlüğü Δχ² "
+                           f"{f'{c:.1f}' if _finite(c) else 'hesaplanamadı'} (sınır ≥ {SECOND_MIN_DCHI2_VS_SOURCE:g}): "
+                           "çift kaynak dışlanmadı.")
     else:
-        hit, why = True, (f"{head} ≥ {EVENT_DCHI2:g}; süre oranının karesi {ratio:.2g} < {SECOND_MAX_MASS_RATIO:g} ve "
+        hit, why = True, (f"{head} ≥ {EVENT_DCHI2:g}; çift kaynak modeline üstünlük Δχ² "
+                          f"{second['planet_vs_source']:.1f} ≥ {SECOND_MIN_DCHI2_VS_SOURCE:g}; süre oranının karesi {ratio:.2g} < {SECOND_MAX_MASS_RATIO:g} ve "
                           f"kısa olayda {n_short:g} nokta ≥ {MIN_EVENT_POINTS}: anomali adayı.")
     return Check("second_event", CheckResult.FAIL if hit else CheckResult.PASS, Effect.INFO, value=ratio,
                  threshold=SECOND_MAX_MASS_RATIO, unit="oran", reason_tr=why)
@@ -198,6 +206,8 @@ def decide_microlens(fit: PSPLFit, feats: dict, probs: dict[MLClass, float], sec
         status = MLStatus.SINGLE_LENS
         reasons = [by["anomaly"].reason_tr, by["short"].reason_tr,
                    "Kural: koşulların hiçbiri sağlanmadı, tek mercek modeli ile uyumlu."]
+    if "second_event" in by and not failed("second_event") and _finite(second.get("dchi2")) and second["dchi2"] >= EVENT_DCHI2:
+        reasons.append(by["second_event"].reason_tr)  # ikinci olay var ama gezegen koşulu sağlanmadı: kullanıcı görsün
 
     p = _probs(probs)
     return {"status": status, "status_tr": status.tr, "status_code": status.code,

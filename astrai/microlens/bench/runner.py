@@ -31,7 +31,7 @@ from astrai.microlens.console import utf8_console
 from astrai.microlens.features import FEATURE_VERSION, _usable, extract, is_event, robust_used
 from astrai.microlens.fit import PSPLFit, fit_pspl_pair
 from astrai.microlens.schema import MLLabel, MLLightCurve
-from astrai.microlens.second import find_second
+from astrai.microlens.second import search
 
 MIN_CUT_POINTS = 20
 CUT_OFFSETS = {"m5": -5.0, "0": 0.0, "p5": 5.0}
@@ -53,7 +53,7 @@ def _cut(lc: MLLightCurve) -> dict | None:
         return None
     fit, robust = fit_pspl_pair(lc, when=is_event)   # olay dışı kesitte dayanıklı fit atlanır
     feats = extract(lc, fit, robust=robust)
-    second = find_second(lc, fit) if is_event(fit) else None
+    second = search(lc, fit) if is_event(fit) else None
     return {"fit": _fit_dict(fit), "feats": {k: float(v) for k, v in feats.items()},
             "robust": _robust_dict(fit, robust), "second": second.to_dict() if second else None}
 
