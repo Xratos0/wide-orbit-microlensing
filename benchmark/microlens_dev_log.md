@@ -343,7 +343,7 @@ single_false_anomaly 0,027, variable_catch 0,934, ECE 0,013.
 
 Fit gezegenin kendi zirvesine oturduğunda kalan bütün sezonlarda ikinci bir PSPL aranır (`astrai/microlens/second.py`).
 Yöntem, eşikler ve önceden yazılmış test planı: `docs/arastirma/2026-12-24-ikinci-olay-test-plani.md`. Yalnız geliştirme
-olayları (842 gezegensel; önceki hiçbir tabloda test değil): ANOMALİ ADAYI oranı 0,444 → 0,526, s ≥ 2,5'te 0,215 → 0,346.
-1150 tek mercek ve 807 değişen yıldızda kuralın işareti 0; 801 simüle çift kaynakta eklediği yanlış aday 2. Sınıflandırıcı
+olayları (842 gezegensel; önceki hiçbir tabloda test değil): ANOMALİ ADAYI oranı 0,444 → 0,518, s ≥ 2,5'te 0,215 → 0,331.
+1150 tek mercek ve 807 değişen yıldızda kuralın işareti 0; 801 simüle çift kaynakta eklediği yanlış aday 1. Sınıflandırıcı
 aynı çift kaynakların %18,0'ini kuraldan önce de ANOMALİ ADAYI yapıyor. Komut: `python -X utf8 -m benchmark.microlens_second_dev`.
 Yayımlanan test sayıları bu kuraldan önceki koda aittir; yeni kör test yapılmadı.

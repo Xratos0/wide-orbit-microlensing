@@ -175,6 +175,12 @@ NM_MAXFEV = 1200
 # Karşılaştırma değişken genişlikli kutularda yapılır: genişlik en yakın zirveye uzaklıkla büyür, zirvede tam kadans kalır.
 BIN_PER_WIDTH = 40.0
 BIN_MIN_DAYS, BIN_MAX_DAYS = 0.01, 0.5
+# İlk fit iki kaynağın tümseklerini birden örtebilir; o zaman "ikinci olay" gerçek tümsek değildir. Çift kaynak modeli bu
+# yüzden iki zirvenin de ilk olayın çevresinde olduğu bir ızgaradan da başlatılır (uzaklıklar tE ve yarı genişlik cinsinden).
+BLEND_OFFSETS = (0.0, 0.25, 0.5, 1.0, 1.5)
+BLEND_U0S = (0.15, 0.5, 0.9)
+BLEND_RATIOS = (0.05, 0.3, 1.0)
+BLEND_STARTS = 3
 SOURCE_TES = (5.0, 15.0, 45.0)  # gün: çift kaynak modeli için iki fitin tE'lerine ek başlangıçlar
 
 
@@ -253,6 +259,21 @@ def _compress(d: _Data, bumps) -> _Data:
     return out
 
 
+def _blend_starts(f: PSPLFit, fun) -> list:
+    """İki zirvesi de f'nin çevresinde olan çift kaynak başlangıçları; zirve çifti başına en iyisi, χ² sırasıyla."""
+    width = _peak_and_width(f)[1]
+    times = sorted({round(f.t0 + sign * k * scale, 3) for k in BLEND_OFFSETS for sign in (-1, 1)
+                    for scale in (f.tE, width)})
+    out = []
+    for i, t1 in enumerate(times):
+        for t2 in times[i + 1:]:
+            grid = [[t1, math.log10(u1), math.log10(tE), t2, math.log10(u2), math.log10(q)]
+                    for tE in (f.tE / 4, f.tE / 2, f.tE) for u1 in BLEND_U0S for u2 in BLEND_U0S
+                    for q in {*BLEND_RATIOS, *(1.0 / v for v in BLEND_RATIOS)}]
+            out.append(min(((fun(x), x) for x in grid), key=lambda v: v[0]))
+    return [x for _, x in sorted(out, key=lambda v: v[0])[:BLEND_STARTS]]
+
+
 def compare_models(lc: MLLightCurve, first: PSPLFit, second: SecondEvent) -> float | None:
     """χ²(çift kaynak) − χ²(geniş gezegen). Pozitifse gezegen modeli daha iyidir.
 
@@ -319,7 +340,9 @@ def compare_models(lc: MLLightCurve, first: PSPLFit, second: SecondEvent) -> flo
     for tE in {a.tE, b.tE, math.sqrt(a.tE * b.tE), *SOURCE_TES}:
         (u1, f1), (u2, f2) = _with_time(a, tE), _with_time(b, tE)
         s_starts.append([a.t0, lg(u1), lg(tE), b.t0, lg(u2), lg(max(f2 / f1, 1e-4))])
-    out = (best(source, s_starts, (-4.0, 4.0), 0.3, len(s_starts))
+    source_chi2 = min(best(source, s_starts, (-4.0, 4.0), 0.3, len(s_starts)),
+                      best(source, _blend_starts(a, source), (-4.0, 4.0), 0.3, BLEND_STARTS))
+    out = (source_chi2
            - best(planet, p_starts, tuple(log_t), 0.2, 1))
     return out if math.isfinite(out) else None
 

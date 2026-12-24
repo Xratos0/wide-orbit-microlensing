@@ -126,3 +126,11 @@ def test_numpy_path_gives_the_same_comparison(monkeypatch):
     fast = _compare([PLANET, HOST], _first(*PLANET))
     monkeypatch.setattr(_kernel, "USE_NUMBA", False)
     assert _compare([PLANET, HOST], _first(*PLANET)) == pytest.approx(fast, rel=1e-3)
+
+
+def test_blended_binary_source_is_not_a_planet_when_the_second_event_is_unrelated():
+    """İlk fit iki kaynağın tümseklerini birden örter; "ikinci olay" uzaktaki yapay bir fittir."""
+    lc = _curve([(28.0, 0.35, 8.0, 0.4), (40.0, 0.3, 8.0, 0.25)])
+    first = fit_pspl(lc)
+    far = second.SecondEvent(_first(230.0, 3.0, 300.0, 0.3), 200.0, 0, True)
+    assert second.compare_models(lc, first, far) < -100

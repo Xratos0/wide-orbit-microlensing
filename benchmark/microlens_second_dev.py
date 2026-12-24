@@ -49,6 +49,9 @@ def main() -> None:
                     ("s < 2.5", planet & (f.s_true < 2.5).to_numpy())):
         b, a, d, lo, hi = gain(before[k], (before | hit)[k])
         print(f"| {name} | {k.sum()} | {b:.3f} | {a:.3f} | {d:+.3f} [{lo:+.3f}, {hi:+.3f}] |")
+    w = f.final_weight[planet]
+    print(f"final_weight ile ağırlıklı yakalama: {np.average(before[planet], weights=w):.3f} -> "
+          f"{np.average((before | hit)[planet], weights=w):.3f}")
     for cls in ("single_lens", "variable_or_artifact"):
         k = (f.truth_cls == cls).to_numpy()
         print(f"{cls}: kuralın işaretlediği {hit[k].sum()}/{k.sum()}, bunların yenisi {(hit & ~before)[k].sum()}")
