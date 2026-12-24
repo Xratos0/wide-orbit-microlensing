@@ -1,7 +1,7 @@
 """Kural tabanlı mikromercek statüsü (`core.Check` tabanlı).
 
-Öncelik `decide_microlens` içinde uygulanır: olay yok > değişen yıldız > artefakt şüphesi >
-anomali adayı > kısa olay > tek mercek. Metinler nesneldir: ölçüm + eşik + kural.
+Öncelik `decide_microlens` içinde uygulanır: olay yok > değişen yıldız > iki ayrı olay (anomali adayı) >
+artefakt şüphesi > anomali adayı > kısa olay > tek mercek. Metinler nesneldir: ölçüm + eşik + kural.
 """
 import math
 from enum import Enum
@@ -22,6 +22,10 @@ ANOMALY_MIN_RUN = 2
 # ayarlanır. Öznitelik yoksa (sürüm 1 satırları) ya da sonlu değilse dal kapalıdır.
 ANOMALY_MIN_BINNED_RUN = 3
 SHORT_TE_DAYS = 2.0
+# İki ayrı olay kuralı (second.py): eğride iki anlamlı mercek olayı varsa ve sürelerinin karesi oranı (tE ∝ √kütle)
+# gezegen kütle oranı düzeyindeyse anomali adayıdır. Eşikler bu kural için ayarlanmadı: Δχ² ve nokta sınırı
+# yukarıdakiler, 0,03 ise RTModel'in gezegen tanımı (Bozza 2024). Ölçümler: benchmark/microlens_dev_log.md, "İkinci olay".
+SECOND_MAX_MASS_RATIO = 0.03
 MIN_PEAK_COVERAGE = 0.3
 MIN_EVENT_POINTS = 5
 
@@ -64,7 +68,32 @@ def _probs(probs: dict[MLClass, float]) -> dict[MLClass, float]:
     return {c: float(probs.get(c, 0.0)) for c in MLClass}
 
 
-def microlens_checks(fit: PSPLFit, feats: dict, probs: dict[MLClass, float]) -> list[Check]:
+def _second_check(fit: PSPLFit, feats: dict, second: dict) -> Check:
+    """İki ayrı olay kuralı. FAIL = koşul sağlandı (anomali kuralındaki gibi; kusur değildir)."""
+    d, te2 = second.get("dchi2"), second.get("tE")
+    if not (_finite(d) and _finite(te2) and _finite(fit.tE) and te2 > 0 and fit.tE > 0):
+        return Check("second_event", CheckResult.PASS, Effect.INFO, value=None, threshold=SECOND_MAX_MASS_RATIO,
+                     unit="oran", reason_tr="Ayrı ikinci olay hesaplanamadı.")
+    ratio = (min(fit.tE, te2) / max(fit.tE, te2)) ** 2
+    n_short = feats.get("n_event_points") if fit.tE < te2 else second.get("peak_points")
+    n_short = float(n_short) if _finite(n_short) else 0.0
+    head = f"İlk olaydan {second['separation']:.1f} gün uzakta ikinci olay: Δχ² {d:.1f}"
+    if d < EVENT_DCHI2:
+        hit, why = False, f"{head} < {EVENT_DCHI2:g}, anlamlı değil."
+    elif ratio >= SECOND_MAX_MASS_RATIO:
+        hit, why = False, f"{head}; süre oranının karesi {ratio:.3f} ≥ {SECOND_MAX_MASS_RATIO:g}, gezegen ölçütü sağlanmadı."
+    elif n_short < MIN_EVENT_POINTS:
+        hit, why = False, (f"{head}; kısa olayda {n_short:g} nokta < {MIN_EVENT_POINTS}, gezegen ölçütü "
+                           "değerlendirilmedi.")
+    else:
+        hit, why = True, (f"{head} ≥ {EVENT_DCHI2:g}; süre oranının karesi {ratio:.2g} < {SECOND_MAX_MASS_RATIO:g} ve "
+                          f"kısa olayda {n_short:g} nokta ≥ {MIN_EVENT_POINTS}: anomali adayı.")
+    return Check("second_event", CheckResult.FAIL if hit else CheckResult.PASS, Effect.INFO, value=ratio,
+                 threshold=SECOND_MAX_MASS_RATIO, unit="oran", reason_tr=why)
+
+
+def microlens_checks(fit: PSPLFit, feats: dict, probs: dict[MLClass, float], second: dict | None = None) -> list[Check]:
+    """second: SecondEvent.to_dict(); None ise (eski satırlar, aranmamış) iki olay kuralı hiç uygulanmaz."""
     p = _probs(probs)
     P, F = CheckResult.PASS, CheckResult.FAIL
     ok, ev_reason = _event_state(fit)
@@ -110,7 +139,7 @@ def microlens_checks(fit: PSPLFit, feats: dict, probs: dict[MLClass, float]) -> 
 
     short_fail = _finite(fit.tE) and fit.tE < SHORT_TE_DAYS
 
-    return [
+    checks = [
         Check("event", P if ok else F, Effect.FP, value=d, threshold=EVENT_DCHI2, unit="Δχ²",
               reason_tr=ev_reason),
         Check("variable", F if var_fail else P, Effect.FP, value=p_var, threshold=VARIABLE_PROB,
@@ -139,10 +168,13 @@ def microlens_checks(fit: PSPLFit, feats: dict, probs: dict[MLClass, float]) -> 
               reason_tr=(f"tE {fit.tE:.2f} gün < {SHORT_TE_DAYS:g} gün: kısa olay." if short_fail
                          else f"tE {fit.tE:.2f} gün ≥ {SHORT_TE_DAYS:g} gün.")),
     ]
+    if second is not None:
+        checks.append(_second_check(fit, feats, second))
+    return checks
 
 
-def decide_microlens(fit: PSPLFit, feats: dict, probs: dict[MLClass, float]) -> dict:
-    checks = microlens_checks(fit, feats, probs)
+def decide_microlens(fit: PSPLFit, feats: dict, probs: dict[MLClass, float], second: dict | None = None) -> dict:
+    checks = microlens_checks(fit, feats, probs, second)
     by = {c.code: c for c in checks}
     failed = lambda code: by[code].result is CheckResult.FAIL  # noqa: E731
 
@@ -151,6 +183,9 @@ def decide_microlens(fit: PSPLFit, feats: dict, probs: dict[MLClass, float]) -> 
     elif failed("variable"):
         status = MLStatus.VARIABLE
         reasons = [by["variable"].reason_tr + " Kural: değişen yıldız."]
+    elif "second_event" in by and failed("second_event"):
+        # Kapsama ve sezon kenarı kapılarından önce: kanıt ilk zirvenin biçimi değil, iki olayın ayrı ayrı varlığıdır.
+        status, reasons = MLStatus.ANOMALY, [by["second_event"].reason_tr]
     elif failed("coverage") or failed("edge") or failed("event_points"):
         status = MLStatus.ARTIFACT_SUSPECT
         reasons = [by[c].reason_tr for c in ("coverage", "edge", "event_points") if failed(c)]

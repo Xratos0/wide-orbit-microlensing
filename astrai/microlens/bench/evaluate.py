@@ -104,7 +104,7 @@ def train_model(rows: list[dict], seed: int = 0):
 
 def decide_cut(cut: dict, probs: dict) -> dict:
     """Bir kesit kaydı + olasılıklar → decide_microlens çıktısı."""
-    return decide_microlens(PSPLFit(**cut["fit"]), cut["feats"], probs)
+    return decide_microlens(PSPLFit(**cut["fit"]), cut["feats"], probs, cut.get("second"))
 
 
 def build_frame(rows: list[dict], model) -> pd.DataFrame:

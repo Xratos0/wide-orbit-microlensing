@@ -43,6 +43,7 @@ from astrai.microlens.console import utf8_console
 from astrai.microlens.features import extract, is_event
 from astrai.microlens.fit import fit_pspl_pair
 from astrai.microlens.schema import MLClass, MLLightCurve
+from astrai.microlens.second import find_second
 from astrai.microlens.vetting import decide_microlens
 
 # Depo köküne göre çözülür (çalışma dizininden bağımsız): <depo>/models/microlens_xgb.joblib.
@@ -129,7 +130,8 @@ def analyze(lc: MLLightCurve, model: classify.MLModel) -> dict:
     X = pd.DataFrame([{n: feats[n] for n in model.feature_names}])
     p = classify.predict_proba(model, X).iloc[0]
     probs = {c: float(p[c.value]) for c in MLClass}
-    res = decide_microlens(fit, feats, probs)
+    second = find_second(lc, fit) if is_event(fit) else None
+    res = decide_microlens(fit, feats, probs, second.to_dict() if second else None)
     fit_summary = {"t0": _num(fit.t0), "u0": _num(fit.u0), "tE": _num(fit.tE), "fs": _num(fit.fs),
                    "fb": _num(fit.fb), "chi2": _num(fit.chi2), "chi2_flat": _num(fit.chi2_flat),
                    "delta_chi2": _num(fit.delta_chi2), "dof": int(fit.dof),

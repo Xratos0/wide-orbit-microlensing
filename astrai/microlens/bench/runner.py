@@ -31,6 +31,7 @@ from astrai.microlens.console import utf8_console
 from astrai.microlens.features import FEATURE_VERSION, _usable, extract, is_event, robust_used
 from astrai.microlens.fit import PSPLFit, fit_pspl_pair
 from astrai.microlens.schema import MLLabel, MLLightCurve
+from astrai.microlens.second import find_second
 
 MIN_CUT_POINTS = 20
 CUT_OFFSETS = {"m5": -5.0, "0": 0.0, "p5": 5.0}
@@ -52,8 +53,9 @@ def _cut(lc: MLLightCurve) -> dict | None:
         return None
     fit, robust = fit_pspl_pair(lc, when=is_event)   # olay dışı kesitte dayanıklı fit atlanır
     feats = extract(lc, fit, robust=robust)
+    second = find_second(lc, fit) if is_event(fit) else None
     return {"fit": _fit_dict(fit), "feats": {k: float(v) for k, v in feats.items()},
-            "robust": _robust_dict(fit, robust)}
+            "robust": _robust_dict(fit, robust), "second": second.to_dict() if second else None}
 
 
 def _num(x) -> float | None:
@@ -272,6 +274,9 @@ def _refuse_old_version(out: Path) -> None:
     if old - {FEATURE_VERSION}:
         sys.exit(f"{out}: öznitelik sürümü {sorted(old, key=str)} satırları var, kod sürüm "
                  f"{FEATURE_VERSION} üretiyor. Dosya değiştirilmedi; --out için yeni bir yol verin.")
+    if any("second" not in c for r in _existing_rows(out) for c in (r.get("cuts") or {}).values() if c):
+        sys.exit(f"{out}: ikinci olay aramasından önceki satırlar var; aynı dosyada iki kural karışırdı. "
+                 "Dosya değiştirilmedi; --out için yeni bir yol verin.")
 
 
 def iter_events(n_per_class: int, n_fp: int, seed: int, cache_dir: Path):

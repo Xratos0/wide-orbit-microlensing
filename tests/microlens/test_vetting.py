@@ -326,3 +326,48 @@ def test_anomaly_reason_handles_missing_run(run, binned):
         assert "ardışık artık hesaplanamadı" in reason
     else:
         assert "ardışık artık 3 ≥ 2" in reason
+
+
+# --- İki ayrı olay kuralı (second.py) ---
+
+SECOND = dict(t0=300.0, u0=0.5, tE=20.0, fs=0.6, dchi2=400.0, separation=200.0, peak_points=800, peak_observed=True)
+
+
+def two(fit=None, feats=None, probs=None, **second):
+    return decide_microlens(fit or mkfit(tE=0.5), feats or mkfeats(), probs or mkprobs(), {**SECOND, **second})
+
+
+def test_short_event_with_a_separate_long_one_is_an_anomaly_candidate():
+    out = two()
+    assert out["status"] is MLStatus.ANOMALY
+    assert "ikinci olay: Δχ² 400.0 ≥ 50" in out["reasons"][0]
+    assert not any(w in out["reasons"][0].lower() for w in FORBIDDEN)
+
+
+def test_without_a_search_the_old_rules_are_unchanged():
+    out = decide_microlens(mkfit(tE=0.5), mkfeats(), mkprobs())
+    assert out["status"] is MLStatus.SHORT_EVENT
+    assert "second_event" not in [c["code"] for c in out["checks"]]
+
+
+@pytest.mark.parametrize("change", [dict(dchi2=49.9), dict(tE=2.8), dict(dchi2=None), dict(tE=float("nan"))])
+def test_weak_or_similar_second_event_changes_nothing(change):
+    assert two(**change)["status"] is MLStatus.SHORT_EVENT
+
+
+def test_short_event_seen_in_too_few_points_does_not_count():
+    """Kısa "olay" birkaç parlak noktaysa (kozmik ışın) uzun tek mercek gezegen sayılmaz."""
+    assert two(feats=mkfeats(n_event_points=4))["status"] is MLStatus.ARTIFACT_SUSPECT
+    long_first = dict(fit=mkfit(tE=20.0), tE=0.3)
+    assert two(**long_first, peak_points=4)["status"] is MLStatus.SINGLE_LENS
+    assert two(**long_first, peak_points=5)["status"] is MLStatus.ANOMALY
+
+
+def test_poorly_covered_long_event_does_not_hide_the_second_one():
+    feats = mkfeats(peak_coverage=0.1)
+    assert two(fit=mkfit(tE=20.0), feats=feats, tE=0.3)["status"] is MLStatus.ANOMALY
+
+
+def test_variable_star_and_missing_event_come_first():
+    assert two(probs=mkprobs(single=0.1, variable=0.9))["status"] is MLStatus.VARIABLE
+    assert two(fit=mkfit(tE=0.5, dchi2=10.0))["status"] is MLStatus.NO_EVENT

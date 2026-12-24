@@ -61,7 +61,7 @@ def test_run_event_synthetic():
     assert set(row["cuts"]) == set(CUT_KEYS)
     for k in CUT_KEYS:
         assert row["cuts"][k] is not None, k
-        assert set(row["cuts"][k]) == {"fit", "feats", "robust"}
+        assert set(row["cuts"][k]) == {"fit", "feats", "robust", "second"}
     json.dumps(row)                                                    # JSONL'e yazılabilir
     probs = {MLClass.SINGLE_LENS: 1.0}
     out = evaluate.decide_cut(row["cuts"]["full"], probs)
