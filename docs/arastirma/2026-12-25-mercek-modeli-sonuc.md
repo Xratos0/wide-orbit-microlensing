@@ -13,7 +13,9 @@ Tarama ağırlıklı gezegen kaybı 0,27. s < 2,5'te kayıp 0,05 (5/100). Pilott
 
 ## Neden
 Elenen 30 geniş yörünge gezegeninin çoğunda gerçek q 10⁻³'ün altında, ama q ≈ 0,1–1 olan bir çift yıldız modeli veriye iyi oturuyor. Neden bilinmiyor:
-- Çift kaynak ve paralaks açıklaması tutmadı: ikisi de elenenlerde daha yaygın ya da büyük değil.
+- Çift kaynak neden olamaz: test8'deki gezegenlerin hiçbirinde kaynak çift yıldız değil (düzeltme: ilk sürümde bu, eksik değerler yanlış
+  okunarak "elenenlerde daha yaygın değil" diye yazılmıştı).
+- Paralaks açıklaması tutmadı: elenenlerde paralaks daha büyük değil (ortanca 0,048'e karşı 0,082).
 - Gerçek parametrelerle χ² karşılaştırması sonuçsuz kaldı (RGES ve VBMicrolensing parametre tanımları eşleştirilemedi). Bu yüzden "gezegen
   çözümü aranırken kaçırıldı" ile "veri iki modeli ayırt etmiyor" birbirinden ayrılamadı.
 
