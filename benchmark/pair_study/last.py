@@ -4,7 +4,7 @@ from scipy.stats import binomtest; import benchmark.end_blind_test as BT
 U=pd.read_pickle("/tmp/rt/U3.pkl"); isc=lambda t:np.isin(np.asarray(t,object),list(T.CANDIDATES)); y=U.yeni; vis=U.x>160
 for n,z in {"gerçek geniş":y&(U.kind=="planet")&(U.s>=2.5)&vis,"gerçek yakın":y&(U.kind=="planet")&(U.s<2.5)&vis,"ek geniş":y&(U.kind=="pair")&(U.s>=2.5)&vis,"ek yakın":y&(U.kind=="pair")&(U.s<2.5)&vis,"ikiz":y&(U.kind=="twin")}.items():
     a,b=isc(U.v2)[z],isc(U.v3)[z]; g,l=int((b&~a).sum()),int((a&~b).sum()); print(n,int(z.sum()),"kazanılan",g,"yitirilen",l,"p",round(binomtest(g,g+l).pvalue,4))
-# eski tarifin aynı katlarda adil ölçümü (eleme basamağı)
+# eski tarif, eleme basamağı; katlar yalnız eski satırlardan ayrı bölündü (v3 ile aynı katlardaki ölçüm: fix.py)
 from sklearn.model_selection import GroupKFold
 O=U[~U.yeni].reset_index(drop=True); O["cand"]=isc(O.ilk2); O["kind"]=O.gk; o=np.empty(len(O),object)
 for a,b in GroupKFold(5).split(O,groups=O.group): o[b]=V.apply(V.fit_model(O.iloc[a].reset_index(drop=True)),O.iloc[b],np.asarray(O.ilk2[b],object))[1]
