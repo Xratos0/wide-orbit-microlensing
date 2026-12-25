@@ -347,3 +347,8 @@ olayları (842 gezegensel; önceki hiçbir tabloda test değil): ANOMALİ ADAYI 
 1150 tek mercek ve 807 değişen yıldızda kuralın işareti 0; 801 simüle çift kaynakta eklediği yanlış aday 1. Sınıflandırıcı
 aynı çift kaynakların %18,0'ini kuraldan önce de ANOMALİ ADAYI yapıyor. Komut: `python -X utf8 -m benchmark.microlens_second_dev`.
 Yayımlanan test sayıları bu kuraldan önceki koda aittir; yeni kör test yapılmadı.
+- 2026-12-25 07:11:03Z split=test3 (ikinci olay kuralı + geniş yörünge katmanı) n=3000 satır sha256=2867d026844d97f40b9595116591961656863faf4440027d90e2d388052c9470 dondurma sha256=a463f40be7c7f7e4f0e6cc282510ac906cd7227b3788601e6748c872ec82c099
+- 2026-12-25 08:26:55Z split=test4 (geniş yörünge katmanı + eleme) n=5400 satır sha256=2d22e44d0e1edbe8d03c64554d5f3e5c1ea51668e44bfe315e03124f2b902cce dondurma sha256=c96b72f008380bf9560e792df6c64871e6886ecf97c3e5e52af78282fb04e473
+- 2026-12-25 11:00:20Z bağımsız üretici BinML 10b2446 (geniş yörünge katmanı + eleme) n=5350 satır sha256=723de826630e711d9b962657778ada9fff65f48c9b1761f09c969090cc1f6e79 dondurma sha256=b62540e1678ee13f7f7914cf579de8d3ba03545f9c3aef9b4de887ab9de6186d; ölçüt 1 ve 4 kaldı
+- 2026-12-25 12:13:32Z split=test5 (ağır yoldaş basamağı) n=5263 satır sha256=0aca96a0a229efda17bdee73da18e9c51a4a6f6ff6e878a99e0e986065b1df43 dondurma sha256=fa99597f077fe8a399a4dc16dadc5c41fee9031c657b58a6a4c25b3027986641; ölçüt 1 kaldı
+- 2026-12-25 13:00:03Z split=test6 (parlama basamağı) n=4600 satır sha256=e2fbbe6dcf136538c865fe9517c9c88697780fa27b6902c8f557c4883463b85b dondurma sha256=c5b689b1d5faff24be088a932a4377df86298975135b988d1f6925c646d132e3; beş ölçüt geçti

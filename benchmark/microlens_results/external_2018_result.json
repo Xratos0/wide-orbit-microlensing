@@ -1,0 +1,157 @@
+{
+  "n": 293,
+  "gecti": {
+    "gezegen": true,
+    "cv": false,
+    "yildiz": true
+  },
+  "siniflar": {
+    "gezegen": {
+      "olay": 59,
+      "aday": [
+        0.814,
+        0.712,
+        0.915
+      ],
+      "eski_anomali": [
+        0.644,
+        0.525,
+        0.763
+      ],
+      "basamak": {
+        "BAĞLI GEZEGEN ADAYI": 37,
+        "GEZEGEN SİNYALİ ADAYI": 11,
+        "ADAY DEĞİL": 10,
+        "ÇİFT KAYNAK ŞÜPHESİ": 1
+      },
+      "eski_statu": {
+        "ANOMALİ ADAYI": 38,
+        "KISA OLAY ADAYI": 11,
+        "TEK MERCEK": 7,
+        "ARTEFAKT ŞÜPHESİ": 3
+      }
+    },
+    "bagli_gezegen": {
+      "olay": 43,
+      "aday": [
+        0.907,
+        0.814,
+        0.977
+      ],
+      "eski_anomali": [
+        0.86,
+        0.744,
+        0.953
+      ],
+      "basamak": {
+        "BAĞLI GEZEGEN ADAYI": 36,
+        "GEZEGEN SİNYALİ ADAYI": 3,
+        "ADAY DEĞİL": 3,
+        "ÇİFT KAYNAK ŞÜPHESİ": 1
+      },
+      "eski_statu": {
+        "ANOMALİ ADAYI": 37,
+        "ARTEFAKT ŞÜPHESİ": 3,
+        "TEK MERCEK": 3
+      }
+    },
+    "serbest_gezegen": {
+      "olay": 16,
+      "aday": [
+        0.562,
+        0.312,
+        0.812
+      ],
+      "eski_anomali": [
+        0.062,
+        0.0,
+        0.188
+      ],
+      "basamak": {
+        "GEZEGEN SİNYALİ ADAYI": 8,
+        "ADAY DEĞİL": 7,
+        "BAĞLI GEZEGEN ADAYI": 1
+      },
+      "eski_statu": {
+        "KISA OLAY ADAYI": 11,
+        "TEK MERCEK": 4,
+        "ANOMALİ ADAYI": 1
+      }
+    },
+    "yildiz": {
+      "olay": 58,
+      "aday": [
+        0.034,
+        0.0,
+        0.086
+      ],
+      "eski_anomali": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "basamak": {
+        "ADAY DEĞİL": 56,
+        "GEZEGEN SİNYALİ ADAYI": 2
+      },
+      "eski_statu": {
+        "TEK MERCEK": 52,
+        "KISA OLAY ADAYI": 4,
+        "ARTEFAKT ŞÜPHESİ": 2
+      }
+    },
+    "cift_yildiz": {
+      "olay": 83,
+      "aday": [
+        0.578,
+        0.47,
+        0.675
+      ],
+      "eski_anomali": [
+        0.651,
+        0.542,
+        0.747
+      ],
+      "basamak": {
+        "BAĞLI GEZEGEN ADAYI": 45,
+        "ADAY DEĞİL": 26,
+        "ÇİFT KAYNAK ŞÜPHESİ": 9,
+        "GEZEGEN SİNYALİ ADAYI": 3
+      },
+      "eski_statu": {
+        "ANOMALİ ADAYI": 54,
+        "ARTEFAKT ŞÜPHESİ": 18,
+        "TEK MERCEK": 8,
+        "DEĞİŞEN YILDIZ": 2,
+        "KISA OLAY ADAYI": 1
+      }
+    },
+    "cv": {
+      "olay": 93,
+      "aday": [
+        0.215,
+        0.14,
+        0.301
+      ],
+      "eski_anomali": [
+        0.419,
+        0.323,
+        0.516
+      ],
+      "basamak": {
+        "ADAY DEĞİL": 53,
+        "ÇİFT KAYNAK ŞÜPHESİ": 20,
+        "BAĞLI GEZEGEN ADAYI": 19,
+        "GEZEGEN SİNYALİ ADAYI": 1
+      },
+      "eski_statu": {
+        "ANOMALİ ADAYI": 39,
+        "OLAY YOK": 26,
+        "DEĞİŞEN YILDIZ": 13,
+        "ARTEFAKT ŞÜPHESİ": 6,
+        "TEK MERCEK": 5,
+        "KISA OLAY ADAYI": 4
+      }
+    }
+  }
+}

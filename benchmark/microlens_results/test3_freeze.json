@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-25 06:59:31Z",
+  "files": {
+    "astrai/wide/triage.py": "32bc4ea7bcf3a38f6b028877dc6eba2a08de755ab05b438fbe69ea9cae02db90",
+    "benchmark/wide_blind_test.py": "1161f2db04e6d7ba5cdb3ffc6142f48ba63ac9d165d1414b89c2cb7225678cbf",
+    "astrai/core/bench.py": "fe2b789ccb2048f0b55cce6c21c1eff37e043a715ca9cbbdeac44deafe28b3f9",
+    "astrai/microlens/_kernel.py": "dda03de935b63a32aed128b293b657026c3a3d5a17d335e6e48a3da8b08c688e",
+    "astrai/microlens/cadence.py": "011b8fc385a438d69dc7cd8cab5c55a59a9cc0627dd367badbdddca7cebbf225",
+    "astrai/microlens/classify.py": "8541529ceea53944162223941fe45632a2d700077417780cb465b5b9e31721b2",
+    "astrai/microlens/features.py": "f4f9021306097993d4e16728c14c698c39d5b1c5ec3e99a112237e2a5f660523",
+    "astrai/microlens/fit.py": "6ddb8545efada44909f542653f203f44efd4e1e82fc51e585990e46197edeb26",
+    "astrai/microlens/schema.py": "b195be679657c5fa96d2234aa69e5ff640d20f8c256bfdc62dc636342c30a58a",
+    "astrai/microlens/second.py": "44284b9383f1c607870a3bcab2e43bbf45b947ea6892c10546997d99623cc655",
+    "astrai/microlens/vetting.py": "9076ffc5d226e415dafdb81bd0bb5a8b76f878876eae612d562281dce4a296d1",
+    "astrai/microlens/bench/evaluate.py": "e3935f464763abf19db94e71884b768148d745f04cfd9697c5070a996538d83c",
+    "astrai/microlens/bench/runner.py": "fa9bf8be93cc988053b9fdf335bc8be185f978931cd977bc6f3a968d31f08b0b",
+    "astrai/microlens/data/rgespit.py": "50b65ff475c3019041ebbfd442594bea42d29a457d538a66cec52f55521500d5",
+    "models/microlens_xgb.joblib": "ff94985590c1a255c66389e27ec8e9c6bd1e3482771520fb222eb47299ff94b6",
+    "models/wide_triage.joblib": "e086eb7d97e03036aee03cd550b712b4f0a27095435169b60bb6d570ba749089",
+    "benchmark/microlens_targets_test3.csv": "5efd22d8374527ac4d8007ffd69b2c00cfb599bb1cf611ccffaf8c807f629f81"
+  },
+  "threshold": 0.8775000000000006,
+  "bound_threshold": 0.356792733669281
+}
