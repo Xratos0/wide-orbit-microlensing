@@ -12,12 +12,14 @@ Plan: `2026-12-25-mercek-modeli-plani.md`; sayılar: `benchmark/microlens_result
 Tarama ağırlıklı gezegen kaybı 0,27. s < 2,5'te kayıp 0,05 (5/100). Pilotta 16 gezegende kayıp yoktu; pilotun gezegenleri BinML'dendi, buradakiler RGES-PIT'ten.
 
 ## Neden
-Elenen 30 geniş yörünge gezegeninin çoğunda gerçek q 10⁻³'ün altında, ama q ≈ 0,1–1 olan bir çift yıldız modeli veriye iyi oturuyor. Neden bilinmiyor:
+Elenen 30 geniş yörünge gezegeninin çoğunda gerçek q 10⁻³'ün altında, ama q ≈ 0,1–1 olan bir çift yıldız modeli veriye iyi oturuyor. Ana neden, aramanın doğru gezegen çözümünü bulamaması:
 - Çift kaynak neden olamaz: test8'deki gezegenlerin hiçbirinde kaynak çift yıldız değil (düzeltme: ilk sürümde bu, eksik değerler yanlış
   okunarak "elenenlerde daha yaygın değil" diye yazılmıştı).
 - Paralaks açıklaması tutmadı: elenenlerde paralaks daha büyük değil (ortanca 0,048'e karşı 0,082).
-- Gerçek parametrelerle χ² karşılaştırması geçersizdi: hesapta zaman kayması unutulmuştu (düzeltme; ilk sürümde "parametre tanımları
-  eşleştirilemedi" yazıyordu). Doğru hâliyle yinelenmedi; "gezegen çözümü kaçırıldı" ile "veri iki modeli ayırt etmiyor" hâlâ ayrılmadı.
+- Gerçek parametrelerden başlatılan gezegen çözümü, yanlış elenen 35 gezegenin 24'ünde yıldız çözümünden 9'dan fazla χ² daha iyi: arama bu
+  çözümü kaçırmış. 6'sında iki model 9 χ² içinde, yani ayırt edilemiyor; kural bunları da elemezdi. 5'inde gerçek parametrelerden başlamak da
+  yetmedi (`pair_study/diag.py`). Daha önceki karşılaştırma geçersizdi: hesapta zaman kayması unutulmuştu.
+- Bu, daha iyi bir aramanın kuralı kurtaracağını kanıtlamaz: aynı arama çift yıldızlara da gezegen çözümü bulabilir. Sınanmadı.
 
 ## Sonradan bakış (kör değil)
 Eşik yükseltmek kurtarmıyor: gezegen kaybının 0,05'in altına indiği 200 χ² eşiğinde çift yıldızların yalnız 0,30'u yakalanıyor (geniş yörünge kaybı 0,04).

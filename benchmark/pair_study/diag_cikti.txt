@@ -1,0 +1,88 @@
+                  e    n  gercek_ham  gercek_iyi  bizim_gez    yildiz      q      s     s0     q0  kazanan_gezegen
+ev-d5498401ba502cdf 7703    250.4126     51.9204    98.6364   71.1260 0.0132 0.4722 0.4690 0.0135             True
+ev-2d9790ae086b51a3 7703   7609.2093    817.2409   592.0404  378.9479 0.0001 0.8227 0.6636 0.0004            False
+ev-5f50eb31c5068eed 7702    -74.4493    -79.6939    -8.6162  -42.1739 0.0082 0.7359 0.7344 0.0081             True
+ev-9aa039b15114b048 7702      5.3922      2.2142  1093.2402  359.2305 0.0137 1.0104 1.0285 0.0137             True
+ev-83b9a6610e0ecb0d 7701    237.5527    -44.6889  2001.7524 1079.4423 0.0176 1.3129 1.3121 0.0176             True
+ev-8056ec30c6b22455 7702    -90.2186    -93.1670   -42.4176  -77.2589 0.0002 2.9871 3.0373 0.0002             True
+ev-a8b99c7d48392b2f 7703    146.1300     93.9702   133.2786  115.9805 0.0005 3.0661 3.0645 0.0005             True
+ev-801eb3f79fde6731 7701   2090.9181     -9.7306    48.9055   18.5507 0.0002 3.0705 3.0652 0.0002             True
+ev-58488a323773e673 7702      6.9181    -75.9063  1079.4630 1068.6566 0.0001 3.2147 3.2178 0.0001             True
+ev-9401dd4776cb7d09 7702    222.3759    218.0492   230.9833  219.1623 0.0011 3.5115 3.4925 0.0009             True
+ev-328ef6858c41a521 7703    616.6369      2.1441   198.8165   64.8991 0.0002 3.8755 3.8736 0.0002             True
+ev-63b751553e4a51fa 7701   -117.8239   -150.7578   -72.2399 -117.6705 0.0001 3.9047 3.9072 0.0001             True
+ev-0bac6e0fad301932 7703    346.9388    154.1530   264.5082  157.9559 0.0002 4.2369 4.2713 0.0002             True
+ev-037b392d56b506de 7701   5480.8383      5.8091   590.4643  224.9567 0.0009 4.8280 4.8449 0.0009             True
+ev-425c680a007ecf79 7701  82682.8357     31.8835   113.5829  104.1054 0.0016 5.2910 5.2851 0.0016             True
+ev-4715122892ce8ba7 7701   1104.1123     55.5664   927.0931  435.4262 0.0000 5.3593 5.3510 0.0000             True
+ev-eca9becc6af08a88 7701  10519.0140   9744.7297  -131.0619 -167.8344 0.0001 3.5087 5.4872 0.0001            False
+ev-2b0f7be41903b13d 7700    714.6612   -108.9047   591.7149  576.2209 0.0037 5.7217 5.7043 0.0038             True
+ev-d4389269eeb328dc 7701    -64.2307    -65.1084    -8.5449  -60.8827 0.0000 5.8238 5.8240 0.0000             True
+ev-2370e1c93cf54e8f 7701    652.0709    -59.7815   -44.6781  -60.3597 0.0001 6.0250 6.0254 0.0001             True
+ev-ec5bfc327dff672e 7703    448.2916    344.2205   344.2204  -32.1389 0.0025 4.5932 6.1568 0.0003            False
+ev-fed5f6c7f5a8531e 7701   1602.4995    -50.1595   129.2154  113.5837 0.0003 6.2692 6.2553 0.0003             True
+ev-d318a70e161531bf 7701   2212.5262     73.5096    96.2386   85.7717 0.0002 6.5365 6.5369 0.0002             True
+ev-209a6f3ac43be3da 7702   1086.9791    -19.9519    52.1005   28.0940 0.0003 6.8978 6.8974 0.0003             True
+ev-000f2916563d5bfe 7702   9357.2197    -47.1839   292.1116  262.9298 0.0030 7.2182 7.1321 0.0030             True
+ev-2cc6e78789aa77b5 7700  16111.6443    -57.7155   815.8453  457.2167 0.0000 7.1667 7.1745 0.0000             True
+ev-c858ad5675755df1 7702  51574.9166    178.2498   319.8668  248.2981 0.0000 7.8075 7.7903 0.0000             True
+ev-a1ef66a8a13deb1b 7703     21.0360    -72.1961   268.0420  123.5799 0.0001 8.4814 8.4793 0.0001             True
+ev-354b30d3feb00395 7701    286.3034    252.8809   449.1967  300.3730 0.0008 8.6975 8.6969 0.0006             True
+ev-0e3832e24fbd9599 7701  11851.3008   -260.1332   -93.7573 -177.4614 0.0000 8.7136 8.7145 0.0000             True
+ev-116fe0758a1261da 7701   1765.3333     84.4975   103.7519   88.6673 0.0001 8.8094 8.7568 0.0001             True
+ev-eb6366eb0f521c31 7701  11634.7866   -118.4325   176.9105   65.8911 0.0003 9.0875 9.2553 0.0003             True
+ev-7d20a227887a7955 7701    229.1190    198.7967   240.7881  204.6050 0.0002 9.0707 9.3046 0.0002             True
+ev-71b47c254116bcfb 7702   3078.2625   3078.2625    51.4296   12.6474 0.0001 9.5157 9.5157 0.0001            False
+ev-3799e1ae08a5feb2 7701  21638.3595  22550.7973    92.2852  -52.0759 0.0001 9.8374 9.8374 0.0001            False
+doğru başlangıçla gezegen kurtulur: 30 / 35 geniş 26 / 30
+BinML tek 16
+   BAĞLI GEZEGEN  {'base': 18.1442, 'fs': 0.8239, 'tE': 34.5627, 'u0': 0.105, 'rho': 0.1243} rho/|u0| 1.18 fazla χ² 629666 fit tE 35.10
+   BAĞLI GEZEGEN  {'base': 17.8941, 'fs': 0.731, 'tE': 15.8942, 'u0': 0.0988, 'rho': 0.089} rho/|u0| 0.90 fazla χ² 6356 fit tE 16.12
+   BAĞLI GEZEGEN  {'base': 17.5904, 'fs': 0.4897, 'tE': 27.7141, 'u0': 0.0423, 'rho': 0.0011} rho/|u0| 0.03 fazla χ² 818 fit tE 27.45
+   GEZEGEN SİNYAL {'base': 18.1092, 'fs': 0.6475, 'tE': 7.4256, 'u0': 0.1747, 'rho': 0.0011} rho/|u0| 0.01 fazla χ² -345 fit tE 7.43
+   GEZEGEN SİNYAL {'base': 18.5572, 'fs': 0.9145, 'tE': 5.5934, 'u0': 0.1797, 'rho': 0.0} rho/|u0| 0.00 fazla χ² -178 fit tE 5.59
+   BAĞLI GEZEGEN  {'base': 18.4318, 'fs': 0.2421, 'tE': 23.7408, 'u0': 0.0996, 'rho': 0.1022} rho/|u0| 1.03 fazla χ² 57609 fit tE 25.56
+   BAĞLI GEZEGEN  {'base': 19.5401, 'fs': 0.3537, 'tE': 26.1697, 'u0': 0.3952, 'rho': 0.4249} rho/|u0| 1.08 fazla χ² 10576 fit tE 30.30
+   BAĞLI GEZEGEN  {'base': 18.0155, 'fs': 0.5635, 'tE': 11.3728, 'u0': 0.0351, 'rho': 0.0457} rho/|u0| 1.30 fazla χ² 1840 fit tE 11.46
+   BAĞLI GEZEGEN  {'base': 18.1761, 'fs': 0.9262, 'tE': 149.2421, 'u0': 0.4953, 'rho': 0.4606} rho/|u0| 0.93 fazla χ² 1708 fit tE 152.78
+   BAĞLI GEZEGEN  {'base': 17.9788, 'fs': 0.2699, 'tE': 14.5462, 'u0': 0.1121, 'rho': 0.1383} rho/|u0| 1.23 fazla χ² 259283 fit tE 13.96
+   BAĞLI GEZEGEN  {'base': 21.1821, 'fs': 0.8405, 'tE': 56.8444, 'u0': 0.5575, 'rho': 0.581} rho/|u0| 1.04 fazla χ² 7574 fit tE 71.64
+   GEZEGEN SİNYAL {'base': 18.1383, 'fs': 0.6685, 'tE': 27.6855, 'u0': 0.1828, 'rho': 0.4273} rho/|u0| 2.34 fazla χ² 41054 fit tE 32.69
+   GEZEGEN SİNYAL {'base': 17.6931, 'fs': 0.4656, 'tE': 5.9391, 'u0': 0.1299, 'rho': 0.0} rho/|u0| 0.00 fazla χ² -143 fit tE 5.94
+   BAĞLI GEZEGEN  {'base': 17.7365, 'fs': 0.9625, 'tE': 14.1513, 'u0': 0.8848, 'rho': 0.9766} rho/|u0| 1.10 fazla χ² 144924 fit tE 14.28
+   BAĞLI GEZEGEN  {'base': 17.8695, 'fs': 0.7994, 'tE': 45.7441, 'u0': 0.4654, 'rho': 0.7834} rho/|u0| 1.68 fazla χ² 482380 fit tE 70.11
+   BAĞLI GEZEGEN  {'base': 20.0083, 'fs': 0.4291, 'tE': 18.2309, 'u0': 0.6245, 'rho': 0.6326} rho/|u0| 1.01 fazla χ² 1255 fit tE 20.85
+RGES tek 31
+   GEZEGEN SİNYAL {'tE': np.float64(0.2437), 'u0': np.float64(-0.1401), 'rho': np.float64(0.1301), 'M_J': np.float64(23.2495), 'piE': np.float64(0.0252)} rho/|u0| 0.93 fazla χ² 81 fit tE 0.25
+   GEZEGEN SİNYAL {'tE': np.float64(0.3649), 'u0': np.float64(-0.0594), 'rho': np.float64(0.0742), 'M_J': np.float64(13.2447), 'piE': np.float64(0.0272)} rho/|u0| 1.25 fazla χ² 55 fit tE 0.32
+   GEZEGEN SİNYAL {'tE': np.float64(1.4114), 'u0': np.float64(0.5218), 'rho': np.float64(0.009), 'M_J': np.float64(19.5268), 'piE': np.float64(0.2153)} rho/|u0| 0.02 fazla χ² 76 fit tE 1.35
+   BAĞLI GEZEGEN  {'tE': np.float64(0.3303), 'u0': np.float64(0.0735), 'rho': np.float64(0.1012), 'M_J': np.float64(221.7206), 'piE': np.float64(0.0035)} rho/|u0| 1.38 fazla χ² 4439 fit tE 0.29
+   GEZEGEN SİNYAL {'tE': np.float64(0.2914), 'u0': np.float64(-0.3346), 'rho': np.float64(0.044), 'M_J': np.float64(120.7951), 'piE': np.float64(0.0103)} rho/|u0| 0.13 fazla χ² -230 fit tE 0.43
+   GEZEGEN SİNYAL {'tE': np.float64(1.551), 'u0': np.float64(0.0328), 'rho': np.float64(0.0216), 'M_J': np.float64(23.7509), 'piE': np.float64(0.2595)} rho/|u0| 0.66 fazla χ² -182 fit tE 1.55
+   GEZEGEN SİNYAL {'tE': np.float64(0.7204), 'u0': np.float64(-0.2589), 'rho': np.float64(0.0141), 'M_J': np.float64(13.8991), 'piE': np.float64(0.1359)} rho/|u0| 0.05 fazla χ² 26 fit tE 0.72
+   GEZEGEN SİNYAL {'tE': np.float64(0.9896), 'u0': np.float64(-0.3804), 'rho': np.float64(0.0117), 'M_J': np.float64(28.2095), 'piE': np.float64(0.133)} rho/|u0| 0.03 fazla χ² -214 fit tE 0.99
+   GEZEGEN SİNYAL {'tE': np.float64(80.4712), 'u0': np.float64(-0.561), 'rho': np.float64(0.0157), 'M_J': np.float64(179.4803), 'piE': np.float64(0.1767)} rho/|u0| 0.03 fazla χ² 2332 fit tE 107.51
+   GEZEGEN SİNYAL {'tE': np.float64(0.5185), 'u0': np.float64(-1.0944), 'rho': np.float64(0.0136), 'M_J': np.float64(13.087), 'piE': np.float64(0.2029)} rho/|u0| 0.01 fazla χ² -153 fit tE 0.24
+   GEZEGEN SİNYAL {'tE': np.float64(0.9826), 'u0': np.float64(-0.4442), 'rho': np.float64(0.007), 'M_J': np.float64(69.8629), 'piE': np.float64(0.0566)} rho/|u0| 0.02 fazla χ² 173 fit tE 0.99
+   GEZEGEN SİNYAL {'tE': np.float64(0.7763), 'u0': np.float64(-0.2487), 'rho': np.float64(0.0178), 'M_J': np.float64(16.3382), 'piE': np.float64(0.0801)} rho/|u0| 0.07 fazla χ² 47 fit tE 0.71
+   GEZEGEN SİNYAL {'tE': np.float64(0.6824), 'u0': np.float64(0.2133), 'rho': np.float64(0.0335), 'M_J': np.float64(16.1846), 'piE': np.float64(0.0893)} rho/|u0| 0.16 fazla χ² -316 fit tE 0.45
+   GEZEGEN SİNYAL {'tE': np.float64(1.1205), 'u0': np.float64(0.3534), 'rho': np.float64(0.0234), 'M_J': np.float64(36.5641), 'piE': np.float64(0.0938)} rho/|u0| 0.07 fazla χ² 486 fit tE 1.35
+   BAĞLI GEZEGEN  {'tE': np.float64(2.8908), 'u0': np.float64(0.0043), 'rho': np.float64(0.0074), 'M_J': np.float64(27.3506), 'piE': np.float64(0.1085)} rho/|u0| 1.71 fazla χ² 3367 fit tE 1.99
+   GEZEGEN SİNYAL {'tE': np.float64(0.5245), 'u0': np.float64(0.0794), 'rho': np.float64(0.0176), 'M_J': np.float64(17.4807), 'piE': np.float64(0.091)} rho/|u0| 0.22 fazla χ² -173 fit tE 0.65
+   GEZEGEN SİNYAL {'tE': np.float64(0.4308), 'u0': np.float64(-0.2323), 'rho': np.float64(0.0102), 'M_J': np.float64(64.5373), 'piE': np.float64(0.0287)} rho/|u0| 0.04 fazla χ² -286 fit tE 0.51
+   GEZEGEN SİNYAL {'tE': np.float64(0.8953), 'u0': np.float64(0.0812), 'rho': np.float64(0.1063), 'M_J': np.float64(136.628), 'piE': np.float64(0.0073)} rho/|u0| 1.31 fazla χ² 1087 fit tE 0.76
+   GEZEGEN SİNYAL {'tE': np.float64(0.2961), 'u0': np.float64(0.0267), 'rho': np.float64(0.027), 'M_J': np.float64(24.4546), 'piE': np.float64(0.0565)} rho/|u0| 1.01 fazla χ² 507 fit tE 0.31
+   GEZEGEN SİNYAL {'tE': np.float64(0.7248), 'u0': np.float64(-0.729), 'rho': np.float64(0.0781), 'M_J': np.float64(196.8778), 'piE': np.float64(0.0052)} rho/|u0| 0.11 fazla χ² 351 fit tE 0.69
+   GEZEGEN SİNYAL {'tE': np.float64(0.8725), 'u0': np.float64(0.3282), 'rho': np.float64(0.0271), 'M_J': np.float64(21.8795), 'piE': np.float64(0.0863)} rho/|u0| 0.08 fazla χ² 23 fit tE 0.88
+   BAĞLI GEZEGEN  {'tE': np.float64(0.442), 'u0': np.float64(1.8442), 'rho': np.float64(0.0658), 'M_J': np.float64(98.8018), 'piE': np.float64(0.0113)} rho/|u0| 0.04 fazla χ² 322 fit tE 0.35
+   GEZEGEN SİNYAL {'tE': np.float64(0.2812), 'u0': np.float64(0.7187), 'rho': np.float64(0.2111), 'M_J': np.float64(22.7067), 'piE': np.float64(0.0309)} rho/|u0| 0.29 fazla χ² 224 fit tE 0.44
+   GEZEGEN SİNYAL {'tE': np.float64(0.592), 'u0': np.float64(-1.0011), 'rho': np.float64(0.0305), 'M_J': np.float64(167.1415), 'piE': np.float64(0.0154)} rho/|u0| 0.03 fazla χ² 243 fit tE 0.58
+   BAĞLI GEZEGEN  {'tE': np.float64(3.3468), 'u0': np.float64(0.0059), 'rho': np.float64(0.0183), 'M_J': np.float64(21.2924), 'piE': np.float64(0.1711)} rho/|u0| 3.09 fazla χ² 3084 fit tE 3.27
+   GEZEGEN SİNYAL {'tE': np.float64(0.6166), 'u0': np.float64(1.2974), 'rho': np.float64(0.0536), 'M_J': np.float64(17.3122), 'piE': np.float64(0.0965)} rho/|u0| 0.04 fazla χ² -410 fit tE 0.53
+   GEZEGEN SİNYAL {'tE': np.float64(0.4276), 'u0': np.float64(1.1807), 'rho': np.float64(0.1506), 'M_J': np.float64(42.7006), 'piE': np.float64(0.0694)} rho/|u0| 0.13 fazla χ² -16 fit tE 0.48
+   GEZEGEN SİNYAL {'tE': np.float64(0.2), 'u0': np.float64(0.1669), 'rho': np.float64(0.0715), 'M_J': np.float64(93.9138), 'piE': np.float64(0.0091)} rho/|u0| 0.43 fazla χ² 14 fit tE 0.20
+   GEZEGEN SİNYAL {'tE': np.float64(0.4978), 'u0': np.float64(0.3424), 'rho': np.float64(0.0446), 'M_J': np.float64(22.7268), 'piE': np.float64(0.0691)} rho/|u0| 0.13 fazla χ² 139 fit tE 0.53
+   GEZEGEN SİNYAL {'tE': np.float64(1.1593), 'u0': np.float64(-0.4001), 'rho': np.float64(0.0139), 'M_J': np.float64(46.2437), 'piE': np.float64(0.0501)} rho/|u0| 0.03 fazla χ² 119 fit tE 0.98
+   GEZEGEN SİNYAL {'tE': np.float64(0.536), 'u0': np.float64(-0.3252), 'rho': np.float64(0.0321), 'M_J': np.float64(36.653), 'piE': np.float64(0.0422)} rho/|u0| 0.10 fazla χ² -94 fit tE 0.53
+BinML teklerde rho>u0 payı 0.053
+RGES teklerde rho>u0 payı 0.007
