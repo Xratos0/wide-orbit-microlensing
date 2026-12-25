@@ -1,0 +1,75 @@
+{
+  "gecti": {
+    "1_tess": true,
+    "2_binml": true,
+    "3_serbest": true,
+    "4_tek": true
+  },
+  "azalma": {
+    "tess": 0.931,
+    "flare": 0.87
+  },
+  "hatali_olay": [],
+  "tablo": {
+    "tess": {
+      "olay": 5000,
+      "sinyal önce": 14,
+      "sinyal sonra": 1,
+      "bağlı": 2,
+      "parlama başına önce": [
+        0.002607,
+        0.001117,
+        0.004386
+      ],
+      "parlama başına sonra": [
+        0.000181,
+        0.0,
+        0.000582
+      ],
+      "parlama başına bağlı": [
+        0.000437,
+        0.0,
+        0.001192
+      ]
+    },
+    "flare": {
+      "olay": 1500,
+      "sinyal önce": 58,
+      "sinyal sonra": 17,
+      "bağlı": 10,
+      "parlama başına önce": [
+        0.098575,
+        0.07261,
+        0.125063
+      ],
+      "parlama başına sonra": [
+        0.012844,
+        0.007048,
+        0.019727
+      ],
+      "parlama başına bağlı": [
+        0.002499,
+        0.000953,
+        0.00439
+      ]
+    },
+    "single": {
+      "olay": 1000,
+      "sinyal önce": 2,
+      "sinyal sonra": 2,
+      "bağlı": 7
+    },
+    "free": {
+      "olay": 500,
+      "sinyal önce": 276,
+      "sinyal sonra": 180,
+      "yayın ölçütünü geçen": 292,
+      "geçenlerde aday oranı (sinyal ya da bağlı)": [
+        0.7226,
+        0.6724,
+        0.7716
+      ],
+      "geçenlerde ağırlıklı aday oranı": 0.408
+    }
+  }
+}
