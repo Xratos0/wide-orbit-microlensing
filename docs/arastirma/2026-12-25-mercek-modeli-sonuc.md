@@ -16,8 +16,8 @@ Elenen 30 geniş yörünge gezegeninin çoğunda gerçek q 10⁻³'ün altında,
 - Çift kaynak neden olamaz: test8'deki gezegenlerin hiçbirinde kaynak çift yıldız değil (düzeltme: ilk sürümde bu, eksik değerler yanlış
   okunarak "elenenlerde daha yaygın değil" diye yazılmıştı).
 - Paralaks açıklaması tutmadı: elenenlerde paralaks daha büyük değil (ortanca 0,048'e karşı 0,082).
-- Gerçek parametrelerle χ² karşılaştırması sonuçsuz kaldı (RGES ve VBMicrolensing parametre tanımları eşleştirilemedi). Bu yüzden "gezegen
-  çözümü aranırken kaçırıldı" ile "veri iki modeli ayırt etmiyor" birbirinden ayrılamadı.
+- Gerçek parametrelerle χ² karşılaştırması geçersizdi: hesapta zaman kayması unutulmuştu (düzeltme; ilk sürümde "parametre tanımları
+  eşleştirilemedi" yazıyordu). Doğru hâliyle yinelenmedi; "gezegen çözümü kaçırıldı" ile "veri iki modeli ayırt etmiyor" hâlâ ayrılmadı.
 
 ## Sonradan bakış (kör değil)
 Eşik yükseltmek kurtarmıyor: gezegen kaybının 0,05'in altına indiği 200 χ² eşiğinde çift yıldızların yalnız 0,30'u yakalanıyor (geniş yörünge kaybı 0,04).

@@ -25,7 +25,11 @@ Kısa sinyal listesinin beklenen saflığı 0,45 (0,22–0,73).
 
 Şart olmasaydı ölçüt, çift kaynaklı olaylara rağmen geçerdi. Şart varken yalnız tek kaynakta bile alt sınır 0,70'in hemen altında kalıyor.
 
-## Yeni bulunan açık: kaynağı çift yıldız olan gezegen olayları
+## Kaynağı çift yıldız olan gezegen olayları
+
+> **Düzeltme:** Bu bölümdeki düşük çift kaynak oranları zincirin zayıflığını göstermez. Bu olayların çoğunda görünür gezegen sinyali yok.
+> Görünür olanlarda oran tek kaynağa yakın. Bkz. `2026-12-26-cift-kaynak-incelemesi.md`.
+
 Projenin eski seçim kuralı (`EXCLUDE_BINARY_SOURCE`) bu olayları dışarıda bırakıyordu. Eğitimde de önceki RGES-PIT gezegen testlerinde de
 hiç yoktular ve önceki raporlarda bu belirtilmemişti. test9'un listesi o kuralı kullanmadan seçildi, bu yüzden ilk kez göründüler.
 RGES-PIT'te chi2 > 160 gezegen olaylarının ağırlıklı 0,36'sı böyle.
@@ -40,7 +44,7 @@ Eleme basamağından sonra aday oranı:
 Yani zincir tek kaynakta yeni olaylarda aynı sonucu verdi. Kaybın çoğu ilk basamakta: çift kaynaklı gezegenlerin 0,43'ü triyajda ADAY DEĞİL
 oluyor (tek kaynakta 0,14).
 
-**Düzeltme:** önceki belgelerdeki geniş yörünge oranı (0,84; ağırlıklı 0,75) yalnız tek kaynaklı olaylar için geçerlidir, Roman'ın tamamı için değil.
+**Not:** önceki belgelerdeki geniş yörünge oranı (0,84; ağırlıklı 0,75) yalnız tek kaynaklı olaylar için geçerlidir, Roman'ın tamamı için değil.
 
 ## Öbür notlar
 - Kısa sinyal şartının düşürdükleri silinmez, ZAYIF KISA SİNYAL listesinde durur.
