@@ -1,0 +1,9 @@
+{
+  "astrai/wide/lensfit.py": "0448a8946e3401bc8e5c6c4594ca445da6b692a30d4e97220e22799f4c4ef9af",
+  "benchmark/microlens_targets_lens.csv": "0aa519c47b12c4dbde28ea9c1c1cfae6c50623ccb1057e2b3d817f79e1f200fb",
+  "benchmark/lensfit_rows.py": "6bc21b2a0febecfeba6568693c047b138d98842e603e74221e77e9d97260975f",
+  "benchmark/lensfit_blind_test.py": "c5416606585d1610f697648ed9ab1a5b5c589880d5bbde7169503ae311a5d007",
+  "benchmark/vet_binml_rows.py": "770b1ae480336ec66e32390ac3161893ce92664c4a018170c2bcf8a44f18391b",
+  "benchmark/vet_sim.py": "dbbe77bd3bbe11d5ff762c21c23ad83e14a0e6e36c572e15bf9af893de272427",
+  "docs/arastirma/2026-12-25-mercek-modeli-plani.md": "98c8393be1209086faf8423c98a119f10b89365160bcde99863c770fd17be766"
+}

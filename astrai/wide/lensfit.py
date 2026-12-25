@@ -1,6 +1,7 @@
 """İkili mercek modeli oturtma: adayın yoldaşı gezegen mi (q < 0,03), yıldız mı?
 
-Eğri uyarlamalı kutulanır; (s, q, alfa) ızgarasında t0, u0, tE serbest bırakılıp taranır, en iyiler yedi parametreyle iyileştirilir.
+Eğri uyarlamalı kutulanır; (s, q, alfa) ızgarası, t0, u0 ve tE'nin sabit başlangıç değerleriyle (PSPL çözümü ve birkaç kaydırılmışı)
+taranır. Yedi parametre ancak en iyi başlangıçlar iyileştirilirken serbesttir; son χ² ham noktalarla hesaplanır.
 Çıktı: gezegen ve yıldız tarafındaki en iyi χ² ve kütle oranları. Büyütme: VBMicrolensing (Bozza). Paralaks ve yörünge hareketi yok.
 """
 from __future__ import annotations
