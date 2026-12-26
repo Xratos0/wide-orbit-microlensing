@@ -17,11 +17,16 @@ MAX_BINS = 450
 LOG_S = np.log(np.array([0.3, 0.45, 0.62, 0.78, 0.92, 1.08, 1.28, 1.6, 2.2, 3.2, 4.6, 7.0, 11.0]))
 LOG_Q = np.log(np.array([1e-4, 6e-4, 3e-3, 1.3e-2, 5e-2, 0.17, 0.6]))
 ALPHA = np.arange(16) * math.pi / 8 + 0.13
+N_RESCORE = 300     # ince kutuyla yeniden puanlanan kaba çözüm (taraf başına)
+N_FORCED = 14      # iki tepeli çözümden gelen, elemesiz iyileştirilen başlangıç (taraf başına)
 LOG_Q_ANOMALY = np.log(np.array([1e-5, 1e-4, 4e-4, 1.5e-3, 5e-3, 0.015, 0.04, 0.12, 0.4]))
 
 
-def adaptive_bins(t, f, s, max_bins=MAX_BINS):
-    """Doğrusal gidişten sapma anlamlıysa bölünen parçalar; uzun boşluklar bölünür."""
+def adaptive_bins(t, f, s, max_bins=MAX_BINS, centers=()):
+    """Doğrusal gidişten sapma anlamlıysa bölünen parçalar; uzun boşluklar bölünür.
+
+    centers: [(an, süre)]; bu tepelerin çevresinde kutu, tepeye uzaklığın 1/8'ini ve sürenin 1/12'sini aşmaz (kısa tepenin şekli kaybolmasın).
+    """
     w = 1 / s ** 2
     cut = np.r_[0, np.flatnonzero(np.diff(t) > 0.15) + 1, len(t)]
     seg = [(a, b) for a, b in zip(cut[:-1], cut[1:])]
@@ -37,7 +42,8 @@ def adaptive_bins(t, f, s, max_bins=MAX_BINS):
     while heap:
         heap.sort(reverse=True)
         k, a, b = heap.pop(0)
-        wide = t[b - 1] - t[a] > 6.0
+        span, mid = t[b - 1] - t[a], 0.5 * (t[b - 1] + t[a])
+        wide = span > 6.0 or any(span > max(max(abs(mid - x) - 0.5 * span, 0.0) / 8, d / 12) for x, d in centers)
         if b - a >= 2 and ((k > 2 * math.sqrt(2 * max(b - a, 1)) and len(out) + len(heap) < max_bins) or wide):
             m = (a + b) // 2
             heap += [(cost(a, m), a, m), (cost(m, b), m, b)]
@@ -89,6 +95,22 @@ class Fitter:
             return np.full(len(self.t), 1e3)
         return self._res(a) if np.isfinite(a).all() else np.full(len(self.t), 1e3)
 
+    def rebin(self, starts) -> None:
+        """Oturmaların tepeleri ve artıkların en belirgin anları çevresinde ince kutularla yeniden kutula."""
+        c = []
+        for t0, u0, te in starts:
+            if te * max(u0, 0.05) < 20:
+                c.append((t0, max(te * min(max(u0, 0.05), 1.0), 0.03)))
+            for ta in self.anomaly_times(t0, u0, te):
+                c.append((ta, 0.1))
+        out = []
+        for x in c:
+            if all(abs(x[0] - y[0]) > 0.3 * y[1] or x[1] < 0.5 * y[1] for y in out):
+                out.append(x)
+        t, f, s = self.raw
+        self.t, self.f, self.s = adaptive_bins(t, f, s, 700, out[:6])
+        self.s = np.hypot(self.s, FLOOR * self.f)
+
     def pspl(self, t0, u0, te):
         u2 = u0 * u0 + ((self.t - t0) / te) ** 2
         return self._res((u2 + 2) / np.sqrt(u2 * (u2 + 4)))
@@ -117,9 +139,9 @@ class Fitter:
                 mask = z < max(5.0, float(np.quantile(z, 0.75)))
         return out[:5]
 
-    def fit(self, starts, n_mid=60, n_top=10, n_raw=5):
+    def fit(self, starts, n_mid=25, n_top=10, n_raw=5):
         """starts: [(t0, u0, tE), ...]; PSPL çözümleri."""
-        coarse = []
+        coarse = []                       # kaba tarama az kutuyla: on binlerce model
         for t0, u0, te in starts:
             te = min(max(te, 0.03), 300.0)
             for ls in LOG_S:
@@ -135,9 +157,16 @@ class Fitter:
                 coarse += self._anomaly_seeds(ta, t0, u0, te)
         coarse = [c for c in coarse if math.isfinite(c[0])]
         coarse.sort(key=lambda c: c[0])
+        self.rebin(starts)                # iyileştirme ince kutularla: kısa tepelerin şekli korunur
+        forced = self.two_bump_seeds(starts)
+        star = math.log(Q_STAR)
+        coarse = [c for c in coarse if c[1][1] < star][:N_RESCORE] + [c for c in coarse if c[1][1] >= star][:N_RESCORE]
+        first = [c for c in coarse if c[1][1] < star][:15] + [c for c in coarse if c[1][1] >= star][:15]    # kaba kutuda en iyiler, yeniden puandan bağımsız kalır
+        coarse = sorted(((float((self.residual(c[1]) ** 2).sum()), c[1]) for c in coarse), key=lambda c: c[0])
         res = []
         for side in (False, True):          # iki tarafı ayrı ayrı iyileştir ki karşılaştırma adil olsun
-            pool = [c for c in coarse if (c[1][1] >= math.log(Q_STAR)) == side][:n_mid]
+            pick = lambda x: [c for c in x if (c[1][1] >= math.log(Q_STAR)) == side]  # noqa: B023,E731
+            pool = pick(coarse)[:n_mid] + pick(forced)[:N_FORCED] + pick(first)
             lo, hi = (math.log(Q_STAR), 0.0) if side else (math.log(1e-6), math.log(Q_STAR))
             mid = [self._refine(c[1], lo, hi, 14) for c in pool]
             mid.sort(key=lambda c: c[0])
@@ -159,6 +188,85 @@ class Fitter:
             return min([self._refine(c[1], lo, hi, 25) for c in first[:2]] + first, key=lambda c: c[0])
         finally:
             self.t, self.f, self.s = binned
+
+    def _two(self, p):
+        """Ana yıldızın tepesi + yoldaşın tepesi (sonlu kaynaklı), ortak kaynak akısı. p: t0, ln u0, ln tE, tp, ln up, ln tEp, ln rho_p."""
+        a = self._point(p[0], math.exp(p[1]), math.exp(p[2]))
+        k = np.abs(self.t - p[3]) < 15 * math.exp(p[5]) + 0.05
+        if k.any():
+            a = a.copy()
+            a[k] += np.array(self.v.ESPLLightCurve([float(p[4]), float(p[5]), float(p[3]), float(p[6])], self.t[k])[0]) - 1
+        return a
+
+    def _point(self, t0, u0, te):
+        u2 = u0 * u0 + ((self.t - t0) / te) ** 2
+        return (u2 + 2) / np.sqrt(u2 * (u2 + 4))
+
+    def two_bump(self, starts, n_host=4) -> list:
+        """İki tepeli toplamsal çözümler: [(χ², p), ...]. Kısa tepe yoldaşın, uzun tepe ana yıldızın sayılır."""
+        init = []
+        for t0, u0, te in starts:
+            te = min(max(te, 0.03), 300.0)
+            if te < 5.0:                      # oturma kısa tepede: ana yıldızın sönük izi aranır
+                for th in (3.0, 10.0, 30.0):
+                    if th > 2 * te:
+                        for k in (-6, -3, -1.5, -0.7, 0.7, 1.5, 3, 6):
+                            for uh in (0.1, 0.7):
+                                for rp in (0.1, 1.5):
+                                    init.append([t0 + k * th, math.log(uh), math.log(th), t0, math.log(max(u0, 0.02)), math.log(te / max(rp, 1)), math.log(rp)])
+            if te > 0.5:                      # oturma ana yıldızda: sapma anları yoldaşın tepesi
+                for ta in self.anomaly_times(t0, u0, te):
+                    for rt in (0.01, 0.04, 0.12):
+                        for up in (0.1, 0.8):
+                            init.append([t0, math.log(max(u0, 1e-3)), math.log(te), ta, math.log(up), math.log(max(rt * te, 0.02)), math.log(0.3)])
+
+        def res(p):
+            try:
+                z = self._res(self._two(p))
+            except Exception:  # noqa: BLE001
+                return np.full(len(self.t), 1e3)
+            return np.clip(np.nan_to_num(z, nan=1e3), -1e4, 1e4)
+
+        init = sorted(((float((res(p) ** 2).sum()), p) for p in init), key=lambda c: c[0])
+        big = [c for c in init if c[1][6] > 0]     # kaynağı yoldaşın Einstein yarıçapından büyük başlangıçlar da denensin
+        out = []
+        for _, p in init[: 2 * n_host] + [c for c in big[: 2 * n_host] if c not in init[: 2 * n_host]]:
+            sc = np.array([0.2 * math.exp(p[2]), 0.3, 0.2, 0.1 * math.exp(p[5]) + 0.002, 0.3, 0.2, 0.3])
+            lo = np.array([p[0] - 200, -7, math.log(0.5), p[3] - 3, -7, math.log(0.008), math.log(1e-3)])
+            hi = np.array([p[0] + 200, 2, math.log(400), p[3] + 3, 1.6, math.log(40), math.log(8)])
+            try:
+                q = least_squares(res, np.clip(p, lo + 1e-6, hi - 1e-6), bounds=(lo, hi), x_scale=sc, max_nfev=30, diff_step=1e-4)
+            except (ValueError, np.linalg.LinAlgError):
+                continue
+            c = (2 * q.cost, q.x)
+            if all(abs(c[1][0] - k[1][0]) > 0.2 * math.exp(k[1][2]) or abs(c[1][2] - k[1][2]) > 0.2 or abs(c[1][3] - k[1][3]) > 0.1 for k in out):
+                out.append(c)
+        out.sort(key=lambda c: c[0])
+        return out[:n_host]
+
+    def two_bump_seeds(self, starts) -> list:
+        """İki tepeli çözümün geometrisinden ikili mercek başlangıçları (Gould ve Loeb 1992 yöntemi): q = (tEp / tE)², ayrım tepelerin konumundan."""
+        out = []
+        for _, p in self.two_bump(starts):
+            te, q0 = math.exp(p[2]), min(math.exp(2 * (p[5] - p[2])), 1.0)
+            tn, uh, up, rp = (p[3] - p[0]) / te, math.exp(p[1]), math.exp(p[4]), math.exp(p[6])
+            for fq in (0.4, 1.0, 2.5, None):  # None: aynı geometri, yıldız kütleli yoldaş
+                q = 0.1 if fq is None else min(max(q0 * fq, 2e-6), 1.0)
+                r = math.sqrt(q)
+                rho = min(max(rp * math.sqrt(q0), 1.1e-4), 0.25)
+                for u in (uh, -uh):
+                    for off in (up, -up):
+                        u1 = u - off * math.sqrt(q0)
+                        for k in (0.0, math.pi):
+                            al = math.atan2(-u1, tn) + k
+                            d = self.side * (u1 * math.sin(al) - tn * math.cos(al))
+                            sep = (d + math.sqrt(d * d + 4)) / 2
+                            if 0.1 < sep < 20:
+                                x = np.array([math.log(sep), math.log(q), u, al, math.log(rho), math.log(te * math.sqrt(1 + q)), p[0]])
+                                out.append((float((self.residual(x) ** 2).sum()), x))
+        out = [c for c in out if math.isfinite(c[0])]
+        out.sort(key=lambda c: c[0])
+        return out
 
     def anomaly_times(self, t0, u0, te, n=3) -> list[float]:
         """PSPL artıklarının en belirgin olduğu, birbirinden ayrık zamanlar."""

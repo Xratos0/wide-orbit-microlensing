@@ -1,0 +1,194 @@
+{
+  "gecti": {
+    "finite": true,
+    "lensfit": false
+  },
+  "olcut": {
+    "finite": {
+      "tek_mercek": true,
+      "gezegen": true
+    },
+    "lensfit": {
+      "cift_yildiz": true,
+      "gezegen": true,
+      "genis": false
+    }
+  },
+  "tablo": {
+    "çift yıldız": {
+      "bağlı aday": 122,
+      "finite": [
+        5,
+        122,
+        0.041,
+        0.0134,
+        0.0931
+      ],
+      "lensfit": [
+        70,
+        117,
+        0.5983,
+        0.5036,
+        0.6878
+      ],
+      "ikisi": [
+        75,
+        122,
+        0.6148,
+        0.5224,
+        0.7014
+      ]
+    },
+    "tek mercek": {
+      "bağlı aday": 17,
+      "finite": [
+        13,
+        17,
+        0.7647,
+        0.501,
+        0.9319
+      ],
+      "lensfit": [
+        1,
+        4,
+        0.25,
+        0.0063,
+        0.8059
+      ],
+      "ikisi": [
+        14,
+        17,
+        0.8235,
+        0.5657,
+        0.962
+      ]
+    },
+    "gezegen": {
+      "bağlı aday": 149,
+      "finite": [
+        1,
+        149,
+        0.0067,
+        0.0002,
+        0.0368
+      ],
+      "lensfit": [
+        9,
+        148,
+        0.0608,
+        0.0282,
+        0.1123
+      ],
+      "ikisi": [
+        10,
+        149,
+        0.0671,
+        0.0327,
+        0.12
+      ]
+    },
+    "gezegen, görünür": {
+      "bağlı aday": 127,
+      "finite": [
+        1,
+        127,
+        0.0079,
+        0.0002,
+        0.0431
+      ],
+      "lensfit": [
+        7,
+        126,
+        0.0556,
+        0.0226,
+        0.1111
+      ],
+      "ikisi": [
+        8,
+        127,
+        0.063,
+        0.0276,
+        0.1203
+      ]
+    },
+    "gezegen, görünür, s>=2.5": {
+      "bağlı aday": 51,
+      "finite": [
+        0,
+        51,
+        0.0,
+        0.0,
+        0.0698
+      ],
+      "lensfit": [
+        6,
+        51,
+        0.1176,
+        0.0444,
+        0.2387
+      ],
+      "ikisi": [
+        6,
+        51,
+        0.1176,
+        0.0444,
+        0.2387
+      ]
+    },
+    "gezegen, görünür, s<2.5": {
+      "bağlı aday": 76,
+      "finite": [
+        1,
+        76,
+        0.0132,
+        0.0003,
+        0.0711
+      ],
+      "lensfit": [
+        1,
+        75,
+        0.0133,
+        0.0003,
+        0.0721
+      ],
+      "ikisi": [
+        2,
+        76,
+        0.0263,
+        0.0032,
+        0.0918
+      ]
+    }
+  },
+  "zincir": {
+    "bstar": {
+      "ADAY DEĞİL": 1656,
+      "AĞIR YOLDAŞ ADAYI": 424,
+      "ELENDİ (gezegen dışı şekil)": 152,
+      "ÇİFT KAYNAK ŞÜPHESİ": 128,
+      "BAĞLI GEZEGEN ADAYI": 122,
+      "GEZEGEN SİNYALİ ADAYI": 18
+    },
+    "planet": {
+      "BAĞLI GEZEGEN ADAYI": 149,
+      "ADAY DEĞİL": 87,
+      "GEZEGEN SİNYALİ ADAYI": 77,
+      "ZAYIF KISA SİNYAL": 39,
+      "AĞIR YOLDAŞ ADAYI": 25,
+      "ELENDİ (gezegen dışı şekil)": 14,
+      "ÇİFT KAYNAK ŞÜPHESİ": 8,
+      "PARLAMA ŞÜPHESİ": 1
+    },
+    "single": {
+      "ADAY DEĞİL": 1918,
+      "ELENDİ (gezegen dışı şekil)": 33,
+      "ÇİFT KAYNAK ŞÜPHESİ": 26,
+      "BAĞLI GEZEGEN ADAYI": 17,
+      "AĞIR YOLDAŞ ADAYI": 3,
+      "GEZEGEN SİNYALİ ADAYI": 3
+    }
+  },
+  "hatali_satir": 0,
+  "hatali_oturtma": [],
+  "sure_ortanca_sn": 83.6
+}
