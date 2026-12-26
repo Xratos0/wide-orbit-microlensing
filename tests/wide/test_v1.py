@@ -36,3 +36,7 @@ def test_other_labels_untouched():
 
 def test_version_is_frozen():
     assert v1.changed() == []
+
+
+def test_models_load_and_score_here():
+    assert v1.self_test() == []
