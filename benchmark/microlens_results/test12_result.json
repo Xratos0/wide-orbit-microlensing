@@ -1,0 +1,569 @@
+{
+  "gecti": {
+    "1_genis": true,
+    "2_iyilesme": true,
+    "3_tek_mercek": true,
+    "4_duz": true,
+    "5_cift_yildiz": true,
+    "6_cift_kaynak": true,
+    "7_degisen": true,
+    "8_parlama": true,
+    "9_resmi_egri": true
+  },
+  "tablo": {
+    "geniş gezegen": {
+      "Ka": [
+        242,
+        675,
+        0.3585,
+        0.3223,
+        0.396
+      ],
+      "Kb": [
+        385,
+        675,
+        0.5704,
+        0.532,
+        0.6081
+      ],
+      "Oa": [
+        712,
+        886,
+        0.8036,
+        0.7759,
+        0.8293
+      ],
+      "Ob": [
+        711,
+        886,
+        0.8025,
+        0.7747,
+        0.8282
+      ],
+      "etiket Kb": {
+        "GEZEGEN SİNYALİ ADAYI": 203,
+        "BAĞLI GEZEGEN ADAYI": 160,
+        "ADAY DEĞİL": 149,
+        "ZAYIF KISA SİNYAL": 122,
+        "AĞIR YOLDAŞ ADAYI": 22,
+        "PARLAMA ŞÜPHESİ": 13,
+        "ELENDİ (gezegen dışı şekil)": 6
+      }
+    },
+    "yakın gezegen": {
+      "Ka": [
+        157,
+        199,
+        0.7889,
+        0.7256,
+        0.8435
+      ],
+      "Kb": [
+        173,
+        199,
+        0.8693,
+        0.8144,
+        0.9128
+      ],
+      "Oa": [
+        237,
+        256,
+        0.9258,
+        0.8865,
+        0.9547
+      ],
+      "Ob": [
+        227,
+        256,
+        0.8867,
+        0.8414,
+        0.9228
+      ],
+      "etiket Kb": {
+        "BAĞLI GEZEGEN ADAYI": 158,
+        "ADAY DEĞİL": 15,
+        "AĞIR YOLDAŞ ADAYI": 11,
+        "ELENDİ (gezegen dışı şekil)": 7,
+        "PARLAMA ŞÜPHESİ": 4,
+        "GEZEGEN SİNYALİ ADAYI": 4
+      }
+    },
+    "serbest": {
+      "Ka": [
+        52,
+        398,
+        0.1307,
+        0.0991,
+        0.1678
+      ],
+      "Kb": [
+        157,
+        398,
+        0.3945,
+        0.3461,
+        0.4444
+      ],
+      "Oa": [
+        178,
+        400,
+        0.445,
+        0.3956,
+        0.4952
+      ],
+      "Ob": [
+        187,
+        400,
+        0.4675,
+        0.4178,
+        0.5177
+      ],
+      "etiket Kb": {
+        "GEZEGEN SİNYALİ ADAYI": 138,
+        "ADAY DEĞİL": 136,
+        "ZAYIF KISA SİNYAL": 86,
+        "BAĞLI GEZEGEN ADAYI": 19,
+        "ELENDİ (gezegen dışı şekil)": 11,
+        "PARLAMA ŞÜPHESİ": 8
+      }
+    },
+    "flat": {
+      "Ka": [
+        0,
+        1000,
+        0.0,
+        0.0,
+        0.0037
+      ],
+      "Kb": [
+        0,
+        1000,
+        0.0,
+        0.0,
+        0.0037
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 999,
+        "ELENDİ (gezegen dışı şekil)": 1
+      }
+    },
+    "single": {
+      "Ka": [
+        31,
+        1500,
+        0.0207,
+        0.0141,
+        0.0292
+      ],
+      "Kb": [
+        8,
+        1500,
+        0.0053,
+        0.0023,
+        0.0105
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 1378,
+        "ELENDİ (gezegen dışı şekil)": 53,
+        "ÇİFT KAYNAK ŞÜPHESİ": 44,
+        "AĞIR YOLDAŞ ADAYI": 10,
+        "BAĞLI GEZEGEN ADAYI": 6,
+        "PARLAMA ŞÜPHESİ": 4,
+        "SONLU KAYNAKLI TEK MERCEK": 3,
+        "GEZEGEN SİNYALİ ADAYI": 2
+      }
+    },
+    "bstar": {
+      "Ka": [
+        27,
+        600,
+        0.045,
+        0.0299,
+        0.0648
+      ],
+      "Kb": [
+        14,
+        600,
+        0.0233,
+        0.0128,
+        0.0388
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 387,
+        "AĞIR YOLDAŞ ADAYI": 127,
+        "ELENDİ (gezegen dışı şekil)": 49,
+        "ÇİFT KAYNAK ŞÜPHESİ": 19,
+        "BAĞLI GEZEGEN ADAYI": 9,
+        "GEZEGEN SİNYALİ ADAYI": 5,
+        "SONLU KAYNAKLI TEK MERCEK": 3,
+        "PARLAMA ŞÜPHESİ": 1
+      }
+    },
+    "bsource": {
+      "Ka": [
+        23,
+        400,
+        0.0575,
+        0.0368,
+        0.085
+      ],
+      "Kb": [
+        8,
+        400,
+        0.02,
+        0.0087,
+        0.039
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 311,
+        "ELENDİ (gezegen dışı şekil)": 36,
+        "ÇİFT KAYNAK ŞÜPHESİ": 30,
+        "AĞIR YOLDAŞ ADAYI": 15,
+        "BAĞLI GEZEGEN ADAYI": 7,
+        "GEZEGEN SİNYALİ ADAYI": 1
+      }
+    },
+    "eruptive": {
+      "Ka": [
+        8,
+        500,
+        0.016,
+        0.0069,
+        0.0313
+      ],
+      "Kb": [
+        5,
+        500,
+        0.01,
+        0.0033,
+        0.0232
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 424,
+        "ÇİFT KAYNAK ŞÜPHESİ": 35,
+        "ELENDİ (gezegen dışı şekil)": 32,
+        "BAĞLI GEZEGEN ADAYI": 3,
+        "AĞIR YOLDAŞ ADAYI": 2,
+        "GEZEGEN SİNYALİ ADAYI": 2,
+        "SONLU KAYNAKLI TEK MERCEK": 1,
+        "PARLAMA ŞÜPHESİ": 1
+      }
+    },
+    "lpv": {
+      "Ka": [
+        0,
+        200,
+        0.0,
+        0.0,
+        0.0183
+      ],
+      "Kb": [
+        0,
+        200,
+        0.0,
+        0.0,
+        0.0183
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 198,
+        "ELENDİ (gezegen dışı şekil)": 2
+      }
+    },
+    "flare": {
+      "Ka": [
+        5,
+        500,
+        0.01,
+        0.0033,
+        0.0232
+      ],
+      "Kb": [
+        5,
+        500,
+        0.01,
+        0.0033,
+        0.0232
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 254,
+        "ÇİFT KAYNAK ŞÜPHESİ": 161,
+        "PARLAMA ŞÜPHESİ": 62,
+        "ELENDİ (gezegen dışı şekil)": 12,
+        "ZAYIF KISA SİNYAL": 5,
+        "GEZEGEN SİNYALİ ADAYI": 3,
+        "BAĞLI GEZEGEN ADAYI": 2,
+        "AĞIR YOLDAŞ ADAYI": 1
+      }
+    },
+    "tess": {
+      "Ka": [
+        0,
+        400,
+        0.0,
+        0.0,
+        0.0092
+      ],
+      "Kb": [
+        0,
+        400,
+        0.0,
+        0.0,
+        0.0092
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 394,
+        "ÇİFT KAYNAK ŞÜPHESİ": 3,
+        "PARLAMA ŞÜPHESİ": 2,
+        "ZAYIF KISA SİNYAL": 1
+      }
+    },
+    "cv": {
+      "Ka": [
+        2,
+        500,
+        0.004,
+        0.0005,
+        0.0144
+      ],
+      "Kb": [
+        3,
+        500,
+        0.006,
+        0.0012,
+        0.0174
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 381,
+        "ÇİFT KAYNAK ŞÜPHESİ": 82,
+        "ELENDİ (gezegen dışı şekil)": 33,
+        "GEZEGEN SİNYALİ ADAYI": 3,
+        "ZAYIF KISA SİNYAL": 1
+      }
+    },
+    "geniş gezegen, Δχ² 160-500": {
+      "Ka": [
+        56,
+        228,
+        0.2456,
+        0.1912,
+        0.3068
+      ],
+      "Kb": [
+        77,
+        228,
+        0.3377,
+        0.2766,
+        0.4031
+      ],
+      "Oa": [
+        138,
+        238,
+        0.5798,
+        0.5144,
+        0.6433
+      ],
+      "Ob": [
+        136,
+        238,
+        0.5714,
+        0.5059,
+        0.6352
+      ],
+      "etiket Kb": {
+        "ADAY DEĞİL": 74,
+        "ZAYIF KISA SİNYAL": 67,
+        "BAĞLI GEZEGEN ADAYI": 38,
+        "GEZEGEN SİNYALİ ADAYI": 28,
+        "AĞIR YOLDAŞ ADAYI": 11,
+        "PARLAMA ŞÜPHESİ": 7,
+        "ELENDİ (gezegen dışı şekil)": 3
+      }
+    },
+    "geniş gezegen, Δχ² 500-2000": {
+      "Ka": [
+        71,
+        213,
+        0.3333,
+        0.2704,
+        0.401
+      ],
+      "Kb": [
+        133,
+        213,
+        0.6244,
+        0.5557,
+        0.6897
+      ],
+      "Oa": [
+        196,
+        232,
+        0.8448,
+        0.7917,
+        0.8889
+      ],
+      "Ob": [
+        194,
+        232,
+        0.8362,
+        0.7822,
+        0.8814
+      ],
+      "etiket Kb": {
+        "GEZEGEN SİNYALİ ADAYI": 75,
+        "BAĞLI GEZEGEN ADAYI": 51,
+        "ZAYIF KISA SİNYAL": 39,
+        "ADAY DEĞİL": 36,
+        "AĞIR YOLDAŞ ADAYI": 7,
+        "PARLAMA ŞÜPHESİ": 4,
+        "ELENDİ (gezegen dışı şekil)": 1
+      }
+    },
+    "geniş gezegen, Δχ² 2000-inf": {
+      "Ka": [
+        115,
+        234,
+        0.4915,
+        0.4257,
+        0.5574
+      ],
+      "Kb": [
+        175,
+        234,
+        0.7479,
+        0.6872,
+        0.8022
+      ],
+      "Oa": [
+        378,
+        416,
+        0.9087,
+        0.8768,
+        0.9345
+      ],
+      "Ob": [
+        381,
+        416,
+        0.9159,
+        0.8849,
+        0.9407
+      ],
+      "etiket Kb": {
+        "GEZEGEN SİNYALİ ADAYI": 100,
+        "BAĞLI GEZEGEN ADAYI": 71,
+        "ADAY DEĞİL": 39,
+        "ZAYIF KISA SİNYAL": 16,
+        "AĞIR YOLDAŞ ADAYI": 4,
+        "ELENDİ (gezegen dışı şekil)": 2,
+        "PARLAMA ŞÜPHESİ": 2
+      }
+    }
+  },
+  "fark": {
+    "geniş gezegen K: 1.3 - 1.2": [
+      0.2119,
+      0.1778,
+      0.2459
+    ],
+    "geniş gezegen O: 1.3 - 1.2": [
+      -0.0011,
+      -0.0147,
+      0.0124
+    ],
+    "yakın gezegen K: 1.3 - 1.2": [
+      0.0804,
+      0.0352,
+      0.1256
+    ],
+    "yakın gezegen O: 1.3 - 1.2": [
+      -0.0391,
+      -0.0742,
+      -0.0039
+    ],
+    "serbest K: 1.3 - 1.2": [
+      0.2638,
+      0.2186,
+      0.309
+    ],
+    "serbest O: 1.3 - 1.2": [
+      0.0225,
+      0.0025,
+      0.045
+    ],
+    "flat K: 1.3 - 1.2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "single K: 1.3 - 1.2": [
+      -0.0153,
+      -0.022,
+      -0.0093
+    ],
+    "bstar K: 1.3 - 1.2": [
+      -0.0217,
+      -0.0383,
+      -0.0067
+    ],
+    "bsource K: 1.3 - 1.2": [
+      -0.0375,
+      -0.0576,
+      -0.0175
+    ],
+    "eruptive K: 1.3 - 1.2": [
+      -0.006,
+      -0.016,
+      0.002
+    ],
+    "lpv K: 1.3 - 1.2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "flare K: 1.3 - 1.2": [
+      0.0,
+      -0.012,
+      0.012
+    ],
+    "tess K: 1.3 - 1.2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cv K: 1.3 - 1.2": [
+      0.002,
+      0.0,
+      0.006
+    ],
+    "geniş gezegen, Δχ² 160-500 K: 1.3 - 1.2": [
+      0.0921,
+      0.0439,
+      0.1404
+    ],
+    "geniş gezegen, Δχ² 160-500 O: 1.3 - 1.2": [
+      -0.0084,
+      -0.0378,
+      0.021
+    ],
+    "geniş gezegen, Δχ² 500-2000 K: 1.3 - 1.2": [
+      0.2911,
+      0.23,
+      0.3568
+    ],
+    "geniş gezegen, Δχ² 500-2000 O: 1.3 - 1.2": [
+      -0.0086,
+      -0.0388,
+      0.0216
+    ],
+    "geniş gezegen, Δχ² 2000-inf K: 1.3 - 1.2": [
+      0.2564,
+      0.2009,
+      0.3162
+    ],
+    "geniş gezegen, Δχ² 2000-inf O: 1.3 - 1.2": [
+      0.0072,
+      -0.0096,
+      0.024
+    ]
+  },
+  "atlanan": 258,
+  "hatali": []
+}
