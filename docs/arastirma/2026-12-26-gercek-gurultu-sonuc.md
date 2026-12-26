@@ -48,3 +48,22 @@ gerçektir.
 ## Sürüm durumu
 Geçerli giriş `python -m astrai.wide.v1_2`. Dosyalar dondurulduğu için koddaki ve `models/wide_v1_2.json` içindeki "aday / bekliyor" yazısı
 değiştirilmedi; geçerli durum bu nottadır.
+
+## Ek: sonuç zayıf sinyallere genellenemez (testten sonra, 26 Aralık)
+test11'in gezegenleri güçlü sinyallidir (geniş gezegende ortanca Δχ² yaklaşık 22.700). Resmî RGES-PIT benzetiminin görünür geniş gezegenlerinde
+ortanca yaklaşık 2.280'dir (test9, 341 gezegen); test11'inki bunun yaklaşık 10 katıdır. pyAethra karşılaştırmasının hazırlığında eski test9
+olaylarından 105 görünür geniş gezegen alındı; gerçek parametreleri veriye uyan (indirgenmiş χ² ≤ 1,05) 77'sinin gürültüsü aynı yöntemle
+değiştirildi (geliştirme denemesidir, kör test değildir). Bu süzme güçlü sinyalleri eler: 77'nin ortancası 876, elenen 28'inki 17.500'dür. Yani
+aşağıdaki oranlar zayıf sinyalli bir alt küme içindir, resmî benzetimin bütün gezegenleri için değildir:
+
+| 77 gezegen, aday ya da ağır yoldaş | sayı | oran |
+|---|---|---|
+| Benzetimin kendi eğrisi | 53 | 0,69 |
+| Gerçek parametreler + Gauss gürültüsü, `prepare` ile | 45 | 0,58 |
+| Gerçek gürültü (Kp) | 19 | 0,25 |
+| Gerçek gürültü, yıldızın kendi saçılmasına bölünmüş, `prepare` ile | 21 | 0,27 |
+
+Aynı yöntemle eklenen Gauss gürültüsünde oran 0,58 kaldığı için düşüşün büyük bölümü gürültünün kendisinden gelir. Hatayı yıldıza göre tam
+ölçeklemek düzeltmiyor; geriye kalan aday neden gerçek gürültünün kalın kuyruklarıdır (20. kadirde ortanca yıldızda noktaların %0,29'u 4σ'yı
+aşar, Gauss'ta %0,006). Modeller bu tür gürültüyle eğitilmedi. test11'in kendisinde de en zayıf dilimde (Δχ² < 500, 51 olay) oran 0,67'den
+0,45'e iner. Bu yüzden test11'deki 0,76, Roman'ın bulacağı gezegenlerin genel yakalama oranı olarak kullanılamaz.
