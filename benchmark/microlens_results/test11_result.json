@@ -1,0 +1,1104 @@
+{
+  "surum_1_1_ayni_olcutlerle": {
+    "1_genis_gezegen": false,
+    "2_tek_mercek": false,
+    "3_duz_yildiz": true,
+    "4_cift_yildiz": false
+  },
+  "gecti": {
+    "1_genis_gezegen": true,
+    "2_tek_mercek": true,
+    "3_duz_yildiz": true,
+    "4_cift_yildiz": true,
+    "5_zararsiz": true
+  },
+  "tablo": {
+    "flat G": {
+      "aday": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "aday ya da ağır yoldaş": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "bağlı": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1500
+      }
+    },
+    "flat Gp": {
+      "aday": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "aday ya da ağır yoldaş": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "bağlı": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1500
+      }
+    },
+    "flat K": {
+      "aday": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "aday ya da ağır yoldaş": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "bağlı": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1500
+      }
+    },
+    "flat Kp": {
+      "aday": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "aday ya da ağır yoldaş": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "bağlı": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1500
+      }
+    },
+    "flat Rp": {
+      "aday": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "aday ya da ağır yoldaş": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "bağlı": [
+        0,
+        1500,
+        0.0,
+        0.0,
+        0.0025
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1500
+      }
+    },
+    "single G": {
+      "aday": [
+        12,
+        1500,
+        0.008,
+        0.0041,
+        0.0139
+      ],
+      "aday ya da ağır yoldaş": [
+        20,
+        1500,
+        0.0133,
+        0.0082,
+        0.0205
+      ],
+      "bağlı": [
+        5,
+        1500,
+        0.0033,
+        0.0011,
+        0.0078
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1435,
+        "ÇİFT KAYNAK ŞÜPHESİ": 17,
+        "ELENDİ (gezegen dışı şekil)": 17,
+        "SONLU KAYNAKLI TEK MERCEK": 11,
+        "AĞIR YOLDAŞ ADAYI": 8,
+        "GEZEGEN SİNYALİ ADAYI": 7,
+        "BAĞLI GEZEGEN ADAYI": 5
+      }
+    },
+    "single Gp": {
+      "aday": [
+        10,
+        1500,
+        0.0067,
+        0.0032,
+        0.0122
+      ],
+      "aday ya da ağır yoldaş": [
+        18,
+        1500,
+        0.012,
+        0.0071,
+        0.0189
+      ],
+      "bağlı": [
+        4,
+        1500,
+        0.0027,
+        0.0007,
+        0.0068
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1439,
+        "ÇİFT KAYNAK ŞÜPHESİ": 17,
+        "ELENDİ (gezegen dışı şekil)": 15,
+        "SONLU KAYNAKLI TEK MERCEK": 11,
+        "AĞIR YOLDAŞ ADAYI": 8,
+        "GEZEGEN SİNYALİ ADAYI": 6,
+        "BAĞLI GEZEGEN ADAYI": 4
+      }
+    },
+    "single K": {
+      "aday": [
+        87,
+        1500,
+        0.058,
+        0.0467,
+        0.0711
+      ],
+      "aday ya da ağır yoldaş": [
+        103,
+        1500,
+        0.0687,
+        0.0564,
+        0.0827
+      ],
+      "bağlı": [
+        56,
+        1500,
+        0.0373,
+        0.0283,
+        0.0482
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1185,
+        "ELENDİ (gezegen dışı şekil)": 107,
+        "ÇİFT KAYNAK ŞÜPHESİ": 100,
+        "BAĞLI GEZEGEN ADAYI": 56,
+        "GEZEGEN SİNYALİ ADAYI": 31,
+        "AĞIR YOLDAŞ ADAYI": 16,
+        "SONLU KAYNAKLI TEK MERCEK": 3,
+        "PARLAMA ŞÜPHESİ": 1,
+        "ZAYIF KISA SİNYAL": 1
+      }
+    },
+    "single Kp": {
+      "aday": [
+        30,
+        1500,
+        0.02,
+        0.0135,
+        0.0284
+      ],
+      "aday ya da ağır yoldaş": [
+        44,
+        1500,
+        0.0293,
+        0.0214,
+        0.0392
+      ],
+      "bağlı": [
+        24,
+        1500,
+        0.016,
+        0.0103,
+        0.0237
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1319,
+        "ÇİFT KAYNAK ŞÜPHESİ": 77,
+        "ELENDİ (gezegen dışı şekil)": 53,
+        "BAĞLI GEZEGEN ADAYI": 24,
+        "AĞIR YOLDAŞ ADAYI": 14,
+        "SONLU KAYNAKLI TEK MERCEK": 7,
+        "GEZEGEN SİNYALİ ADAYI": 6
+      }
+    },
+    "single Rp": {
+      "aday": [
+        31,
+        1500,
+        0.0207,
+        0.0141,
+        0.0292
+      ],
+      "aday ya da ağır yoldaş": [
+        46,
+        1500,
+        0.0307,
+        0.0225,
+        0.0407
+      ],
+      "bağlı": [
+        27,
+        1500,
+        0.018,
+        0.0119,
+        0.0261
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 1319,
+        "ÇİFT KAYNAK ŞÜPHESİ": 92,
+        "ELENDİ (gezegen dışı şekil)": 41,
+        "BAĞLI GEZEGEN ADAYI": 27,
+        "AĞIR YOLDAŞ ADAYI": 15,
+        "GEZEGEN SİNYALİ ADAYI": 4,
+        "ZAYIF KISA SİNYAL": 1,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      }
+    },
+    "bstar G": {
+      "aday": [
+        24,
+        500,
+        0.048,
+        0.031,
+        0.0706
+      ],
+      "aday ya da ağır yoldaş": [
+        111,
+        500,
+        0.222,
+        0.1863,
+        0.261
+      ],
+      "bağlı": [
+        21,
+        500,
+        0.042,
+        0.0262,
+        0.0635
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 342,
+        "AĞIR YOLDAŞ ADAYI": 87,
+        "ELENDİ (gezegen dışı şekil)": 27,
+        "BAĞLI GEZEGEN ADAYI": 21,
+        "ÇİFT KAYNAK ŞÜPHESİ": 20,
+        "GEZEGEN SİNYALİ ADAYI": 3
+      }
+    },
+    "bstar Gp": {
+      "aday": [
+        24,
+        500,
+        0.048,
+        0.031,
+        0.0706
+      ],
+      "aday ya da ağır yoldaş": [
+        110,
+        500,
+        0.22,
+        0.1844,
+        0.2589
+      ],
+      "bağlı": [
+        21,
+        500,
+        0.042,
+        0.0262,
+        0.0635
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 344,
+        "AĞIR YOLDAŞ ADAYI": 86,
+        "ELENDİ (gezegen dışı şekil)": 26,
+        "BAĞLI GEZEGEN ADAYI": 21,
+        "ÇİFT KAYNAK ŞÜPHESİ": 19,
+        "GEZEGEN SİNYALİ ADAYI": 3,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      }
+    },
+    "bstar K": {
+      "aday": [
+        42,
+        500,
+        0.084,
+        0.0612,
+        0.1118
+      ],
+      "aday ya da ağır yoldaş": [
+        120,
+        500,
+        0.24,
+        0.2032,
+        0.2799
+      ],
+      "bağlı": [
+        32,
+        500,
+        0.064,
+        0.0442,
+        0.0892
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 307,
+        "AĞIR YOLDAŞ ADAYI": 78,
+        "ÇİFT KAYNAK ŞÜPHESİ": 43,
+        "BAĞLI GEZEGEN ADAYI": 32,
+        "ELENDİ (gezegen dışı şekil)": 28,
+        "GEZEGEN SİNYALİ ADAYI": 10,
+        "SONLU KAYNAKLI TEK MERCEK": 2
+      }
+    },
+    "bstar Kp": {
+      "aday": [
+        25,
+        500,
+        0.05,
+        0.0326,
+        0.0729
+      ],
+      "aday ya da ağır yoldaş": [
+        108,
+        500,
+        0.216,
+        0.1807,
+        0.2547
+      ],
+      "bağlı": [
+        21,
+        500,
+        0.042,
+        0.0262,
+        0.0635
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 335,
+        "AĞIR YOLDAŞ ADAYI": 83,
+        "ÇİFT KAYNAK ŞÜPHESİ": 32,
+        "BAĞLI GEZEGEN ADAYI": 21,
+        "ELENDİ (gezegen dışı şekil)": 20,
+        "SONLU KAYNAKLI TEK MERCEK": 5,
+        "GEZEGEN SİNYALİ ADAYI": 4
+      }
+    },
+    "bstar Rp": {
+      "aday": [
+        21,
+        500,
+        0.042,
+        0.0262,
+        0.0635
+      ],
+      "aday ya da ağır yoldaş": [
+        86,
+        500,
+        0.172,
+        0.1399,
+        0.208
+      ],
+      "bağlı": [
+        16,
+        500,
+        0.032,
+        0.0184,
+        0.0514
+      ],
+      "etiket": {
+        "ADAY DEĞİL": 347,
+        "AĞIR YOLDAŞ ADAYI": 65,
+        "ÇİFT KAYNAK ŞÜPHESİ": 42,
+        "ELENDİ (gezegen dışı şekil)": 24,
+        "BAĞLI GEZEGEN ADAYI": 16,
+        "GEZEGEN SİNYALİ ADAYI": 5,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      }
+    },
+    "planet_wide G": {
+      "aday": [
+        248,
+        600,
+        0.4133,
+        0.3736,
+        0.4539
+      ],
+      "aday ya da ağır yoldaş": [
+        493,
+        600,
+        0.8217,
+        0.7886,
+        0.8515
+      ],
+      "bağlı": [
+        243,
+        600,
+        0.405,
+        0.3654,
+        0.4455
+      ],
+      "etiket": {
+        "AĞIR YOLDAŞ ADAYI": 245,
+        "BAĞLI GEZEGEN ADAYI": 243,
+        "ADAY DEĞİL": 45,
+        "ELENDİ (gezegen dışı şekil)": 44,
+        "ÇİFT KAYNAK ŞÜPHESİ": 17,
+        "GEZEGEN SİNYALİ ADAYI": 5,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      }
+    },
+    "planet_wide Gp": {
+      "aday": [
+        251,
+        600,
+        0.4183,
+        0.3785,
+        0.459
+      ],
+      "aday ya da ağır yoldaş": [
+        493,
+        600,
+        0.8217,
+        0.7886,
+        0.8515
+      ],
+      "bağlı": [
+        244,
+        600,
+        0.4067,
+        0.3671,
+        0.4472
+      ],
+      "etiket": {
+        "BAĞLI GEZEGEN ADAYI": 244,
+        "AĞIR YOLDAŞ ADAYI": 242,
+        "ADAY DEĞİL": 45,
+        "ELENDİ (gezegen dışı şekil)": 44,
+        "ÇİFT KAYNAK ŞÜPHESİ": 17,
+        "GEZEGEN SİNYALİ ADAYI": 7,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      }
+    },
+    "planet_wide K": {
+      "aday": [
+        194,
+        600,
+        0.3233,
+        0.286,
+        0.3624
+      ],
+      "aday ya da ağır yoldaş": [
+        404,
+        600,
+        0.6733,
+        0.6342,
+        0.7108
+      ],
+      "bağlı": [
+        192,
+        600,
+        0.32,
+        0.2828,
+        0.359
+      ],
+      "etiket": {
+        "AĞIR YOLDAŞ ADAYI": 210,
+        "BAĞLI GEZEGEN ADAYI": 192,
+        "ADAY DEĞİL": 100,
+        "ELENDİ (gezegen dışı şekil)": 64,
+        "ÇİFT KAYNAK ŞÜPHESİ": 30,
+        "SONLU KAYNAKLI TEK MERCEK": 2,
+        "GEZEGEN SİNYALİ ADAYI": 2
+      }
+    },
+    "planet_wide Kp": {
+      "aday": [
+        222,
+        600,
+        0.37,
+        0.3313,
+        0.41
+      ],
+      "aday ya da ağır yoldaş": [
+        456,
+        600,
+        0.76,
+        0.7238,
+        0.7937
+      ],
+      "bağlı": [
+        220,
+        600,
+        0.3667,
+        0.328,
+        0.4066
+      ],
+      "etiket": {
+        "AĞIR YOLDAŞ ADAYI": 234,
+        "BAĞLI GEZEGEN ADAYI": 220,
+        "ADAY DEĞİL": 61,
+        "ELENDİ (gezegen dışı şekil)": 50,
+        "ÇİFT KAYNAK ŞÜPHESİ": 27,
+        "SONLU KAYNAKLI TEK MERCEK": 5,
+        "GEZEGEN SİNYALİ ADAYI": 2,
+        "PARLAMA ŞÜPHESİ": 1
+      }
+    },
+    "planet_wide Rp": {
+      "aday": [
+        185,
+        600,
+        0.3083,
+        0.2716,
+        0.347
+      ],
+      "aday ya da ağır yoldaş": [
+        397,
+        600,
+        0.6617,
+        0.6222,
+        0.6995
+      ],
+      "bağlı": [
+        182,
+        600,
+        0.3033,
+        0.2668,
+        0.3419
+      ],
+      "etiket": {
+        "AĞIR YOLDAŞ ADAYI": 212,
+        "BAĞLI GEZEGEN ADAYI": 182,
+        "ADAY DEĞİL": 93,
+        "ELENDİ (gezegen dışı şekil)": 72,
+        "ÇİFT KAYNAK ŞÜPHESİ": 36,
+        "GEZEGEN SİNYALİ ADAYI": 3,
+        "PARLAMA ŞÜPHESİ": 1,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      }
+    },
+    "planet_close G": {
+      "aday": [
+        183,
+        300,
+        0.61,
+        0.5523,
+        0.6655
+      ],
+      "aday ya da ağır yoldaş": [
+        276,
+        300,
+        0.92,
+        0.8833,
+        0.9481
+      ],
+      "bağlı": [
+        173,
+        300,
+        0.5767,
+        0.5186,
+        0.6332
+      ],
+      "etiket": {
+        "BAĞLI GEZEGEN ADAYI": 173,
+        "AĞIR YOLDAŞ ADAYI": 93,
+        "ADAY DEĞİL": 12,
+        "GEZEGEN SİNYALİ ADAYI": 10,
+        "ELENDİ (gezegen dışı şekil)": 5,
+        "SONLU KAYNAKLI TEK MERCEK": 4,
+        "ÇİFT KAYNAK ŞÜPHESİ": 3
+      }
+    },
+    "planet_close Gp": {
+      "aday": [
+        183,
+        300,
+        0.61,
+        0.5523,
+        0.6655
+      ],
+      "aday ya da ağır yoldaş": [
+        274,
+        300,
+        0.9133,
+        0.8756,
+        0.9426
+      ],
+      "bağlı": [
+        175,
+        300,
+        0.5833,
+        0.5253,
+        0.6397
+      ],
+      "etiket": {
+        "BAĞLI GEZEGEN ADAYI": 175,
+        "AĞIR YOLDAŞ ADAYI": 91,
+        "ADAY DEĞİL": 15,
+        "GEZEGEN SİNYALİ ADAYI": 8,
+        "SONLU KAYNAKLI TEK MERCEK": 5,
+        "ÇİFT KAYNAK ŞÜPHESİ": 4,
+        "ELENDİ (gezegen dışı şekil)": 2
+      }
+    },
+    "planet_close K": {
+      "aday": [
+        154,
+        300,
+        0.5133,
+        0.4552,
+        0.5712
+      ],
+      "aday ya da ağır yoldaş": [
+        238,
+        300,
+        0.7933,
+        0.743,
+        0.8377
+      ],
+      "bağlı": [
+        146,
+        300,
+        0.4867,
+        0.4288,
+        0.5448
+      ],
+      "etiket": {
+        "BAĞLI GEZEGEN ADAYI": 146,
+        "AĞIR YOLDAŞ ADAYI": 84,
+        "ADAY DEĞİL": 39,
+        "ELENDİ (gezegen dışı şekil)": 14,
+        "GEZEGEN SİNYALİ ADAYI": 8,
+        "ÇİFT KAYNAK ŞÜPHESİ": 6,
+        "SONLU KAYNAKLI TEK MERCEK": 3
+      }
+    },
+    "planet_close Kp": {
+      "aday": [
+        169,
+        300,
+        0.5633,
+        0.5052,
+        0.6203
+      ],
+      "aday ya da ağır yoldaş": [
+        256,
+        300,
+        0.8533,
+        0.8082,
+        0.8914
+      ],
+      "bağlı": [
+        160,
+        300,
+        0.5333,
+        0.4751,
+        0.5909
+      ],
+      "etiket": {
+        "BAĞLI GEZEGEN ADAYI": 160,
+        "AĞIR YOLDAŞ ADAYI": 87,
+        "ADAY DEĞİL": 24,
+        "GEZEGEN SİNYALİ ADAYI": 9,
+        "ELENDİ (gezegen dışı şekil)": 9,
+        "ÇİFT KAYNAK ŞÜPHESİ": 7,
+        "SONLU KAYNAKLI TEK MERCEK": 4
+      }
+    },
+    "planet_close Rp": {
+      "aday": [
+        147,
+        300,
+        0.49,
+        0.4321,
+        0.5481
+      ],
+      "aday ya da ağır yoldaş": [
+        231,
+        300,
+        0.77,
+        0.7182,
+        0.8164
+      ],
+      "bağlı": [
+        142,
+        300,
+        0.4733,
+        0.4157,
+        0.5315
+      ],
+      "etiket": {
+        "BAĞLI GEZEGEN ADAYI": 142,
+        "AĞIR YOLDAŞ ADAYI": 84,
+        "ADAY DEĞİL": 28,
+        "ELENDİ (gezegen dışı şekil)": 23,
+        "ÇİFT KAYNAK ŞÜPHESİ": 17,
+        "GEZEGEN SİNYALİ ADAYI": 5,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      }
+    }
+  },
+  "fark": {
+    "flat": {
+      "Gp-G aday": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Gp-G genis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Gp-G bagli": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "K-G aday": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "K-G genis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "K-G bagli": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Kp-G aday": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Kp-G genis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Kp-G bagli": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rp-G aday": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rp-G genis": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Rp-G bagli": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "single": {
+      "Gp-G aday": [
+        -0.0013,
+        -0.0033,
+        0.0
+      ],
+      "Gp-G genis": [
+        -0.0013,
+        -0.0033,
+        0.0
+      ],
+      "Gp-G bagli": [
+        -0.0007,
+        -0.002,
+        0.0
+      ],
+      "K-G aday": [
+        0.05,
+        0.0373,
+        0.0633
+      ],
+      "K-G genis": [
+        0.0553,
+        0.042,
+        0.0693
+      ],
+      "K-G bagli": [
+        0.034,
+        0.0247,
+        0.044
+      ],
+      "Kp-G aday": [
+        0.012,
+        0.0047,
+        0.0193
+      ],
+      "Kp-G genis": [
+        0.016,
+        0.0073,
+        0.0247
+      ],
+      "Kp-G bagli": [
+        0.0127,
+        0.0067,
+        0.0193
+      ],
+      "Rp-G aday": [
+        0.0127,
+        0.004,
+        0.0213
+      ],
+      "Rp-G genis": [
+        0.0173,
+        0.0073,
+        0.0273
+      ],
+      "Rp-G bagli": [
+        0.0147,
+        0.0073,
+        0.022
+      ]
+    },
+    "bstar": {
+      "Gp-G aday": [
+        0.0,
+        -0.006,
+        0.006
+      ],
+      "Gp-G genis": [
+        -0.002,
+        -0.006,
+        0.0
+      ],
+      "Gp-G bagli": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "K-G aday": [
+        0.036,
+        0.014,
+        0.06
+      ],
+      "K-G genis": [
+        0.018,
+        -0.008,
+        0.046
+      ],
+      "K-G bagli": [
+        0.022,
+        0.004,
+        0.042
+      ],
+      "Kp-G aday": [
+        0.002,
+        -0.016,
+        0.02
+      ],
+      "Kp-G genis": [
+        -0.006,
+        -0.026,
+        0.014
+      ],
+      "Kp-G bagli": [
+        0.0,
+        -0.016,
+        0.016
+      ],
+      "Rp-G aday": [
+        -0.006,
+        -0.028,
+        0.014
+      ],
+      "Rp-G genis": [
+        -0.05,
+        -0.076,
+        -0.026
+      ],
+      "Rp-G bagli": [
+        -0.01,
+        -0.028,
+        0.008
+      ]
+    },
+    "planet_wide": {
+      "Gp-G aday": [
+        0.005,
+        -0.005,
+        0.015
+      ],
+      "Gp-G genis": [
+        0.0,
+        -0.005,
+        0.005
+      ],
+      "Gp-G bagli": [
+        0.0017,
+        -0.0083,
+        0.0117
+      ],
+      "K-G aday": [
+        -0.09,
+        -0.12,
+        -0.06
+      ],
+      "K-G genis": [
+        -0.1483,
+        -0.1833,
+        -0.115
+      ],
+      "K-G bagli": [
+        -0.085,
+        -0.1134,
+        -0.0567
+      ],
+      "Kp-G aday": [
+        -0.0433,
+        -0.0733,
+        -0.0117
+      ],
+      "Kp-G genis": [
+        -0.0617,
+        -0.0917,
+        -0.0317
+      ],
+      "Kp-G bagli": [
+        -0.0383,
+        -0.0683,
+        -0.0067
+      ],
+      "Rp-G aday": [
+        -0.105,
+        -0.14,
+        -0.07
+      ],
+      "Rp-G genis": [
+        -0.16,
+        -0.1967,
+        -0.1233
+      ],
+      "Rp-G bagli": [
+        -0.1017,
+        -0.1367,
+        -0.0667
+      ]
+    },
+    "planet_close": {
+      "Gp-G aday": [
+        0.0,
+        -0.0133,
+        0.0133
+      ],
+      "Gp-G genis": [
+        -0.0067,
+        -0.0167,
+        0.0
+      ],
+      "Gp-G bagli": [
+        0.0067,
+        -0.0067,
+        0.02
+      ],
+      "K-G aday": [
+        -0.0967,
+        -0.1433,
+        -0.0533
+      ],
+      "K-G genis": [
+        -0.1267,
+        -0.1733,
+        -0.08
+      ],
+      "K-G bagli": [
+        -0.09,
+        -0.1367,
+        -0.0433
+      ],
+      "Kp-G aday": [
+        -0.0467,
+        -0.09,
+        -0.0033
+      ],
+      "Kp-G genis": [
+        -0.0667,
+        -0.1067,
+        -0.0267
+      ],
+      "Kp-G bagli": [
+        -0.0433,
+        -0.0867,
+        0.0
+      ],
+      "Rp-G aday": [
+        -0.12,
+        -0.1767,
+        -0.0633
+      ],
+      "Rp-G genis": [
+        -0.15,
+        -0.1967,
+        -0.1033
+      ],
+      "Rp-G bagli": [
+        -0.1033,
+        -0.1633,
+        -0.0433
+      ]
+    }
+  },
+  "hatali": []
+}
