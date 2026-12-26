@@ -1,0 +1,28 @@
+{
+  "surum": "v1.1",
+  "tarih": "2026-12-26",
+  "kor_test": "test9 (strong'a kadar), test10 (bağlı liste)",
+  "dosyalar": {
+    "astrai/wide/triage.py": "32bc4ea7bcf3a38f6b028877dc6eba2a08de755ab05b438fbe69ea9cae02db90",
+    "astrai/wide/vet.py": "bb873af8c1c7beac19b41e991ab4f09756834bb845e3e7a8be83a49055bdf836",
+    "astrai/wide/shape.py": "bce56c3412f01bd012a82c8205ee4eba950cf8905899779674ae4ffa8bbf3437",
+    "astrai/wide/heavy.py": "65e8f28ec7ce2afa9db29021ab08f5d6feae711c477620e3ac7f39f667d8405a",
+    "astrai/wide/flare.py": "2dc6e5a2554815fff4172db1d073f1d64909e551eaa0160ded03291f8ec3b22f",
+    "astrai/wide/flare_fit.py": "151c372783b17853b6d096d6b7e35544343db62c809e2ad1a809d4aa0328c3ab",
+    "astrai/wide/strong.py": "6017734b1d3607a0933ad451bb690a10efe73c6a4aa00d055a9fd527a1ee36c1",
+    "astrai/wide/finite.py": "194624958dbf7e98acea0717f1cdd6f9ee50ce06fc16be77fe148000ec8d0dc2",
+    "astrai/wide/lensfit.py": "8bf763f11131de654c5c88ec3d1652ae0a0d958d6f899977f52b7a7fad1e8964",
+    "astrai/wide/portable.py": "2eba6f32744e6337ba2e4139da07543dc34f3e16040fc0d0bf47d328885c7b04",
+    "astrai/wide/v1.py": "6271a52f3331317c1f6948d9411d2a9f52b49c96c728740c68ffe75227d21afd",
+    "astrai/microlens/classify.py": "8541529ceea53944162223941fe45632a2d700077417780cb465b5b9e31721b2",
+    "astrai/microlens/features.py": "f4f9021306097993d4e16728c14c698c39d5b1c5ec3e99a112237e2a5f660523",
+    "astrai/microlens/fit.py": "6ddb8545efada44909f542653f203f44efd4e1e82fc51e585990e46197edeb26",
+    "astrai/microlens/second.py": "44284b9383f1c607870a3bcab2e43bbf45b947ea6892c10546997d99623cc655",
+    "models/microlens_xgb.joblib": "ff94985590c1a255c66389e27ec8e9c6bd1e3482771520fb222eb47299ff94b6",
+    "models/wide_triage.joblib": "bbd9c0e0d45917cc01f78676974b6e4b41e1a624b14c4ee698347926148727bf",
+    "models/wide_vet.joblib": "1876a043345ed0efbc6f21ba2e9fbfed4448f47977cf65efc091d1079d67589f",
+    "models/wide_heavy.joblib": "e5e6314c09aa159ced9ac1e9225c75ede8c95f89c5c48ed01317de2edb2019d7",
+    "models/wide_flare.joblib": "7ac563d4e7ac4dd63ca890c2fd06035526e7ac364b4d675308f3e1654ee234c6",
+    "models/wide_golden.json": "0dae5584fa406289a643618face8e9fdb03107ca30cc2cf3f341555de8790415"
+  }
+}

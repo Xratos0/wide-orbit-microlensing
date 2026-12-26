@@ -7,7 +7,8 @@ Dört `wide_*.joblib` Linux'ta pickle ile kaydedilmişti; XGBoost'un bellek gör
 model biçiminde saklar. Eski ve yeni dosyalar test9 (11.700) ve test10 (4.900) olaylarının hepsinde bit bit aynı olasılığı, dolayısıyla aynı
 etiketi verdi. `--check` artık modelleri gerçekten yükleyip `models/wide_golden.json`'daki 40 örnekte puanları da karşılaştırır. Yeni dondurma
 kaydı `models/wide_v1_1.json`; `wide_v1.json` tarihsel kayıt olarak durur. Eski kör testlerin dondurma dosyaları eski model dosyalarının
-özetlerini taşır; onları yeniden çalıştırmak için 1.0 modellerinin git'teki hâli gerekir. Windows'ta doğrulama kullanıcıda yapılacak.
+özetlerini taşır; onları yeniden çalıştırmak için gereken 1.0 modelleri `benchmark/microlens_results/wide_v1_0_models.zip` içindedir (`models/`
+`.gitignore`'da olduğu için modeller daha önce git'e girmemişti). 1.1 modelleri 26 Aralık 2026'da Windows'ta denendi: `--check` geçti.
 
 ## 2. "Eğitimle ortak kimlik bloğu yok" yanlıştı
 test9 ve test10 planlarındaki ve `benchmark/end_fetch.py`'deki bu cümle yalnız sonraki basamakların eğitim listeleri için doğrudur. İlk basamağın

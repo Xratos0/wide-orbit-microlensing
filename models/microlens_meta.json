@@ -1,0 +1,76 @@
+{
+  "trained_at": "2026-12-19T08:38:05+00:00",
+  "data_revision": "rgespit_ml=a338d5bab441b5caf551d2fea9469aadfdc81ec1 rgespit_fp=d0354dcc2f9ed498e6eb62341e894614fac286e1 feat_version=2 rows=microlens_v2.jsonl:15d253523cca94a0ae2d8e43b1e5455fb89c75e93532b79003fe8a646f030265",
+  "n_per_class": {
+    "single_lens": 2901,
+    "planetary_anomaly": 3007,
+    "variable_or_artifact": 3010
+  },
+  "classes": [
+    "single_lens",
+    "planetary_anomaly",
+    "variable_or_artifact"
+  ],
+  "feature_names": [
+    "delta_chi2_per_dof",
+    "log_tE",
+    "u0",
+    "blend_frac",
+    "peak_snr",
+    "asymmetry",
+    "max_resid_run",
+    "max_window_chi2",
+    "peak_coverage",
+    "near_edge",
+    "eta_von_neumann",
+    "skew_mag",
+    "n_event_points",
+    "chi2_dof",
+    "exc_chi2_1h",
+    "exc_chi2_3h",
+    "exc_chi2_12h",
+    "binned_run_1h",
+    "bump_dchi2",
+    "robust_log_tE",
+    "robust_at_bound",
+    "dchi2_std_vs_robust"
+  ],
+  "metrics": {
+    "split": "test",
+    "feat_version": 2,
+    "git": "369e7a5",
+    "n": 3085,
+    "n_errors": 0,
+    "n_empty": 0,
+    "anomaly_recall": 0.4247787610619469,
+    "planetary_recall": 0.4247787610619469,
+    "single_false_anomaly": 0.023923444976076555,
+    "variable_catch": 0.9393939393939394,
+    "early_anomaly_rate": 0.0727630285152409,
+    "ece": 0.011463866908121385,
+    "ci": {
+      "anomaly_recall": [
+        0.39757697287570226,
+        0.4532075279481149
+      ],
+      "planetary_recall": [
+        0.39757697287570226,
+        0.4532075279481149
+      ],
+      "single_false_anomaly": [
+        0.015313256805192292,
+        0.03323915645683707
+      ],
+      "variable_catch": [
+        0.9251961808345386,
+        0.953217972864567
+      ],
+      "early_anomaly_rate": [
+        0.057139840096545484,
+        0.08891473376239212
+      ]
+    },
+    "ci_method": "group",
+    "n_groups": 1614
+  }
+}
