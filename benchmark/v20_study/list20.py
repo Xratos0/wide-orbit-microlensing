@@ -1,0 +1,8 @@
+exec(open("/tmp/rt/setup3.py").read())
+used|=set(pd.read_csv("/tmp/rt2/l13a.csv").event_id)|set(pd.read_csv("/tmp/rt2/new13.csv").event_id)
+tr=pd.concat([pd.read_pickle("/tmp/rt2/n13.pkl").group,pd.read_parquet(H.TABLE).event_id]); used|=set(tr)
+k=np.where(Z.Planet_q>0,np.where(Z.Planet_q<=.03,"planet","x"),np.where(Z.Lens_Mass<13*9.546e-4,"free","single")); n=Z.assign(k=k); n=n[~n.index.isin(used)&~n.cs&(n.ObsGroup_0_chi2>160)]; print("kalan",n.k.value_counts().to_dict())
+P=lambda q,m:n[q].sample(m,random_state=14014)
+t=pd.concat([P((n.k=="planet")&(n.Planet_s>=2.5),900),P((n.k=="planet")&(n.Planet_s<2.5),400),P(n.k=="free",300),P(n.k=="single",1000)])
+o=pd.DataFrame(dict(event_id=t.index,rgespit_event_id=t.event_id.to_numpy(),sim_label=t.sim_label.to_numpy(),kind=t.k.to_numpy(),q=t.Planet_q.to_numpy(),s=t.Planet_s.to_numpy(),tE=t.tE_ref.to_numpy()))
+o.to_csv("/tmp/run4/benchmark/microlens_targets_v20.csv",index=False); print(o.kind.value_counts().to_dict(),"önceki listelerle ortak",o.event_id.isin(used).sum(),"tekrar",o.event_id.duplicated().sum())

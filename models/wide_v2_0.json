@@ -1,0 +1,23 @@
+{
+  "surum": "v2.0 adayı",
+  "tarih": "2026-12-27",
+  "kor_test": "test14 (bekliyor)",
+  "dosyalar": {
+    "astrai/wide/triage.py": "32bc4ea7bcf3a38f6b028877dc6eba2a08de755ab05b438fbe69ea9cae02db90",
+    "astrai/wide/vet.py": "bb873af8c1c7beac19b41e991ab4f09756834bb845e3e7a8be83a49055bdf836",
+    "astrai/wide/shape.py": "bce56c3412f01bd012a82c8205ee4eba950cf8905899779674ae4ffa8bbf3437",
+    "astrai/wide/flare.py": "2dc6e5a2554815fff4172db1d073f1d64909e551eaa0160ded03291f8ec3b22f",
+    "astrai/wide/flare_fit.py": "151c372783b17853b6d096d6b7e35544343db62c809e2ad1a809d4aa0328c3ab",
+    "astrai/wide/strong.py": "6017734b1d3607a0933ad451bb690a10efe73c6a4aa00d055a9fd527a1ee36c1",
+    "astrai/wide/prepare.py": "0b9ed99eeba694761a13e93757cdf52371df1d85433aae11c3cc36ac2981bc85",
+    "astrai/wide/prepare2.py": "cca00b1f9177c0a1baea432343f8caa9aa98021cfd9a1bb2c273d04ab6d2bab3",
+    "astrai/wide/v1.py": "6271a52f3331317c1f6948d9411d2a9f52b49c96c728740c68ffe75227d21afd",
+    "astrai/wide/v1_3.py": "bc99729727f08bc4755d4f75ddb967ad086fd2b8877427e5ba8ca6614ab12cd4",
+    "astrai/wide/v2_0.py": "0859e33be5246259ab00e964ae91ecf925b4dfb6fc96fb546893d48872b1a17c",
+    "astrai/microlens/features.py": "f4f9021306097993d4e16728c14c698c39d5b1c5ec3e99a112237e2a5f660523",
+    "astrai/microlens/fit.py": "6ddb8545efada44909f542653f203f44efd4e1e82fc51e585990e46197edeb26",
+    "astrai/microlens/second.py": "44284b9383f1c607870a3bcab2e43bbf45b947ea6892c10546997d99623cc655",
+    "models/wide_v20.joblib": "c0bdc5149a1400ba939a985065ab2b7e057bd4c66049b89ed1d8e8e4d4d35227",
+    "models/wide_v20_golden.json": "45922e3e1ed5dc52504ecd0711db0572ab5f273b2bcbc6b3babdf862d4fe3267"
+  }
+}
