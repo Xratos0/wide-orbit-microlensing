@@ -1,0 +1,2261 @@
+{
+  "gecti": {
+    "1_genis_artis": true,
+    "2_genis_oran": true,
+    "3_yakin_kayip": true,
+    "4_tek_mercek_rges": true,
+    "5_tek_mercek_binml": true,
+    "6_cift_yildiz": true,
+    "7_cift_kaynak": true,
+    "8_duz": true,
+    "9_degisen_parlama": true,
+    "10_serbest_bagli": true,
+    "11_yildizi_gorunen_bagli": true,
+    "12_pyaethra": false
+  },
+  "tablo": {
+    "geniş gezegen K": {
+      "2.0 aday": [
+        366,
+        500,
+        0.732,
+        0.6909,
+        0.7704
+      ],
+      "1.3 aday": [
+        253,
+        500,
+        0.506,
+        0.4613,
+        0.5507
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        272,
+        500,
+        0.544,
+        0.4992,
+        0.5883
+      ],
+      "2.0 BAĞLI": [
+        135,
+        500,
+        0.27,
+        0.2315,
+        0.3112
+      ],
+      "1.3 BAĞLI": [
+        114,
+        500,
+        0.228,
+        0.1919,
+        0.2673
+      ],
+      "2.0 - 1.3 aday": [
+        0.226,
+        0.184,
+        0.268
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.188,
+        0.146,
+        0.232
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 231,
+        "BAĞLI GEZEGEN ADAYI": 135,
+        "ADAY DEĞİL": 134
+      },
+      "1.3 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 139,
+        "BAĞLI GEZEGEN ADAYI": 114,
+        "ADAY DEĞİL": 112,
+        "ZAYIF KISA SİNYAL": 101,
+        "AĞIR YOLDAŞ ADAYI": 19,
+        "PARLAMA ŞÜPHESİ": 9,
+        "ELENDİ (gezegen dışı şekil)": 6
+      },
+      "2.0 adayları içinde BAĞLI": [
+        135,
+        366,
+        0.3689,
+        0.3193,
+        0.4206
+      ],
+      "pyAethra ffp": [
+        319,
+        500,
+        0.638,
+        0.5942,
+        0.6802
+      ],
+      "pyAethra ffp ya da microlensing": [
+        408,
+        500,
+        0.816,
+        0.7792,
+        0.849
+      ],
+      "2.0 - pyAethra ffp": [
+        0.094,
+        0.052,
+        0.136
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.084,
+        -0.118,
+        -0.05
+      ],
+      "pyAethra etiket": {
+        "ffp": 319,
+        "microlensing": 89,
+        "flat": 74,
+        "flare": 13,
+        "variable star": 5
+      }
+    },
+    "geniş gezegen O": {
+      "2.0 aday": [
+        639,
+        692,
+        0.9234,
+        0.901,
+        0.9421
+      ],
+      "1.3 aday": [
+        535,
+        692,
+        0.7731,
+        0.7401,
+        0.8038
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        562,
+        692,
+        0.8121,
+        0.781,
+        0.8406
+      ],
+      "2.0 BAĞLI": [
+        264,
+        692,
+        0.3815,
+        0.3452,
+        0.4189
+      ],
+      "1.3 BAĞLI": [
+        259,
+        692,
+        0.3743,
+        0.3381,
+        0.4115
+      ],
+      "2.0 - 1.3 aday": [
+        0.1503,
+        0.1171,
+        0.1821
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.1113,
+        0.0809,
+        0.1416
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 375,
+        "BAĞLI GEZEGEN ADAYI": 264,
+        "ADAY DEĞİL": 53
+      },
+      "1.3 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 276,
+        "BAĞLI GEZEGEN ADAYI": 259,
+        "ZAYIF KISA SİNYAL": 78,
+        "ADAY DEĞİL": 34,
+        "AĞIR YOLDAŞ ADAYI": 27,
+        "ELENDİ (gezegen dışı şekil)": 9,
+        "PARLAMA ŞÜPHESİ": 8,
+        "ÇİFT KAYNAK ŞÜPHESİ": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        264,
+        639,
+        0.4131,
+        0.3747,
+        0.4524
+      ]
+    },
+    "geniş, yıldız görünür K": {
+      "2.0 aday": [
+        108,
+        144,
+        0.75,
+        0.6711,
+        0.8184
+      ],
+      "1.3 aday": [
+        98,
+        144,
+        0.6806,
+        0.5978,
+        0.7557
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        114,
+        144,
+        0.7917,
+        0.7161,
+        0.8548
+      ],
+      "2.0 BAĞLI": [
+        107,
+        144,
+        0.7431,
+        0.6636,
+        0.8122
+      ],
+      "1.3 BAĞLI": [
+        89,
+        144,
+        0.6181,
+        0.5335,
+        0.6977
+      ],
+      "2.0 - 1.3 aday": [
+        0.0694,
+        0.0,
+        0.1458
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.0417,
+        -0.1111,
+        0.0278
+      ],
+      "2.0 etiket": {
+        "BAĞLI GEZEGEN ADAYI": 107,
+        "ADAY DEĞİL": 36,
+        "GEZEGEN SİNYALİ ADAYI": 1
+      },
+      "1.3 etiket": {
+        "BAĞLI GEZEGEN ADAYI": 89,
+        "ADAY DEĞİL": 20,
+        "AĞIR YOLDAŞ ADAYI": 16,
+        "GEZEGEN SİNYALİ ADAYI": 9,
+        "ZAYIF KISA SİNYAL": 6,
+        "ELENDİ (gezegen dışı şekil)": 3,
+        "PARLAMA ŞÜPHESİ": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        107,
+        108,
+        0.9907,
+        0.9495,
+        0.9998
+      ],
+      "pyAethra ffp": [
+        59,
+        144,
+        0.4097,
+        0.3286,
+        0.4947
+      ],
+      "pyAethra ffp ya da microlensing": [
+        133,
+        144,
+        0.9236,
+        0.8674,
+        0.9613
+      ],
+      "2.0 - pyAethra ffp": [
+        0.3403,
+        0.2431,
+        0.4444
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.1736,
+        -0.2431,
+        -0.1111
+      ],
+      "pyAethra etiket": {
+        "microlensing": 74,
+        "ffp": 59,
+        "flare": 4,
+        "flat": 4,
+        "variable star": 3
+      }
+    },
+    "geniş, yıldız görünür O": {
+      "2.0 aday": [
+        212,
+        229,
+        0.9258,
+        0.8838,
+        0.9562
+      ],
+      "1.3 aday": [
+        194,
+        229,
+        0.8472,
+        0.7939,
+        0.8912
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        214,
+        229,
+        0.9345,
+        0.8943,
+        0.9629
+      ],
+      "2.0 BAĞLI": [
+        212,
+        229,
+        0.9258,
+        0.8838,
+        0.9562
+      ],
+      "1.3 BAĞLI": [
+        183,
+        229,
+        0.7991,
+        0.7413,
+        0.849
+      ],
+      "2.0 - 1.3 aday": [
+        0.0786,
+        0.0306,
+        0.1266
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.0087,
+        -0.048,
+        0.0306
+      ],
+      "2.0 etiket": {
+        "BAĞLI GEZEGEN ADAYI": 212,
+        "ADAY DEĞİL": 17
+      },
+      "1.3 etiket": {
+        "BAĞLI GEZEGEN ADAYI": 183,
+        "AĞIR YOLDAŞ ADAYI": 20,
+        "GEZEGEN SİNYALİ ADAYI": 11,
+        "ADAY DEĞİL": 6,
+        "ZAYIF KISA SİNYAL": 4,
+        "PARLAMA ŞÜPHESİ": 3,
+        "ELENDİ (gezegen dışı şekil)": 1,
+        "ÇİFT KAYNAK ŞÜPHESİ": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        212,
+        212,
+        1.0,
+        0.9828,
+        1.0
+      ]
+    },
+    "geniş, yıldız görünmez K": {
+      "2.0 aday": [
+        258,
+        356,
+        0.7247,
+        0.6752,
+        0.7705
+      ],
+      "1.3 aday": [
+        155,
+        356,
+        0.4354,
+        0.3832,
+        0.4887
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        158,
+        356,
+        0.4438,
+        0.3915,
+        0.4971
+      ],
+      "2.0 BAĞLI": [
+        28,
+        356,
+        0.0787,
+        0.0529,
+        0.1117
+      ],
+      "1.3 BAĞLI": [
+        25,
+        356,
+        0.0702,
+        0.046,
+        0.1019
+      ],
+      "2.0 - 1.3 aday": [
+        0.2893,
+        0.2416,
+        0.3427
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.2809,
+        0.2303,
+        0.3343
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 230,
+        "ADAY DEĞİL": 98,
+        "BAĞLI GEZEGEN ADAYI": 28
+      },
+      "1.3 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 130,
+        "ZAYIF KISA SİNYAL": 95,
+        "ADAY DEĞİL": 92,
+        "BAĞLI GEZEGEN ADAYI": 25,
+        "PARLAMA ŞÜPHESİ": 8,
+        "AĞIR YOLDAŞ ADAYI": 3,
+        "ELENDİ (gezegen dışı şekil)": 3
+      },
+      "2.0 adayları içinde BAĞLI": [
+        28,
+        258,
+        0.1085,
+        0.0733,
+        0.153
+      ],
+      "pyAethra ffp": [
+        260,
+        356,
+        0.7303,
+        0.681,
+        0.7758
+      ],
+      "pyAethra ffp ya da microlensing": [
+        275,
+        356,
+        0.7725,
+        0.7253,
+        0.815
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.0056,
+        -0.0421,
+        0.0309
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.0478,
+        -0.0871,
+        -0.0084
+      ],
+      "pyAethra etiket": {
+        "ffp": 260,
+        "flat": 70,
+        "microlensing": 15,
+        "flare": 9,
+        "variable star": 2
+      }
+    },
+    "geniş, yıldız görünmez O": {
+      "2.0 aday": [
+        427,
+        463,
+        0.9222,
+        0.894,
+        0.945
+      ],
+      "1.3 aday": [
+        341,
+        463,
+        0.7365,
+        0.6939,
+        0.7761
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        348,
+        463,
+        0.7516,
+        0.7097,
+        0.7903
+      ],
+      "2.0 BAĞLI": [
+        52,
+        463,
+        0.1123,
+        0.085,
+        0.1447
+      ],
+      "1.3 BAĞLI": [
+        76,
+        463,
+        0.1641,
+        0.1316,
+        0.2011
+      ],
+      "2.0 - 1.3 aday": [
+        0.1857,
+        0.1469,
+        0.2246
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.1706,
+        0.1317,
+        0.2095
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 375,
+        "BAĞLI GEZEGEN ADAYI": 52,
+        "ADAY DEĞİL": 36
+      },
+      "1.3 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 265,
+        "BAĞLI GEZEGEN ADAYI": 76,
+        "ZAYIF KISA SİNYAL": 74,
+        "ADAY DEĞİL": 28,
+        "ELENDİ (gezegen dışı şekil)": 8,
+        "AĞIR YOLDAŞ ADAYI": 7,
+        "PARLAMA ŞÜPHESİ": 5
+      },
+      "2.0 adayları içinde BAĞLI": [
+        52,
+        427,
+        0.1218,
+        0.0923,
+        0.1566
+      ]
+    },
+    "yakın gezegen K": {
+      "2.0 aday": [
+        234,
+        289,
+        0.8097,
+        0.7596,
+        0.8533
+      ],
+      "1.3 aday": [
+        221,
+        289,
+        0.7647,
+        0.7115,
+        0.8124
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        251,
+        289,
+        0.8685,
+        0.824,
+        0.9052
+      ],
+      "2.0 BAĞLI": [
+        234,
+        289,
+        0.8097,
+        0.7596,
+        0.8533
+      ],
+      "1.3 BAĞLI": [
+        218,
+        289,
+        0.7543,
+        0.7005,
+        0.8029
+      ],
+      "2.0 - 1.3 aday": [
+        0.045,
+        0.0035,
+        0.0865
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.0588,
+        -0.1003,
+        -0.0208
+      ],
+      "2.0 etiket": {
+        "BAĞLI GEZEGEN ADAYI": 234,
+        "ADAY DEĞİL": 55
+      },
+      "1.3 etiket": {
+        "BAĞLI GEZEGEN ADAYI": 218,
+        "AĞIR YOLDAŞ ADAYI": 30,
+        "ADAY DEĞİL": 18,
+        "ELENDİ (gezegen dışı şekil)": 10,
+        "SONLU KAYNAKLI TEK MERCEK": 5,
+        "PARLAMA ŞÜPHESİ": 5,
+        "GEZEGEN SİNYALİ ADAYI": 3
+      },
+      "2.0 adayları içinde BAĞLI": [
+        234,
+        234,
+        1.0,
+        0.9844,
+        1.0
+      ],
+      "pyAethra ffp": [
+        10,
+        289,
+        0.0346,
+        0.0167,
+        0.0627
+      ],
+      "pyAethra ffp ya da microlensing": [
+        284,
+        289,
+        0.9827,
+        0.9601,
+        0.9944
+      ],
+      "2.0 - pyAethra ffp": [
+        0.7751,
+        0.7232,
+        0.8235
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.173,
+        -0.2215,
+        -0.128
+      ],
+      "pyAethra etiket": {
+        "microlensing": 274,
+        "ffp": 10,
+        "variable star": 3,
+        "flare": 2
+      }
+    },
+    "yakın gezegen O": {
+      "2.0 aday": [
+        283,
+        347,
+        0.8156,
+        0.7707,
+        0.855
+      ],
+      "1.3 aday": [
+        283,
+        347,
+        0.8156,
+        0.7707,
+        0.855
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        316,
+        347,
+        0.9107,
+        0.8756,
+        0.9385
+      ],
+      "2.0 BAĞLI": [
+        283,
+        347,
+        0.8156,
+        0.7707,
+        0.855
+      ],
+      "1.3 BAĞLI": [
+        275,
+        347,
+        0.7925,
+        0.746,
+        0.834
+      ],
+      "2.0 - 1.3 aday": [
+        0.0,
+        -0.0375,
+        0.0375
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.0951,
+        -0.1326,
+        -0.0576
+      ],
+      "2.0 etiket": {
+        "BAĞLI GEZEGEN ADAYI": 283,
+        "ADAY DEĞİL": 64
+      },
+      "1.3 etiket": {
+        "BAĞLI GEZEGEN ADAYI": 275,
+        "AĞIR YOLDAŞ ADAYI": 33,
+        "ADAY DEĞİL": 13,
+        "ELENDİ (gezegen dışı şekil)": 10,
+        "GEZEGEN SİNYALİ ADAYI": 8,
+        "PARLAMA ŞÜPHESİ": 4,
+        "ÇİFT KAYNAK ŞÜPHESİ": 2,
+        "ZAYIF KISA SİNYAL": 1,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        283,
+        283,
+        1.0,
+        0.987,
+        1.0
+      ]
+    },
+    "serbest K": {
+      "2.0 aday": [
+        155,
+        298,
+        0.5201,
+        0.4618,
+        0.5781
+      ],
+      "1.3 aday": [
+        128,
+        298,
+        0.4295,
+        0.3726,
+        0.4879
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        128,
+        298,
+        0.4295,
+        0.3726,
+        0.4879
+      ],
+      "2.0 BAĞLI": [
+        4,
+        298,
+        0.0134,
+        0.0037,
+        0.034
+      ],
+      "1.3 BAĞLI": [
+        18,
+        298,
+        0.0604,
+        0.0362,
+        0.0938
+      ],
+      "2.0 - 1.3 aday": [
+        0.0906,
+        0.0369,
+        0.1443
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.0906,
+        0.0369,
+        0.1443
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 151,
+        "ADAY DEĞİL": 143,
+        "BAĞLI GEZEGEN ADAYI": 4
+      },
+      "1.3 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 110,
+        "ADAY DEĞİL": 108,
+        "ZAYIF KISA SİNYAL": 49,
+        "BAĞLI GEZEGEN ADAYI": 18,
+        "ELENDİ (gezegen dışı şekil)": 7,
+        "PARLAMA ŞÜPHESİ": 6
+      },
+      "2.0 adayları içinde BAĞLI": [
+        4,
+        155,
+        0.0258,
+        0.0071,
+        0.0648
+      ],
+      "pyAethra ffp": [
+        212,
+        298,
+        0.7114,
+        0.6564,
+        0.7622
+      ],
+      "pyAethra ffp ya da microlensing": [
+        274,
+        298,
+        0.9195,
+        0.8825,
+        0.9477
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.1913,
+        -0.245,
+        -0.1409
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.3993,
+        -0.4597,
+        -0.3389
+      ],
+      "pyAethra etiket": {
+        "ffp": 212,
+        "microlensing": 62,
+        "flat": 14,
+        "flare": 7,
+        "variable star": 3
+      }
+    },
+    "serbest O": {
+      "2.0 aday": [
+        168,
+        300,
+        0.56,
+        0.5018,
+        0.617
+      ],
+      "1.3 aday": [
+        145,
+        300,
+        0.4833,
+        0.4255,
+        0.5415
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        145,
+        300,
+        0.4833,
+        0.4255,
+        0.5415
+      ],
+      "2.0 BAĞLI": [
+        3,
+        300,
+        0.01,
+        0.0021,
+        0.0289
+      ],
+      "1.3 BAĞLI": [
+        18,
+        300,
+        0.06,
+        0.0359,
+        0.0932
+      ],
+      "2.0 - 1.3 aday": [
+        0.0767,
+        0.0333,
+        0.12
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.0767,
+        0.0333,
+        0.12
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 165,
+        "ADAY DEĞİL": 132,
+        "BAĞLI GEZEGEN ADAYI": 3
+      },
+      "1.3 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 127,
+        "ADAY DEĞİL": 101,
+        "ZAYIF KISA SİNYAL": 44,
+        "BAĞLI GEZEGEN ADAYI": 18,
+        "ELENDİ (gezegen dışı şekil)": 6,
+        "PARLAMA ŞÜPHESİ": 3,
+        "ÇİFT KAYNAK ŞÜPHESİ": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        3,
+        168,
+        0.0179,
+        0.0037,
+        0.0513
+      ]
+    },
+    "single_rges K": {
+      "2.0 aday": [
+        12,
+        986,
+        0.0122,
+        0.0063,
+        0.0212
+      ],
+      "1.3 aday": [
+        12,
+        986,
+        0.0122,
+        0.0063,
+        0.0212
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        12,
+        986,
+        0.0122,
+        0.0063,
+        0.0212
+      ],
+      "2.0 BAĞLI": [
+        0,
+        986,
+        0.0,
+        0.0,
+        0.0037
+      ],
+      "1.3 BAĞLI": [
+        5,
+        986,
+        0.0051,
+        0.0016,
+        0.0118
+      ],
+      "2.0 - 1.3 aday": [
+        0.0,
+        -0.0081,
+        0.0081
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.0,
+        -0.0081,
+        0.0081
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 974,
+        "GEZEGEN SİNYALİ ADAYI": 12
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 930,
+        "ELENDİ (gezegen dışı şekil)": 25,
+        "ZAYIF KISA SİNYAL": 13,
+        "GEZEGEN SİNYALİ ADAYI": 7,
+        "BAĞLI GEZEGEN ADAYI": 5,
+        "ÇİFT KAYNAK ŞÜPHESİ": 4,
+        "PARLAMA ŞÜPHESİ": 2
+      },
+      "2.0 adayları içinde BAĞLI": [
+        0,
+        12,
+        0.0,
+        0.0,
+        0.2646
+      ],
+      "pyAethra ffp": [
+        164,
+        986,
+        0.1663,
+        0.1436,
+        0.1911
+      ],
+      "pyAethra ffp ya da microlensing": [
+        956,
+        986,
+        0.9696,
+        0.9568,
+        0.9794
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.1542,
+        -0.1765,
+        -0.1318
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.9574,
+        -0.9696,
+        -0.9442
+      ],
+      "pyAethra etiket": {
+        "microlensing": 792,
+        "ffp": 164,
+        "flare": 12,
+        "flat": 9,
+        "variable star": 9
+      }
+    },
+    "single_rges O": {
+      "2.0 aday": [
+        15,
+        1000,
+        0.015,
+        0.0084,
+        0.0246
+      ],
+      "1.3 aday": [
+        10,
+        1000,
+        0.01,
+        0.0048,
+        0.0183
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        11,
+        1000,
+        0.011,
+        0.0055,
+        0.0196
+      ],
+      "2.0 BAĞLI": [
+        1,
+        1000,
+        0.001,
+        0.0,
+        0.0056
+      ],
+      "1.3 BAĞLI": [
+        2,
+        1000,
+        0.002,
+        0.0002,
+        0.0072
+      ],
+      "2.0 - 1.3 aday": [
+        0.005,
+        -0.003,
+        0.013
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.004,
+        -0.004,
+        0.012
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 985,
+        "GEZEGEN SİNYALİ ADAYI": 14,
+        "BAĞLI GEZEGEN ADAYI": 1
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 972,
+        "ZAYIF KISA SİNYAL": 9,
+        "GEZEGEN SİNYALİ ADAYI": 8,
+        "ELENDİ (gezegen dışı şekil)": 7,
+        "BAĞLI GEZEGEN ADAYI": 2,
+        "ÇİFT KAYNAK ŞÜPHESİ": 1,
+        "AĞIR YOLDAŞ ADAYI": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        1,
+        15,
+        0.0667,
+        0.0017,
+        0.3195
+      ]
+    },
+    "flat K": {
+      "2.0 aday": [
+        0,
+        500,
+        0.0,
+        0.0,
+        0.0074
+      ],
+      "1.3 aday": [
+        0,
+        500,
+        0.0,
+        0.0,
+        0.0074
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        0,
+        500,
+        0.0,
+        0.0,
+        0.0074
+      ],
+      "2.0 BAĞLI": [
+        0,
+        500,
+        0.0,
+        0.0,
+        0.0074
+      ],
+      "1.3 BAĞLI": [
+        0,
+        500,
+        0.0,
+        0.0,
+        0.0074
+      ],
+      "2.0 - 1.3 aday": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 500
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 500
+      },
+      "pyAethra ffp": [
+        12,
+        500,
+        0.024,
+        0.0125,
+        0.0415
+      ],
+      "pyAethra ffp ya da microlensing": [
+        25,
+        500,
+        0.05,
+        0.0326,
+        0.0729
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.024,
+        -0.038,
+        -0.012
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.05,
+        -0.07,
+        -0.032
+      ],
+      "pyAethra etiket": {
+        "flat": 473,
+        "microlensing": 13,
+        "ffp": 12,
+        "flare": 2
+      }
+    },
+    "single K": {
+      "2.0 aday": [
+        7,
+        1000,
+        0.007,
+        0.0028,
+        0.0144
+      ],
+      "1.3 aday": [
+        11,
+        1000,
+        0.011,
+        0.0055,
+        0.0196
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        20,
+        1000,
+        0.02,
+        0.0123,
+        0.0307
+      ],
+      "2.0 BAĞLI": [
+        7,
+        1000,
+        0.007,
+        0.0028,
+        0.0144
+      ],
+      "1.3 BAĞLI": [
+        10,
+        1000,
+        0.01,
+        0.0048,
+        0.0183
+      ],
+      "2.0 - 1.3 aday": [
+        -0.004,
+        -0.01,
+        0.001
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.013,
+        -0.021,
+        -0.006
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 993,
+        "BAĞLI GEZEGEN ADAYI": 7
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 924,
+        "ELENDİ (gezegen dışı şekil)": 35,
+        "ÇİFT KAYNAK ŞÜPHESİ": 20,
+        "BAĞLI GEZEGEN ADAYI": 10,
+        "AĞIR YOLDAŞ ADAYI": 9,
+        "GEZEGEN SİNYALİ ADAYI": 1,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        7,
+        7,
+        1.0,
+        0.5904,
+        1.0
+      ],
+      "pyAethra ffp": [
+        10,
+        1000,
+        0.01,
+        0.0048,
+        0.0183
+      ],
+      "pyAethra ffp ya da microlensing": [
+        996,
+        1000,
+        0.996,
+        0.9898,
+        0.9989
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.003,
+        -0.011,
+        0.005
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.989,
+        -0.995,
+        -0.982
+      ],
+      "pyAethra etiket": {
+        "microlensing": 986,
+        "ffp": 10,
+        "variable star": 2,
+        "flat": 1,
+        "flare": 1
+      }
+    },
+    "bstar K": {
+      "2.0 aday": [
+        19,
+        1000,
+        0.019,
+        0.0115,
+        0.0295
+      ],
+      "1.3 aday": [
+        23,
+        1000,
+        0.023,
+        0.0146,
+        0.0343
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        216,
+        1000,
+        0.216,
+        0.1909,
+        0.2428
+      ],
+      "2.0 BAĞLI": [
+        19,
+        1000,
+        0.019,
+        0.0115,
+        0.0295
+      ],
+      "1.3 BAĞLI": [
+        18,
+        1000,
+        0.018,
+        0.0107,
+        0.0283
+      ],
+      "2.0 - 1.3 aday": [
+        -0.004,
+        -0.014,
+        0.007
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.197,
+        -0.224,
+        -0.172
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 981,
+        "BAĞLI GEZEGEN ADAYI": 19
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 667,
+        "AĞIR YOLDAŞ ADAYI": 193,
+        "ELENDİ (gezegen dışı şekil)": 92,
+        "ÇİFT KAYNAK ŞÜPHESİ": 21,
+        "BAĞLI GEZEGEN ADAYI": 18,
+        "GEZEGEN SİNYALİ ADAYI": 5,
+        "SONLU KAYNAKLI TEK MERCEK": 3,
+        "PARLAMA ŞÜPHESİ": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        19,
+        19,
+        1.0,
+        0.8235,
+        1.0
+      ],
+      "pyAethra ffp": [
+        38,
+        1000,
+        0.038,
+        0.027,
+        0.0518
+      ],
+      "pyAethra ffp ya da microlensing": [
+        991,
+        1000,
+        0.991,
+        0.983,
+        0.9959
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.019,
+        -0.034,
+        -0.004
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.972,
+        -0.982,
+        -0.961
+      ],
+      "pyAethra etiket": {
+        "microlensing": 953,
+        "ffp": 38,
+        "variable star": 5,
+        "flare": 4
+      }
+    },
+    "bsource K": {
+      "2.0 aday": [
+        7,
+        500,
+        0.014,
+        0.0056,
+        0.0286
+      ],
+      "1.3 aday": [
+        8,
+        500,
+        0.016,
+        0.0069,
+        0.0313
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        27,
+        500,
+        0.054,
+        0.0359,
+        0.0776
+      ],
+      "2.0 BAĞLI": [
+        7,
+        500,
+        0.014,
+        0.0056,
+        0.0286
+      ],
+      "1.3 BAĞLI": [
+        8,
+        500,
+        0.016,
+        0.0069,
+        0.0313
+      ],
+      "2.0 - 1.3 aday": [
+        -0.002,
+        -0.01,
+        0.006
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.04,
+        -0.06,
+        -0.024
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 493,
+        "BAĞLI GEZEGEN ADAYI": 7
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 403,
+        "ELENDİ (gezegen dışı şekil)": 41,
+        "ÇİFT KAYNAK ŞÜPHESİ": 28,
+        "AĞIR YOLDAŞ ADAYI": 19,
+        "BAĞLI GEZEGEN ADAYI": 8,
+        "SONLU KAYNAKLI TEK MERCEK": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        7,
+        7,
+        1.0,
+        0.5904,
+        1.0
+      ],
+      "pyAethra ffp": [
+        8,
+        500,
+        0.016,
+        0.0069,
+        0.0313
+      ],
+      "pyAethra ffp ya da microlensing": [
+        497,
+        500,
+        0.994,
+        0.9826,
+        0.9988
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.002,
+        -0.016,
+        0.014
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.98,
+        -0.992,
+        -0.966
+      ],
+      "pyAethra etiket": {
+        "microlensing": 489,
+        "ffp": 8,
+        "variable star": 3
+      }
+    },
+    "eruptive K": {
+      "2.0 aday": [
+        0,
+        300,
+        0.0,
+        0.0,
+        0.0122
+      ],
+      "1.3 aday": [
+        2,
+        300,
+        0.0067,
+        0.0008,
+        0.0239
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        3,
+        300,
+        0.01,
+        0.0021,
+        0.0289
+      ],
+      "2.0 BAĞLI": [
+        0,
+        300,
+        0.0,
+        0.0,
+        0.0122
+      ],
+      "1.3 BAĞLI": [
+        1,
+        300,
+        0.0033,
+        0.0001,
+        0.0184
+      ],
+      "2.0 - 1.3 aday": [
+        -0.0067,
+        -0.0167,
+        0.0
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.01,
+        -0.0233,
+        0.0
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 300
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 251,
+        "ÇİFT KAYNAK ŞÜPHESİ": 25,
+        "ELENDİ (gezegen dışı şekil)": 21,
+        "BAĞLI GEZEGEN ADAYI": 1,
+        "AĞIR YOLDAŞ ADAYI": 1,
+        "GEZEGEN SİNYALİ ADAYI": 1
+      },
+      "pyAethra ffp": [
+        6,
+        300,
+        0.02,
+        0.0074,
+        0.043
+      ],
+      "pyAethra ffp ya da microlensing": [
+        127,
+        300,
+        0.4233,
+        0.3668,
+        0.4814
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.02,
+        -0.0367,
+        -0.0067
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.4233,
+        -0.48,
+        -0.3667
+      ],
+      "pyAethra etiket": {
+        "variable star": 171,
+        "microlensing": 121,
+        "ffp": 6,
+        "flare": 2
+      }
+    },
+    "flare K": {
+      "2.0 aday": [
+        5,
+        500,
+        0.01,
+        0.0033,
+        0.0232
+      ],
+      "1.3 aday": [
+        5,
+        500,
+        0.01,
+        0.0033,
+        0.0232
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        5,
+        500,
+        0.01,
+        0.0033,
+        0.0232
+      ],
+      "2.0 BAĞLI": [
+        0,
+        500,
+        0.0,
+        0.0,
+        0.0074
+      ],
+      "1.3 BAĞLI": [
+        2,
+        500,
+        0.004,
+        0.0005,
+        0.0144
+      ],
+      "2.0 - 1.3 aday": [
+        0.0,
+        -0.01,
+        0.01
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.0,
+        -0.01,
+        0.01
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 495,
+        "GEZEGEN SİNYALİ ADAYI": 5
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 253,
+        "ÇİFT KAYNAK ŞÜPHESİ": 155,
+        "PARLAMA ŞÜPHESİ": 62,
+        "ELENDİ (gezegen dışı şekil)": 22,
+        "ZAYIF KISA SİNYAL": 3,
+        "GEZEGEN SİNYALİ ADAYI": 3,
+        "BAĞLI GEZEGEN ADAYI": 2
+      },
+      "2.0 adayları içinde BAĞLI": [
+        0,
+        5,
+        0.0,
+        0.0,
+        0.5218
+      ],
+      "pyAethra ffp": [
+        71,
+        500,
+        0.142,
+        0.1126,
+        0.1757
+      ],
+      "pyAethra ffp ya da microlensing": [
+        114,
+        500,
+        0.228,
+        0.1919,
+        0.2673
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.132,
+        -0.162,
+        -0.102
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.218,
+        -0.256,
+        -0.1819
+      ],
+      "pyAethra etiket": {
+        "flare": 270,
+        "flat": 84,
+        "ffp": 71,
+        "microlensing": 43,
+        "variable star": 32
+      }
+    },
+    "tess K": {
+      "2.0 aday": [
+        0,
+        300,
+        0.0,
+        0.0,
+        0.0122
+      ],
+      "1.3 aday": [
+        1,
+        300,
+        0.0033,
+        0.0001,
+        0.0184
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        1,
+        300,
+        0.0033,
+        0.0001,
+        0.0184
+      ],
+      "2.0 BAĞLI": [
+        0,
+        300,
+        0.0,
+        0.0,
+        0.0122
+      ],
+      "1.3 BAĞLI": [
+        0,
+        300,
+        0.0,
+        0.0,
+        0.0122
+      ],
+      "2.0 - 1.3 aday": [
+        -0.0033,
+        -0.01,
+        0.0
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.0033,
+        -0.01,
+        0.0
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 300
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 292,
+        "PARLAMA ŞÜPHESİ": 5,
+        "ÇİFT KAYNAK ŞÜPHESİ": 1,
+        "ZAYIF KISA SİNYAL": 1,
+        "GEZEGEN SİNYALİ ADAYI": 1
+      },
+      "pyAethra ffp": [
+        33,
+        300,
+        0.11,
+        0.0769,
+        0.151
+      ],
+      "pyAethra ffp ya da microlensing": [
+        39,
+        300,
+        0.13,
+        0.0941,
+        0.1734
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.11,
+        -0.1467,
+        -0.0767
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.13,
+        -0.17,
+        -0.0933
+      ],
+      "pyAethra etiket": {
+        "flat": 257,
+        "ffp": 33,
+        "microlensing": 6,
+        "flare": 4
+      }
+    },
+    "cv K": {
+      "2.0 aday": [
+        1,
+        300,
+        0.0033,
+        0.0001,
+        0.0184
+      ],
+      "1.3 aday": [
+        2,
+        300,
+        0.0067,
+        0.0008,
+        0.0239
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        4,
+        300,
+        0.0133,
+        0.0036,
+        0.0338
+      ],
+      "2.0 BAĞLI": [
+        0,
+        300,
+        0.0,
+        0.0,
+        0.0122
+      ],
+      "1.3 BAĞLI": [
+        0,
+        300,
+        0.0,
+        0.0,
+        0.0122
+      ],
+      "2.0 - 1.3 aday": [
+        -0.0033,
+        -0.01,
+        0.0
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.01,
+        -0.0233,
+        0.0
+      ],
+      "2.0 etiket": {
+        "ADAY DEĞİL": 299,
+        "GEZEGEN SİNYALİ ADAYI": 1
+      },
+      "1.3 etiket": {
+        "ADAY DEĞİL": 227,
+        "ÇİFT KAYNAK ŞÜPHESİ": 48,
+        "ELENDİ (gezegen dışı şekil)": 21,
+        "AĞIR YOLDAŞ ADAYI": 2,
+        "GEZEGEN SİNYALİ ADAYI": 2
+      },
+      "2.0 adayları içinde BAĞLI": [
+        0,
+        1,
+        0.0,
+        0.0,
+        0.975
+      ],
+      "pyAethra ffp": [
+        9,
+        300,
+        0.03,
+        0.0138,
+        0.0562
+      ],
+      "pyAethra ffp ya da microlensing": [
+        64,
+        300,
+        0.2133,
+        0.1683,
+        0.2641
+      ],
+      "2.0 - pyAethra ffp": [
+        -0.0267,
+        -0.0467,
+        -0.01
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.21,
+        -0.2567,
+        -0.1633
+      ],
+      "pyAethra etiket": {
+        "variable star": 228,
+        "microlensing": 55,
+        "ffp": 9,
+        "flare": 7,
+        "flat": 1
+      }
+    },
+    "geniş, Δχ² 160-500 K": {
+      "2.0 aday": [
+        116,
+        185,
+        0.627,
+        0.553,
+        0.6969
+      ],
+      "1.3 aday": [
+        48,
+        185,
+        0.2595,
+        0.1979,
+        0.3289
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        61,
+        185,
+        0.3297,
+        0.2625,
+        0.4025
+      ],
+      "2.0 BAĞLI": [
+        46,
+        185,
+        0.2486,
+        0.1882,
+        0.3174
+      ],
+      "1.3 BAĞLI": [
+        29,
+        185,
+        0.1568,
+        0.1076,
+        0.2173
+      ],
+      "2.0 - 1.3 aday": [
+        0.3676,
+        0.2919,
+        0.4432
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.2973,
+        0.2162,
+        0.3838
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 70,
+        "ADAY DEĞİL": 69,
+        "BAĞLI GEZEGEN ADAYI": 46
+      },
+      "1.3 etiket": {
+        "ZAYIF KISA SİNYAL": 59,
+        "ADAY DEĞİL": 56,
+        "BAĞLI GEZEGEN ADAYI": 29,
+        "GEZEGEN SİNYALİ ADAYI": 19,
+        "AĞIR YOLDAŞ ADAYI": 13,
+        "PARLAMA ŞÜPHESİ": 8,
+        "ELENDİ (gezegen dışı şekil)": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        46,
+        116,
+        0.3966,
+        0.3069,
+        0.4916
+      ],
+      "pyAethra ffp": [
+        105,
+        185,
+        0.5676,
+        0.4929,
+        0.6401
+      ],
+      "pyAethra ffp ya da microlensing": [
+        141,
+        185,
+        0.7622,
+        0.6942,
+        0.8216
+      ],
+      "2.0 - pyAethra ffp": [
+        0.0595,
+        -0.0162,
+        0.1351
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.1351,
+        -0.2054,
+        -0.0703
+      ],
+      "pyAethra etiket": {
+        "ffp": 105,
+        "flat": 38,
+        "microlensing": 36,
+        "flare": 4,
+        "variable star": 2
+      }
+    },
+    "geniş, Δχ² 160-500 O": {
+      "2.0 aday": [
+        186,
+        200,
+        0.93,
+        0.8853,
+        0.9612
+      ],
+      "1.3 aday": [
+        101,
+        200,
+        0.505,
+        0.4336,
+        0.5763
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        116,
+        200,
+        0.58,
+        0.5083,
+        0.6493
+      ],
+      "2.0 BAĞLI": [
+        76,
+        200,
+        0.38,
+        0.3125,
+        0.4511
+      ],
+      "1.3 BAĞLI": [
+        59,
+        200,
+        0.295,
+        0.2328,
+        0.3634
+      ],
+      "2.0 - 1.3 aday": [
+        0.425,
+        0.35,
+        0.495
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.35,
+        0.275,
+        0.425
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 110,
+        "BAĞLI GEZEGEN ADAYI": 76,
+        "ADAY DEĞİL": 14
+      },
+      "1.3 etiket": {
+        "ZAYIF KISA SİNYAL": 60,
+        "BAĞLI GEZEGEN ADAYI": 59,
+        "GEZEGEN SİNYALİ ADAYI": 42,
+        "AĞIR YOLDAŞ ADAYI": 15,
+        "ADAY DEĞİL": 14,
+        "PARLAMA ŞÜPHESİ": 7,
+        "ELENDİ (gezegen dışı şekil)": 3
+      },
+      "2.0 adayları içinde BAĞLI": [
+        76,
+        186,
+        0.4086,
+        0.3372,
+        0.4829
+      ]
+    },
+    "geniş, Δχ² 500-2000 K": {
+      "2.0 aday": [
+        132,
+        166,
+        0.7952,
+        0.7257,
+        0.8538
+      ],
+      "1.3 aday": [
+        97,
+        166,
+        0.5843,
+        0.5054,
+        0.6602
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        100,
+        166,
+        0.6024,
+        0.5237,
+        0.6774
+      ],
+      "2.0 BAĞLI": [
+        43,
+        166,
+        0.259,
+        0.1942,
+        0.3326
+      ],
+      "1.3 BAĞLI": [
+        39,
+        166,
+        0.2349,
+        0.1727,
+        0.3069
+      ],
+      "2.0 - 1.3 aday": [
+        0.2108,
+        0.1386,
+        0.2831
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.1928,
+        0.1205,
+        0.2651
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 89,
+        "BAĞLI GEZEGEN ADAYI": 43,
+        "ADAY DEĞİL": 34
+      },
+      "1.3 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 58,
+        "BAĞLI GEZEGEN ADAYI": 39,
+        "ZAYIF KISA SİNYAL": 34,
+        "ADAY DEĞİL": 30,
+        "AĞIR YOLDAŞ ADAYI": 3,
+        "ELENDİ (gezegen dışı şekil)": 1,
+        "PARLAMA ŞÜPHESİ": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        43,
+        132,
+        0.3258,
+        0.2468,
+        0.4127
+      ],
+      "pyAethra ffp": [
+        111,
+        166,
+        0.6687,
+        0.5915,
+        0.7397
+      ],
+      "pyAethra ffp ya da microlensing": [
+        141,
+        166,
+        0.8494,
+        0.7858,
+        0.9001
+      ],
+      "2.0 - pyAethra ffp": [
+        0.1265,
+        0.0602,
+        0.1928
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.0542,
+        -0.1084,
+        0.0
+      ],
+      "pyAethra etiket": {
+        "ffp": 111,
+        "microlensing": 30,
+        "flat": 19,
+        "flare": 6
+      }
+    },
+    "geniş, Δχ² 500-2000 O": {
+      "2.0 aday": [
+        171,
+        185,
+        0.9243,
+        0.8763,
+        0.958
+      ],
+      "1.3 aday": [
+        155,
+        185,
+        0.8378,
+        0.7767,
+        0.8878
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        159,
+        185,
+        0.8595,
+        0.8009,
+        0.9061
+      ],
+      "2.0 BAĞLI": [
+        57,
+        185,
+        0.3081,
+        0.2424,
+        0.38
+      ],
+      "1.3 BAĞLI": [
+        57,
+        185,
+        0.3081,
+        0.2424,
+        0.38
+      ],
+      "2.0 - 1.3 aday": [
+        0.0865,
+        0.0378,
+        0.1351
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.0649,
+        0.0162,
+        0.1135
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 114,
+        "BAĞLI GEZEGEN ADAYI": 57,
+        "ADAY DEĞİL": 14
+      },
+      "1.3 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 98,
+        "BAĞLI GEZEGEN ADAYI": 57,
+        "ZAYIF KISA SİNYAL": 14,
+        "ADAY DEĞİL": 9,
+        "AĞIR YOLDAŞ ADAYI": 4,
+        "ELENDİ (gezegen dışı şekil)": 2,
+        "ÇİFT KAYNAK ŞÜPHESİ": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        57,
+        171,
+        0.3333,
+        0.2632,
+        0.4093
+      ]
+    },
+    "geniş, Δχ² 2000-inf K": {
+      "2.0 aday": [
+        118,
+        149,
+        0.7919,
+        0.7179,
+        0.854
+      ],
+      "1.3 aday": [
+        108,
+        149,
+        0.7248,
+        0.6457,
+        0.7947
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        111,
+        149,
+        0.745,
+        0.6672,
+        0.8128
+      ],
+      "2.0 BAĞLI": [
+        46,
+        149,
+        0.3087,
+        0.2357,
+        0.3895
+      ],
+      "1.3 BAĞLI": [
+        46,
+        149,
+        0.3087,
+        0.2357,
+        0.3895
+      ],
+      "2.0 - 1.3 aday": [
+        0.0671,
+        0.0067,
+        0.1275
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        0.047,
+        -0.0067,
+        0.1074
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 72,
+        "BAĞLI GEZEGEN ADAYI": 46,
+        "ADAY DEĞİL": 31
+      },
+      "1.3 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 62,
+        "BAĞLI GEZEGEN ADAYI": 46,
+        "ADAY DEĞİL": 26,
+        "ZAYIF KISA SİNYAL": 8,
+        "ELENDİ (gezegen dışı şekil)": 4,
+        "AĞIR YOLDAŞ ADAYI": 3
+      },
+      "2.0 adayları içinde BAĞLI": [
+        46,
+        118,
+        0.3898,
+        0.3014,
+        0.4839
+      ],
+      "pyAethra ffp": [
+        103,
+        149,
+        0.6913,
+        0.6105,
+        0.7643
+      ],
+      "pyAethra ffp ya da microlensing": [
+        126,
+        149,
+        0.8456,
+        0.7774,
+        0.8996
+      ],
+      "2.0 - pyAethra ffp": [
+        0.1007,
+        0.0334,
+        0.1745
+      ],
+      "2.0 - pyAethra ffp ya da microlensing": [
+        -0.0537,
+        -0.1074,
+        0.0
+      ],
+      "pyAethra etiket": {
+        "ffp": 103,
+        "microlensing": 23,
+        "flat": 17,
+        "variable star": 3,
+        "flare": 3
+      }
+    },
+    "geniş, Δχ² 2000-inf O": {
+      "2.0 aday": [
+        282,
+        307,
+        0.9186,
+        0.8821,
+        0.9466
+      ],
+      "1.3 aday": [
+        279,
+        307,
+        0.9088,
+        0.8709,
+        0.9385
+      ],
+      "1.3 aday ya da ağır yoldaş": [
+        287,
+        307,
+        0.9349,
+        0.9012,
+        0.9598
+      ],
+      "2.0 BAĞLI": [
+        131,
+        307,
+        0.4267,
+        0.3707,
+        0.4841
+      ],
+      "1.3 BAĞLI": [
+        143,
+        307,
+        0.4658,
+        0.4089,
+        0.5233
+      ],
+      "2.0 - 1.3 aday": [
+        0.0098,
+        -0.0228,
+        0.0423
+      ],
+      "2.0 - 1.3 aday ya da ağır": [
+        -0.0163,
+        -0.0456,
+        0.0098
+      ],
+      "2.0 etiket": {
+        "GEZEGEN SİNYALİ ADAYI": 151,
+        "BAĞLI GEZEGEN ADAYI": 131,
+        "ADAY DEĞİL": 25
+      },
+      "1.3 etiket": {
+        "BAĞLI GEZEGEN ADAYI": 143,
+        "GEZEGEN SİNYALİ ADAYI": 136,
+        "ADAY DEĞİL": 11,
+        "AĞIR YOLDAŞ ADAYI": 8,
+        "ELENDİ (gezegen dışı şekil)": 4,
+        "ZAYIF KISA SİNYAL": 4,
+        "PARLAMA ŞÜPHESİ": 1
+      },
+      "2.0 adayları içinde BAĞLI": [
+        131,
+        282,
+        0.4645,
+        0.4052,
+        0.5246
+      ]
+    }
+  },
+  "hatali": []
+}
