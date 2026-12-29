@@ -21,6 +21,10 @@ Sonuç: kullanılan hiçbir kaynakta bilimsel yayını engelleyen bir şart bulu
   destekliyor. Yalnız özet ve arama sonucundaki parçalar okundu; taslakta bir cümleyle atıf verildi.
 - arXiv:2612.27726 açılamadı. Taslakta kullanılmıyor.
 
+- 29 Aralık: `demo/microlens.json` içindeki tek FalsePositives eğrisi (`ev-a0b1d9659f8c9b5e`) çıkarıldı; demoda 7 olay kaldı. Eğri eski
+  commit'lerde (5aa8fd0 ve sonrası) durur, geçmiş yeniden yazılmadı. Depodaki öbür FalsePositives kayıtları eğri değil, eğrilerden hesaplanan özniteliklerdir.
+
 ## Elle yapılacak
-- archive.stsci.edu/doi/search adresinden M13 verisi için DOI üretip taslaktaki yere yazmak.
+- M13 verisi için DOI: 24.956 gözlem MAST'ın yaklaşık 10.000 gözlemlik sınırını aşıyor, siteden üretilemez. archive@stsci.edu adresine toplu DOI
+  isteği gönderilecek (metin: `docs/makale/mast_doi_istegi.txt`); gelen DOI taslaktaki yere yazılacak.
 - Penny ve ark. 2013 dışındaki yeni kaynakların ayrıntıları bu kontrolde görüldü; Penny 2013'ün yazar sırası ayrıca doğrulanmalı.
