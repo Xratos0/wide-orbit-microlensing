@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 RES = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parents[1] / "benchmark/microlens_results/test14_result.json"
 R, d = json.loads(RES.read_text(encoding="utf-8"))["tablo"], pd.read_csv(HERE / "figure1_data.csv")
 plt.rcParams.update({"font.size": 8.5, "axes.labelsize": 8.5, "legend.fontsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "axes.spines.top": False,
-                     "axes.spines.right": False, "legend.frameon": False, "savefig.dpi": 400, "savefig.bbox": "tight"})
+                     "axes.spines.right": False, "legend.frameon": False, "savefig.dpi": 400, "savefig.bbox": "tight", "pdf.fonttype": 42})
 rows = [("Wide planet, all", "geniş gezegen"), ("Wide planet, faint signal", "geniş, Δχ² 160-500"), ("Close planet", "yakın gezegen"), ("Free-floating planet", "serbest"), None,
         ("Single lens (RGES-PIT)", "single_rges"), ("Single lens (BinML)", "single"), ("Binary star", "bstar"), ("Binary source", "bsource"), ("Stellar flare", "flare"), ("Constant star", "flat")]
 methods = [("Single classifier", "2.0 aday", "#0072B2", "o", -.24), ("Staged classifier", "1.3 aday", "#8A8A8A", "s", 0), ("pyAethra ‘ffp’ label", "pyAethra ffp", "#D55E00", "^", .24)]
@@ -54,3 +54,4 @@ b.grid(axis="y", color="#E3E3E3", lw=.6, zorder=0)
 for ax, s, dx in ((a, "a", -.62), (b, "b", -.18)):
     ax.text(dx, 1.02, s, transform=ax.transAxes, fontsize=9.5, fontweight="bold")
 fig.savefig(HERE / "figure1.png")
+fig.savefig(HERE / "figure1.pdf")
