@@ -6,7 +6,7 @@
     python -X utf8 -m benchmark.train_v20
 
 Bulutta (Linux, 2 çekirdek, 310 sn) sonuç dondurulmuş modelle birebir aynıdır: 34.746 satırda en büyük puan farkı 0, farklı etiket 0, eşikler
-0,92853 ve 0,06396. Windows'ta henüz denenmedi. XGBoost'un rastgele örneklemesi işletim sistemine göre değişebileceği için orada küçük bir fark
+0,92853 ve 0,06396. Windows'ta 29 Aralık'ta denendi: 34.746 satırda 120 farklı etiket (%0,35), eşikler 0,92958 ve 0,06816. XGBoost'un rastgele örneklemesi işletim sistemine göre değişebileceği için orada küçük bir fark
 çıkabilir; betik farkı yazar.
 
 **Sınır:** tekrar üretim öznitelik tablosundan başlar. Gerçek gürültülü 17.711 satırı ve ana yıldız Δχ²'lerini üreten

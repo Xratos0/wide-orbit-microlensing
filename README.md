@@ -83,7 +83,9 @@ python -X utf8 -m benchmark.train_v20       # retrain version 2.0 from the featu
 pip install -r requirements-dev.txt && python -X utf8 -m pytest -q
 ```
 
-Retraining starts from the feature table (34,746 light curves, 53 features). The steps from raw light curves to that table are
+Retraining takes 5 to 15 minutes and starts from the feature table (34,746 light curves, 53 features). On Linux it gave the frozen
+model exactly; on Windows (29 December 2026) 120 of the 34,746 labels differed (0.35%) and the thresholds moved from 0.9285 to
+0.9296 and from 0.0640 to 0.0682. All published results come from the frozen model, not from a retrained one. The steps from raw light curves to that table are
 in `benchmark/v13_study` and `benchmark/v20_study` as a record of what was run; they use temporary paths of the machine they ran
 on and do not run as they are. Raw light curves are not included.
 
