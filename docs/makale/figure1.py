@@ -48,7 +48,7 @@ for j, (u, v) in enumerate(zip(edges[:-1], edges[1:])):
     point(j, int(w.bound.sum()), len(w), fmt="o", ms=4)
 b.axvline(3.5, color="#6B6B6B", lw=.9, ls="--", zorder=1)
 b.axvline(-.8, color="#BBBBBB", lw=.6)
-b.set_xticks([-1.6, .5, 1.5, 2.5, 3.5, 4.5, 5.5], ["Free-\nfloating", "1", "10", "40", "160", "640", "2.6k"])
+b.set_xticks([-1.6, .5, 1.5, 2.5, 3.5, 4.5, 5.5], ["Free-\nfloating", "1", "10", "40", "160", "640", "2560"], fontsize=6.3)
 b.set(xlim=(-2.4, 6.6), ylim=(-.04, 1.06), xlabel=r"Host-star signal $\Delta\chi^2$, wide planets", ylabel="Candidates labelled host-visible")
 b.grid(axis="y", color="#E3E3E3", lw=.6, zorder=0)
 for ax, s, dx in ((a, "a", -.62), (b, "b", -.18)):
