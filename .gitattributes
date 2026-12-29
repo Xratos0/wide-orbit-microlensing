@@ -1,2 +1,5 @@
-# sha256 ile sabitlenen tablolar: satır sonu her platformda LF kalır
-benchmark/microlens_targets_test3.csv -text
+# Files pinned by SHA-256: line endings stay as committed on every platform
+*.json -text
+*.jsonl -text
+*.csv -text
+*.txt -text

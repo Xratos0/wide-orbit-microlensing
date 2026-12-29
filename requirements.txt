@@ -1,0 +1,17 @@
+# Python 3.12 or newer. These versions were tested together (Python 3.14.7, Windows).
+# The frozen models depend on the xgboost and scikit-learn versions.
+numpy==2.5.3
+scipy==1.18.1
+pandas==2.3.3
+pyarrow==26.0.1
+matplotlib==3.11.2
+joblib==1.6.0
+xgboost==3.4.1
+scikit-learn==1.9.1
+# Optional speed-up: without it the same fits run on NumPy, more slowly
+numba==0.68.0
+huggingface_hub==2.1.1
+requests==2.34.2
+VBMicrolensing==5.7
+# Used by some tests for synthetic binary-lens curves
+MulensModel==3.12.0
